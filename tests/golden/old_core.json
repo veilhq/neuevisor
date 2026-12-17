@@ -1,0 +1,5949 @@
+[
+ {
+  "label": "search_text",
+  "result": [
+   {
+    "created": "2026-11-28T09:13",
+    "description": "About search indexing.",
+    "directory": "notes",
+    "doc_type": null,
+    "path": "notes/note-23-search-indexing.md",
+    "project": null,
+    "snippet": "About search indexing. - Created: 2026-11-28T09:13 - Updated: 2026-11-20T09:57 - Tags: security, testing The index splits documents into chunks and embeds each chunk for hybrid retrieval. A failure in",
+    "status": null,
+    "tags": [
+     "security",
+     "testing"
+    ],
+    "title": "Note 23 search indexing",
+    "type": "note",
+    "updated": "2026-11-20T09:57",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-19T10:47",
+    "description": "About search indexing.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/adr-7-adr-7-search-indexing.md",
+    "project": null,
+    "snippet": "About search indexing. - Created: 2026-11-19T10:47 - Updated: 2026-11-16T14:25 - Tags: portal-cms, hypervisor, python - Status: Proposed The index splits documents into chunks and embeds each chunk fo",
+    "status": "Proposed",
+    "tags": [
+     "portal-cms",
+     "hypervisor",
+     "python"
+    ],
+    "title": "ADR 7: Search Indexing",
+    "type": "research",
+    "updated": "2026-11-16T14:25",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-14T08:16",
+    "description": "About authentication.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/research-18-authentication.md",
+    "project": null,
+    "snippet": "About authentication. - Created: 2026-11-14T08:16 - Updated: 2026-11-14T12:32 - Tags: api, search Users sign in through single sign-on and session tokens expire after eight hours. The authentication w",
+    "status": null,
+    "tags": [
+     "api",
+     "search"
+    ],
+    "title": "Research 18 authentication",
+    "type": "research",
+    "updated": "2026-11-14T12:32",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-07T15:18",
+    "description": "About deployment pipeline.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/research-6-deployment-pipeline.md",
+    "project": null,
+    "snippet": "About deployment pipeline. - Created: 2026-12-07T15:18 - Updated: 2026-11-25T13:01 - Tags: react, hypervisor, search A pipeline builds the container image, runs tests and promotes to the next stage. A",
+    "status": null,
+    "tags": [
+     "react",
+     "hypervisor",
+     "search"
+    ],
+    "title": "Research 6 deployment pipeline",
+    "type": "research",
+    "updated": "2026-11-25T13:01",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-03T12:44",
+    "description": "About curriculum editor.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/research-30-curriculum-editor.md",
+    "project": null,
+    "snippet": "About curriculum editor. - Created: 2026-12-03T12:44 - Updated: 2026-11-14T11:21 - Tags: security, api Authors compose lessons from blocks and publish them to a catalog. A failure in curriculum editor",
+    "status": null,
+    "tags": [
+     "security",
+     "api"
+    ],
+    "title": "Research 30 curriculum editor",
+    "type": "research",
+    "updated": "2026-11-14T11:21",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-08T14:50",
+    "description": "Work on database migrations for the Search feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/database-migrations-story-16.md",
+    "project": "CYBER Range",
+    "snippet": "Work on database migrations for the Search feature. - Created: 2026-11-08T14:50 - Updated: 2026-11-13T15:56 - Tags: nextjs, testing - ID: WI-16 - Kind: Story - Type: Professional - Status: Complete - ",
+    "status": "Complete",
+    "tags": [
+     "nextjs",
+     "testing"
+    ],
+    "title": "Database Migrations story 16",
+    "type": "work-item",
+    "updated": "2026-11-13T15:56",
+    "work_id": "WI-16"
+   },
+   {
+    "created": "2026-12-08T08:36",
+    "description": "Work on authentication for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/authentication-spike-2.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on authentication for the Search feature. - Created: 2026-12-08T08:36 - Updated: 2026-12-08T14:03 - Tags: portal, architecture - ID: WI-2 - Kind: Spike - Type: Professional - Status: Planned - Pr",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "architecture"
+    ],
+    "title": "Authentication spike 2",
+    "type": "work-item",
+    "updated": "2026-12-08T14:03",
+    "work_id": "WI-2"
+   },
+   {
+    "created": "2026-11-04T10:27",
+    "description": "Work on reporting for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/reporting-story-27.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on reporting for the Search feature. - Created: 2026-11-04T10:27 - Updated: 2026-11-05T12:01 - Tags: portal-cms, django, api, search - ID: WI-27 - Kind: Story - Type: Professional - Status: Plann",
+    "status": "Planned",
+    "tags": [
+     "portal-cms",
+     "django",
+     "api",
+     "search"
+    ],
+    "title": "Reporting story 27",
+    "type": "work-item",
+    "updated": "2026-11-05T12:01",
+    "work_id": "WI-27"
+   },
+   {
+    "created": "2026-12-08T08:25",
+    "description": "About curriculum editor.",
+    "directory": "analysis",
+    "doc_type": null,
+    "path": "analysis/analysis-34-curriculum-editor.md",
+    "project": null,
+    "snippet": "About curriculum editor. - Created: 2026-12-08T08:25 - Updated: 2026-11-02T12:19 - Tags: range, portal-cms, search, architecture Authors compose lessons from blocks and publish them to a catalog. The ",
+    "status": null,
+    "tags": [
+     "range",
+     "portal-cms",
+     "search",
+     "architecture"
+    ],
+    "title": "Analysis 34 curriculum editor",
+    "type": "analysis",
+    "updated": "2026-11-02T12:19",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-05T09:23",
+    "description": "About range provisioning.",
+    "directory": "notes",
+    "doc_type": null,
+    "path": "notes/note-11-range-provisioning.md",
+    "project": null,
+    "snippet": "About range provisioning. - Created: 2026-12-05T09:23 - Updated: 2026-12-10T08:04 - Tags: search, nextjs Virtual machines are provisioned from images and attached to a student network. The range provi",
+    "status": null,
+    "tags": [
+     "search",
+     "nextjs"
+    ],
+    "title": "Note 11 range provisioning",
+    "type": "note",
+    "updated": "2026-12-10T08:04",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-03T16:40",
+    "description": "About range provisioning.",
+    "directory": "notes",
+    "doc_type": null,
+    "path": "notes/note-35-range-provisioning.md",
+    "project": null,
+    "snippet": "About range provisioning. - Created: 2026-11-03T16:40 - Updated: 2026-11-28T16:08 - Tags: api, architecture, search, portal Virtual machines are provisioned from images and attached to a student netwo",
+    "status": null,
+    "tags": [
+     "api",
+     "architecture",
+     "search",
+     "portal"
+    ],
+    "title": "Note 35 range provisioning",
+    "type": "note",
+    "updated": "2026-11-28T16:08",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-08T17:40",
+    "description": "Work on deployment pipeline for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/deployment-pipeline-spike-3.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on deployment pipeline for the Sign-in feature. - Created: 2026-12-08T17:40 - Updated: 2026-11-13T13:06 - Tags: security, portal-cms, search, portal - ID: WI-3 - Kind: Spike - Type: Professional ",
+    "status": "Planned",
+    "tags": [
+     "security",
+     "portal-cms",
+     "search",
+     "portal"
+    ],
+    "title": "Deployment Pipeline spike 3",
+    "type": "work-item",
+    "updated": "2026-11-13T13:06",
+    "work_id": "WI-3"
+   },
+   {
+    "created": "2026-11-15T16:34",
+    "description": "Work on theme engine for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/theme-engine-story-14.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Sign-in feature. - Created: 2026-11-15T16:34 - Updated: 2026-12-03T13:40 - Tags: search, range - ID: WI-14 - Kind: Story - Type: Professional - Status: Planned - Project: ",
+    "status": "Planned",
+    "tags": [
+     "search",
+     "range"
+    ],
+    "title": "Theme Engine story 14",
+    "type": "work-item",
+    "updated": "2026-12-03T13:40",
+    "work_id": "WI-14"
+   }
+  ],
+  "tool": "search_hyperspace"
+ },
+ {
+  "label": "search_tags",
+  "result": [
+   {
+    "created": "2026-11-29T16:43",
+    "description": "Improve deployment pipeline.",
+    "directory": "ideas",
+    "doc_type": "Professional",
+    "path": "ideas/idea-29-deployment-pipeline.md",
+    "project": null,
+    "snippet": "Improve deployment pipeline. - Created: 2026-11-29T16:43 - Updated: 2026-11-12T12:22 - Tags: django, portal - Type: Professional A pipeline builds the container image, runs tests and promotes to the n",
+    "status": null,
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Idea 29 deployment pipeline",
+    "type": "idea",
+    "updated": "2026-11-12T12:22",
+    "work_id": null
+   },
+   {
+    "created": "2026-02-01T00:00",
+    "description": "Use this template when creating a new Django app in the cyber-portal or portal-cms projects.",
+    "directory": "templates",
+    "doc_type": null,
+    "path": "templates/django-app-structure.md",
+    "project": null,
+    "snippet": "Use this template when creating a new Django app in the cyber-portal or portal-cms projects. - Created: 2026-02-01T00:00 - Updated: 2026-02-01T00:00 - Tags: portal, django, architecture - Related: Dja",
+    "status": null,
+    "tags": [
+     "portal",
+     "django",
+     "architecture"
+    ],
+    "title": "Django App Structure Template",
+    "type": "template",
+    "updated": "2026-02-01T00:00",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-10T10:02",
+    "description": "Work on theme engine for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/theme-engine-bug-28.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Range Console feature. - Created: 2026-12-10T10:02 - Updated: 2026-12-04T11:07 - Tags: django, portal - ID: WI-28 - Kind: Bug - Type: Professional - Status: Complete - Pro",
+    "status": "Complete",
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Theme Engine bug 28",
+    "type": "work-item",
+    "updated": "2026-12-04T11:07",
+    "work_id": "WI-28"
+   },
+   {
+    "created": "2026-11-08T11:56",
+    "description": "Work on file uploads for the Release Pipeline feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/file-uploads-story-26.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on file uploads for the Release Pipeline feature. - Created: 2026-11-08T11:56 - Updated: 2026-11-07T09:16 - Tags: portal, hypervisor, django - ID: WI-26 - Kind: Story - Type: Professional - Statu",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "hypervisor",
+     "django"
+    ],
+    "title": "File Uploads story 26",
+    "type": "work-item",
+    "updated": "2026-11-07T09:16",
+    "work_id": "WI-26"
+   }
+  ],
+  "tool": "search_hyperspace"
+ },
+ {
+  "label": "search_type",
+  "result": [
+   {
+    "created": "2026-11-08T14:50",
+    "description": "Work on database migrations for the Search feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/database-migrations-story-16.md",
+    "project": "CYBER Range",
+    "snippet": "Work on database migrations for the Search feature. - Created: 2026-11-08T14:50 - Updated: 2026-11-13T15:56 - Tags: nextjs, testing - ID: WI-16 - Kind: Story - Type: Professional - Status: Complete - ",
+    "status": "Complete",
+    "tags": [
+     "nextjs",
+     "testing"
+    ],
+    "title": "Database Migrations story 16",
+    "type": "work-item",
+    "updated": "2026-11-13T15:56",
+    "work_id": "WI-16"
+   },
+   {
+    "created": "2026-11-16T10:44",
+    "description": "Work on database migrations for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/database-migrations-story-4.md",
+    "project": "CYBERPortal Platform",
+    "snippet": "Work on database migrations for the Range Console feature. - Created: 2026-11-16T10:44 - Updated: 2026-11-16T09:36 - Tags: architecture, python, react - ID: WI-4 - Kind: Story - Type: Professional - S",
+    "status": "Complete",
+    "tags": [
+     "architecture",
+     "python",
+     "react"
+    ],
+    "title": "Database Migrations story 4",
+    "type": "work-item",
+    "updated": "2026-11-16T09:36",
+    "work_id": "WI-4"
+   },
+   {
+    "created": "2026-12-10T10:02",
+    "description": "Work on theme engine for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/theme-engine-bug-28.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Range Console feature. - Created: 2026-12-10T10:02 - Updated: 2026-12-04T11:07 - Tags: django, portal - ID: WI-28 - Kind: Bug - Type: Professional - Status: Complete - Pro",
+    "status": "Complete",
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Theme Engine bug 28",
+    "type": "work-item",
+    "updated": "2026-12-04T11:07",
+    "work_id": "WI-28"
+   },
+   {
+    "created": "2026-11-04T09:52",
+    "description": "Work on access control for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/access-control-story-1.md",
+    "project": "General System Development",
+    "snippet": "Work on access control for the Lesson Editor feature. - Created: 2026-11-04T09:52 - Updated: 2026-12-05T09:23 - Tags: portal, architecture, range, api - ID: WI-1 - Kind: Story - Type: Professional - S",
+    "status": "In Progress",
+    "tags": [
+     "portal",
+     "architecture",
+     "range",
+     "api"
+    ],
+    "title": "Access Control story 1",
+    "type": "work-item",
+    "updated": "2026-12-05T09:23",
+    "work_id": "WI-1"
+   },
+   {
+    "created": "2026-11-11T16:01",
+    "description": "Work on access control for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/access-control-story-13.md",
+    "project": "General System Development",
+    "snippet": "Work on access control for the Lesson Editor feature. - Created: 2026-11-11T16:01 - Updated: 2026-11-14T16:23 - Tags: security, architecture - ID: WI-13 - Kind: Story - Type: Professional - Status: In",
+    "status": "In Progress",
+    "tags": [
+     "security",
+     "architecture"
+    ],
+    "title": "Access Control story 13",
+    "type": "work-item",
+    "updated": "2026-11-14T16:23",
+    "work_id": "WI-13"
+   },
+   {
+    "created": "2026-12-08T08:36",
+    "description": "Work on authentication for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/authentication-spike-2.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on authentication for the Search feature. - Created: 2026-12-08T08:36 - Updated: 2026-12-08T14:03 - Tags: portal, architecture - ID: WI-2 - Kind: Spike - Type: Professional - Status: Planned - Pr",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "architecture"
+    ],
+    "title": "Authentication spike 2",
+    "type": "work-item",
+    "updated": "2026-12-08T14:03",
+    "work_id": "WI-2"
+   },
+   {
+    "created": "2026-11-13T17:22",
+    "description": "Work on authentication for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/authentication-story-15.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on authentication for the Lesson Editor feature. - Created: 2026-11-13T17:22 - Updated: 2026-11-29T13:23 - Tags: range, portal-cms - ID: WI-15 - Kind: Story - Type: Professional - Status: Planned",
+    "status": "Planned",
+    "tags": [
+     "range",
+     "portal-cms"
+    ],
+    "title": "Authentication story 15",
+    "type": "work-item",
+    "updated": "2026-11-29T13:23",
+    "work_id": "WI-15"
+   },
+   {
+    "created": "2026-12-08T17:40",
+    "description": "Work on deployment pipeline for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/deployment-pipeline-spike-3.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on deployment pipeline for the Sign-in feature. - Created: 2026-12-08T17:40 - Updated: 2026-11-13T13:06 - Tags: security, portal-cms, search, portal - ID: WI-3 - Kind: Spike - Type: Professional ",
+    "status": "Planned",
+    "tags": [
+     "security",
+     "portal-cms",
+     "search",
+     "portal"
+    ],
+    "title": "Deployment Pipeline spike 3",
+    "type": "work-item",
+    "updated": "2026-11-13T13:06",
+    "work_id": "WI-3"
+   },
+   {
+    "created": "2026-11-08T11:56",
+    "description": "Work on file uploads for the Release Pipeline feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/file-uploads-story-26.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on file uploads for the Release Pipeline feature. - Created: 2026-11-08T11:56 - Updated: 2026-11-07T09:16 - Tags: portal, hypervisor, django - ID: WI-26 - Kind: Story - Type: Professional - Statu",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "hypervisor",
+     "django"
+    ],
+    "title": "File Uploads story 26",
+    "type": "work-item",
+    "updated": "2026-11-07T09:16",
+    "work_id": "WI-26"
+   },
+   {
+    "created": "2026-11-27T11:22",
+    "description": "Work on logging for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/logging-spike-25.md",
+    "project": "CYBERPortal Platform",
+    "snippet": "Work on logging for the Lesson Editor feature. - Created: 2026-11-27T11:22 - Updated: 2026-11-21T09:46 - Tags: portal, react, architecture - ID: WI-25 - Kind: Spike - Type: Professional - Status: Plan",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "react",
+     "architecture"
+    ],
+    "title": "Logging spike 25",
+    "type": "work-item",
+    "updated": "2026-11-21T09:46",
+    "work_id": "WI-25"
+   },
+   {
+    "created": "2026-11-04T10:27",
+    "description": "Work on reporting for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/reporting-story-27.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on reporting for the Search feature. - Created: 2026-11-04T10:27 - Updated: 2026-11-05T12:01 - Tags: portal-cms, django, api, search - ID: WI-27 - Kind: Story - Type: Professional - Status: Plann",
+    "status": "Planned",
+    "tags": [
+     "portal-cms",
+     "django",
+     "api",
+     "search"
+    ],
+    "title": "Reporting story 27",
+    "type": "work-item",
+    "updated": "2026-11-05T12:01",
+    "work_id": "WI-27"
+   },
+   {
+    "created": "2026-11-15T16:34",
+    "description": "Work on theme engine for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/theme-engine-story-14.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Sign-in feature. - Created: 2026-11-15T16:34 - Updated: 2026-12-03T13:40 - Tags: search, range - ID: WI-14 - Kind: Story - Type: Professional - Status: Planned - Project: ",
+    "status": "Planned",
+    "tags": [
+     "search",
+     "range"
+    ],
+    "title": "Theme Engine story 14",
+    "type": "work-item",
+    "updated": "2026-12-03T13:40",
+    "work_id": "WI-14"
+   }
+  ],
+  "tool": "search_hyperspace"
+ },
+ {
+  "label": "search_empty",
+  "result": [
+   {
+    "created": "2026-11-07T15:40",
+    "description": "About file uploads.",
+    "directory": "analysis",
+    "doc_type": null,
+    "path": "analysis/analysis-10-file-uploads.md",
+    "project": null,
+    "snippet": "About file uploads. - Created: 2026-11-07T15:40 - Updated: 2026-11-26T08:12 - Tags: range, python Uploads are scanned, stored in object storage and linked to their owner. The file uploads work is trac",
+    "status": null,
+    "tags": [
+     "range",
+     "python"
+    ],
+    "title": "Analysis 10 file uploads",
+    "type": "analysis",
+    "updated": "2026-11-26T08:12",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-03T11:44",
+    "description": "About file uploads.",
+    "directory": "analysis",
+    "doc_type": null,
+    "path": "analysis/analysis-22-file-uploads.md",
+    "project": null,
+    "snippet": "About file uploads. - Created: 2026-12-03T11:44 - Updated: 2026-12-04T12:59 - Tags: range, python, hypervisor, nextjs Uploads are scanned, stored in object storage and linked to their owner. Operators",
+    "status": null,
+    "tags": [
+     "range",
+     "python",
+     "hypervisor",
+     "nextjs"
+    ],
+    "title": "Analysis 22 file uploads",
+    "type": "analysis",
+    "updated": "2026-12-04T12:59",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-08T08:25",
+    "description": "About curriculum editor.",
+    "directory": "analysis",
+    "doc_type": null,
+    "path": "analysis/analysis-34-curriculum-editor.md",
+    "project": null,
+    "snippet": "About curriculum editor. - Created: 2026-12-08T08:25 - Updated: 2026-11-02T12:19 - Tags: range, portal-cms, search, architecture Authors compose lessons from blocks and publish them to a catalog. The ",
+    "status": null,
+    "tags": [
+     "range",
+     "portal-cms",
+     "search",
+     "architecture"
+    ],
+    "title": "Analysis 34 curriculum editor",
+    "type": "analysis",
+    "updated": "2026-11-02T12:19",
+    "work_id": null
+   },
+   {
+    "created": null,
+    "description": "Uses the wrong metadata style.",
+    "directory": "context",
+    "doc_type": null,
+    "path": "context/bad-bold-meta.md",
+    "project": null,
+    "snippet": "Uses the wrong metadata style. Created: 2026-11-03T10:00 Tags: portal Text.",
+    "status": null,
+    "tags": [],
+    "title": "Bold metadata",
+    "type": "context",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": "2026-11-10T10:09",
+    "description": "About theme engine.",
+    "directory": "context",
+    "doc_type": null,
+    "path": "context/context-20-theme-engine.md",
+    "project": null,
+    "snippet": "About theme engine. - Created: 2026-11-10T10:09 - Updated: 2026-12-01T17:46 - Tags: architecture, portal Palettes are derived from an accent color and applied through design tokens. Operators check th",
+    "status": null,
+    "tags": [
+     "architecture",
+     "portal"
+    ],
+    "title": "Context 20 theme engine",
+    "type": "context",
+    "updated": "2026-12-01T17:46",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-03T15:11",
+    "description": "About notifications.",
+    "directory": "context",
+    "doc_type": null,
+    "path": "context/context-32-notifications.md",
+    "project": null,
+    "snippet": "About notifications. - Created: 2026-11-03T15:11 - Updated: 2026-11-11T12:28 - Tags: django, react Events fan out to email and in-app channels with per-user preferences. A failure in notifications sur",
+    "status": null,
+    "tags": [
+     "django",
+     "react"
+    ],
+    "title": "Context 32 notifications",
+    "type": "context",
+    "updated": "2026-11-11T12:28",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-23T14:14",
+    "description": "About logging.",
+    "directory": "context",
+    "doc_type": null,
+    "path": "context/context-8-logging.md",
+    "project": null,
+    "snippet": "About logging. - Created: 2026-11-23T14:14 - Updated: 2026-11-10T09:11 - Tags: range, testing Structured logs are written with a rotating handler and shipped to a central store. Known limits of loggin",
+    "status": null,
+    "tags": [
+     "range",
+     "testing"
+    ],
+    "title": "Context 8 logging",
+    "type": "context",
+    "updated": "2026-11-10T09:11",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-02T00:00",
+    "description": "Missing the required sections.",
+    "directory": "ideas",
+    "doc_type": null,
+    "path": "ideas/bad-no-sections.md",
+    "project": null,
+    "snippet": "Missing the required sections. - Created: 2026-11-02 - Tags: nonsense-tag Only a concept.",
+    "status": null,
+    "tags": [
+     "nonsense-tag"
+    ],
+    "title": "Bad idea",
+    "type": "idea",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": "2026-11-11T10:08",
+    "description": "Improve reporting.",
+    "directory": "ideas",
+    "doc_type": "Professional",
+    "path": "ideas/idea-17-reporting.md",
+    "project": null,
+    "snippet": "Improve reporting. - Created: 2026-11-11T10:08 - Updated: 2026-11-02T10:37 - Tags: api, testing, hypervisor - Type: Professional Reports aggregate activity by week and export to spreadsheets. A failur",
+    "status": null,
+    "tags": [
+     "api",
+     "testing",
+     "hypervisor"
+    ],
+    "title": "Idea 17 reporting",
+    "type": "idea",
+    "updated": "2026-11-02T10:37",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-29T16:43",
+    "description": "Improve deployment pipeline.",
+    "directory": "ideas",
+    "doc_type": "Professional",
+    "path": "ideas/idea-29-deployment-pipeline.md",
+    "project": null,
+    "snippet": "Improve deployment pipeline. - Created: 2026-11-29T16:43 - Updated: 2026-11-12T12:22 - Tags: django, portal - Type: Professional A pipeline builds the container image, runs tests and promotes to the n",
+    "status": null,
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Idea 29 deployment pipeline",
+    "type": "idea",
+    "updated": "2026-11-12T12:22",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-02T14:02",
+    "description": "Improve range provisioning.",
+    "directory": "ideas",
+    "doc_type": "Professional",
+    "path": "ideas/idea-5-range-provisioning.md",
+    "project": null,
+    "snippet": "Improve range provisioning. - Created: 2026-12-02T14:02 - Updated: 2026-11-05T16:36 - Tags: react, security, api - Type: Professional Virtual machines are provisioned from images and attached to a stu",
+    "status": null,
+    "tags": [
+     "react",
+     "security",
+     "api"
+    ],
+    "title": "Idea 5 range provisioning",
+    "type": "idea",
+    "updated": "2026-11-05T16:36",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-04T09:00",
+    "description": "Starts with a byte order mark.",
+    "directory": "notes",
+    "doc_type": null,
+    "path": "notes/bom-note.md",
+    "project": null,
+    "snippet": "Starts with a byte order mark. - Created: 2026-11-04T09:00 - Updated: 2026-11-04T09:00 - Tags: portal, python Text.",
+    "status": null,
+    "tags": [
+     "portal",
+     "python"
+    ],
+    "title": "BOM note",
+    "type": "note",
+    "updated": "2026-11-04T09:00",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-05T09:23",
+    "description": "About range provisioning.",
+    "directory": "notes",
+    "doc_type": null,
+    "path": "notes/note-11-range-provisioning.md",
+    "project": null,
+    "snippet": "About range provisioning. - Created: 2026-12-05T09:23 - Updated: 2026-12-10T08:04 - Tags: search, nextjs Virtual machines are provisioned from images and attached to a student network. The range provi",
+    "status": null,
+    "tags": [
+     "search",
+     "nextjs"
+    ],
+    "title": "Note 11 range provisioning",
+    "type": "note",
+    "updated": "2026-12-10T08:04",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-28T09:13",
+    "description": "About search indexing.",
+    "directory": "notes",
+    "doc_type": null,
+    "path": "notes/note-23-search-indexing.md",
+    "project": null,
+    "snippet": "About search indexing. - Created: 2026-11-28T09:13 - Updated: 2026-11-20T09:57 - Tags: security, testing The index splits documents into chunks and embeds each chunk for hybrid retrieval. A failure in",
+    "status": null,
+    "tags": [
+     "security",
+     "testing"
+    ],
+    "title": "Note 23 search indexing",
+    "type": "note",
+    "updated": "2026-11-20T09:57",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-03T16:40",
+    "description": "About range provisioning.",
+    "directory": "notes",
+    "doc_type": null,
+    "path": "notes/note-35-range-provisioning.md",
+    "project": null,
+    "snippet": "About range provisioning. - Created: 2026-11-03T16:40 - Updated: 2026-11-28T16:08 - Tags: api, architecture, search, portal Virtual machines are provisioned from images and attached to a student netwo",
+    "status": null,
+    "tags": [
+     "api",
+     "architecture",
+     "search",
+     "portal"
+    ],
+    "title": "Note 35 range provisioning",
+    "type": "note",
+    "updated": "2026-11-28T16:08",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-03T09:32",
+    "description": "About access control.",
+    "directory": "patterns",
+    "doc_type": null,
+    "path": "patterns/pattern-21-access-control.md",
+    "project": null,
+    "snippet": "About access control. - Created: 2026-11-03T09:32 - Updated: 2026-11-29T16:01 - Tags: python, react Roles grant permissions and every endpoint checks them before returning data. A failure in access co",
+    "status": null,
+    "tags": [
+     "python",
+     "react"
+    ],
+    "title": "Pattern 21 access control",
+    "type": "pattern",
+    "updated": "2026-11-29T16:01",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-12T08:21",
+    "description": "About access control.",
+    "directory": "patterns",
+    "doc_type": null,
+    "path": "patterns/pattern-33-access-control.md",
+    "project": null,
+    "snippet": "About access control. - Created: 2026-11-12T08:21 - Updated: 2026-11-25T09:30 - Tags: architecture, testing, range Roles grant permissions and every endpoint checks them before returning data. Known l",
+    "status": null,
+    "tags": [
+     "architecture",
+     "testing",
+     "range"
+    ],
+    "title": "Pattern 33 access control",
+    "type": "pattern",
+    "updated": "2026-11-25T09:30",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-10T14:34",
+    "description": "About curriculum editor.",
+    "directory": "patterns",
+    "doc_type": null,
+    "path": "patterns/pattern-9-curriculum-editor.md",
+    "project": null,
+    "snippet": "About curriculum editor. - Created: 2026-11-10T14:34 - Updated: 2026-11-24T17:36 - Tags: hypervisor, security, architecture Authors compose lessons from blocks and publish them to a catalog. The curri",
+    "status": null,
+    "tags": [
+     "hypervisor",
+     "security",
+     "architecture"
+    ],
+    "title": "Pattern 9 curriculum editor",
+    "type": "pattern",
+    "updated": "2026-11-24T17:36",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-02T15:30",
+    "description": "About range provisioning.",
+    "directory": "reference",
+    "doc_type": null,
+    "path": "reference/reference-12-range-provisioning.md",
+    "project": null,
+    "snippet": "About range provisioning. - Created: 2026-12-02T15:30 - Updated: 2026-12-01T12:05 - Tags: portal-cms, security Virtual machines are provisioned from images and attached to a student network. Known lim",
+    "status": null,
+    "tags": [
+     "portal-cms",
+     "security"
+    ],
+    "title": "Reference 12 range provisioning",
+    "type": "reference",
+    "updated": "2026-12-01T12:05",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-07T14:56",
+    "description": "About notifications.",
+    "directory": "reference",
+    "doc_type": null,
+    "path": "reference/reference-24-notifications.md",
+    "project": null,
+    "snippet": "About notifications. - Created: 2026-11-07T14:56 - Updated: 2026-12-02T10:42 - Tags: hypervisor, security Events fan out to email and in-app channels with per-user preferences. Known limits of notific",
+    "status": null,
+    "tags": [
+     "hypervisor",
+     "security"
+    ],
+    "title": "Reference 24 notifications",
+    "type": "reference",
+    "updated": "2026-12-02T10:42",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-07T14:53",
+    "description": "About notifications.",
+    "directory": "reference",
+    "doc_type": null,
+    "path": "reference/reference-36-notifications.md",
+    "project": null,
+    "snippet": "About notifications. - Created: 2026-11-07T14:53 - Updated: 2026-11-29T16:03 - Tags: portal, testing, architecture, range Events fan out to email and in-app channels with per-user preferences. Operato",
+    "status": null,
+    "tags": [
+     "portal",
+     "testing",
+     "architecture",
+     "range"
+    ],
+    "title": "Reference 36 notifications",
+    "type": "reference",
+    "updated": "2026-11-29T16:03",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-09T08:58",
+    "description": "About access control.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/adr-19-adr-19-access-control.md",
+    "project": null,
+    "snippet": "About access control. - Created: 2026-11-09T08:58 - Updated: 2026-11-23T15:42 - Tags: architecture, nextjs, api, hypervisor - Status: Proposed Roles grant permissions and every endpoint checks them be",
+    "status": "Proposed",
+    "tags": [
+     "architecture",
+     "nextjs",
+     "api",
+     "hypervisor"
+    ],
+    "title": "ADR 19: Access Control",
+    "type": "research",
+    "updated": "2026-11-23T15:42",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-04T10:00",
+    "description": "About notifications.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/adr-31-adr-31-notifications.md",
+    "project": null,
+    "snippet": "About notifications. - Created: 2026-11-04T10:00 - Updated: 2026-11-05T12:27 - Tags: portal, portal-cms - Status: Proposed Events fan out to email and in-app channels with per-user preferences. Operat",
+    "status": "Proposed",
+    "tags": [
+     "portal",
+     "portal-cms"
+    ],
+    "title": "ADR 31: Notifications",
+    "type": "research",
+    "updated": "2026-11-05T12:27",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-19T10:47",
+    "description": "About search indexing.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/adr-7-adr-7-search-indexing.md",
+    "project": null,
+    "snippet": "About search indexing. - Created: 2026-11-19T10:47 - Updated: 2026-11-16T14:25 - Tags: portal-cms, hypervisor, python - Status: Proposed The index splits documents into chunks and embeds each chunk fo",
+    "status": "Proposed",
+    "tags": [
+     "portal-cms",
+     "hypervisor",
+     "python"
+    ],
+    "title": "ADR 7: Search Indexing",
+    "type": "research",
+    "updated": "2026-11-16T14:25",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-14T08:16",
+    "description": "About authentication.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/research-18-authentication.md",
+    "project": null,
+    "snippet": "About authentication. - Created: 2026-11-14T08:16 - Updated: 2026-11-14T12:32 - Tags: api, search Users sign in through single sign-on and session tokens expire after eight hours. The authentication w",
+    "status": null,
+    "tags": [
+     "api",
+     "search"
+    ],
+    "title": "Research 18 authentication",
+    "type": "research",
+    "updated": "2026-11-14T12:32",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-03T12:44",
+    "description": "About curriculum editor.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/research-30-curriculum-editor.md",
+    "project": null,
+    "snippet": "About curriculum editor. - Created: 2026-12-03T12:44 - Updated: 2026-11-14T11:21 - Tags: security, api Authors compose lessons from blocks and publish them to a catalog. A failure in curriculum editor",
+    "status": null,
+    "tags": [
+     "security",
+     "api"
+    ],
+    "title": "Research 30 curriculum editor",
+    "type": "research",
+    "updated": "2026-11-14T11:21",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-07T15:18",
+    "description": "About deployment pipeline.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/research-6-deployment-pipeline.md",
+    "project": null,
+    "snippet": "About deployment pipeline. - Created: 2026-12-07T15:18 - Updated: 2026-11-25T13:01 - Tags: react, hypervisor, search A pipeline builds the container image, runs tests and promotes to the next stage. A",
+    "status": null,
+    "tags": [
+     "react",
+     "hypervisor",
+     "search"
+    ],
+    "title": "Research 6 deployment pipeline",
+    "type": "research",
+    "updated": "2026-11-25T13:01",
+    "work_id": null
+   },
+   {
+    "created": null,
+    "description": "Boilerplate files and starting points for hyperspace documents and common development tasks. These are copy-paste ready templates that provide structure and reduce setup time.",
+    "directory": "templates",
+    "doc_type": null,
+    "path": "templates/_meta.md",
+    "project": null,
+    "snippet": "Boilerplate files and starting points for hyperspace documents and common development tasks. These are copy-paste ready templates that provide structure and reduce setup time. 1. Read the template bef",
+    "status": null,
+    "tags": [],
+    "title": "Templates Directory",
+    "type": "template",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": null,
+    "description": "[One sentence summary of the decision.]",
+    "directory": "templates",
+    "doc_type": null,
+    "path": "templates/adr-template.md",
+    "project": null,
+    "snippet": "[One sentence summary of the decision.] - Created: [YYYY-MM-DDTHH:MM] - Updated: [YYYY-MM-DDTHH:MM] - Tags: [tag1, tag2, tag3] - Status: Proposed | Accepted | Deprecated | Superseded by ADR-XXX [Descr",
+    "status": "Proposed | Accepted | Deprecated | Superseded by ADR-XXX",
+    "tags": [
+     "[tag1",
+     "tag2",
+     "tag3]"
+    ],
+    "title": "ADR [Number]: [Title]",
+    "type": "template",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": null,
+    "description": "{One to two sentence description of what this proposes.}",
+    "directory": "templates",
+    "doc_type": null,
+    "path": "templates/design-template.md",
+    "project": null,
+    "snippet": "{One to two sentence description of what this proposes.} - Created: {YYYY-MM-DDTHH:MM} - Updated: {YYYY-MM-DDTHH:MM} - Tags: {tag1, tag2, tag3} - Status: Proposed | Discussed | Approved | In Progress ",
+    "status": "Proposed | Discussed | Approved | In Progress | Completed",
+    "tags": [
+     "{tag1",
+     "tag2",
+     "tag3}"
+    ],
+    "title": "{Design Title}",
+    "type": "template",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": "2026-02-01T00:00",
+    "description": "Use this template when creating a new Django app in the cyber-portal or portal-cms projects.",
+    "directory": "templates",
+    "doc_type": null,
+    "path": "templates/django-app-structure.md",
+    "project": null,
+    "snippet": "Use this template when creating a new Django app in the cyber-portal or portal-cms projects. - Created: 2026-02-01T00:00 - Updated: 2026-02-01T00:00 - Tags: portal, django, architecture - Related: Dja",
+    "status": null,
+    "tags": [
+     "portal",
+     "django",
+     "architecture"
+    ],
+    "title": "Django App Structure Template",
+    "type": "template",
+    "updated": "2026-02-01T00:00",
+    "work_id": null
+   },
+   {
+    "created": null,
+    "description": "{One sentence: what this goal achieves and why it matters.}",
+    "directory": "templates",
+    "doc_type": null,
+    "path": "templates/goal-template.md",
+    "project": null,
+    "snippet": "{One sentence: what this goal achieves and why it matters.} - Created: {YYYY-MM-DDTHH:MM} - Updated: {YYYY-MM-DDTHH:MM} - Tags: {tag1, tag2} - Status: Active - Standing: {Optional. \"yes\" for a goal th",
+    "status": "Active",
+    "tags": [
+     "{tag1",
+     "tag2}"
+    ],
+    "title": "{Goal title}",
+    "type": "template",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": null,
+    "description": "[One to two sentence description of what this document contains and why it matters.]",
+    "directory": "templates",
+    "doc_type": null,
+    "path": "templates/hyperspace-document-template.md",
+    "project": null,
+    "snippet": "[One to two sentence description of what this document contains and why it matters.] - Created: [YYYY-MM-DDTHH:MM] - Updated: [YYYY-MM-DDTHH:MM] - Tags: [tag1, tag2, tag3] - Related: [Link to related ",
+    "status": null,
+    "tags": [
+     "[tag1",
+     "tag2",
+     "tag3]"
+    ],
+    "title": "[Document Title]",
+    "type": "template",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": null,
+    "description": "{One to two sentence description of the concept.}",
+    "directory": "templates",
+    "doc_type": "Personal | Professional",
+    "path": "templates/idea-template.md",
+    "project": null,
+    "snippet": "{One to two sentence description of the concept.} - Created: {YYYY-MM-DDTHH:MM} - Updated: {YYYY-MM-DDTHH:MM} - Tags: {tag1, tag2, tag3} - Type: Personal | Professional {What's broken, missing, or pai",
+    "status": null,
+    "tags": [
+     "{tag1",
+     "tag2",
+     "tag3}"
+    ],
+    "title": "{Idea Title}",
+    "type": "template",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": "2026-02-01T00:00",
+    "description": "Use this template when creating a new page in cyber-portal or portal-cms Next.js applications.",
+    "directory": "templates",
+    "doc_type": null,
+    "path": "templates/nextjs-page-template.md",
+    "project": null,
+    "snippet": "Use this template when creating a new page in cyber-portal or portal-cms Next.js applications. - Created: 2026-02-01T00:00 - Updated: 2026-02-01T00:00 - Tags: portal, nextjs, react, architecture - Rel",
+    "status": null,
+    "tags": [
+     "portal",
+     "nextjs",
+     "react",
+     "architecture"
+    ],
+    "title": "Next.js Page Template",
+    "type": "template",
+    "updated": "2026-02-01T00:00",
+    "work_id": null
+   },
+   {
+    "created": null,
+    "description": "",
+    "directory": "templates",
+    "doc_type": null,
+    "path": "templates/tracking-template.md",
+    "project": null,
+    "snippet": "{High-level summary: estimated completion percentage, key takeaways.} {Features that are complete. Brief description of what's working.} {Features that are started but incomplete. Note what's missing.",
+    "status": null,
+    "tags": [
+     "{tag1",
+     "tag2",
+     "tag3}"
+    ],
+    "title": "{Tracking Title}",
+    "type": "template",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": null,
+    "description": "{One to two sentence description.}",
+    "directory": "templates",
+    "doc_type": "Personal | Professional",
+    "path": "templates/work-item-bug-template.md",
+    "project": "{General System Development | Curriculum Management | CYBER Range | CYBERPortal Platform}",
+    "snippet": "{One to two sentence description.} - Created: {YYYY-MM-DDTHH:MM} - Updated: {YYYY-MM-DDTHH:MM} - Tags: {tag1, tag2, tag3} - ID: {WI-N \u2014 auto-assigned, do not set manually} - Kind: Bug - Type: Personal",
+    "status": "Planned | In Progress | Complete",
+    "tags": [
+     "{tag1",
+     "tag2",
+     "tag3}"
+    ],
+    "title": "{Title}",
+    "type": "template",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": null,
+    "description": "{One to two sentence description.}",
+    "directory": "templates",
+    "doc_type": "Personal | Professional",
+    "path": "templates/work-item-spike-template.md",
+    "project": "{General System Development | Curriculum Management | CYBER Range | CYBERPortal Platform}",
+    "snippet": "{One to two sentence description.} - Created: {YYYY-MM-DDTHH:MM} - Updated: {YYYY-MM-DDTHH:MM} - Tags: {tag1, tag2, tag3} - ID: {WI-N \u2014 auto-assigned, do not set manually} - Kind: Spike - Type: Person",
+    "status": "Planned | In Progress | Complete",
+    "tags": [
+     "{tag1",
+     "tag2",
+     "tag3}"
+    ],
+    "title": "{Title}",
+    "type": "template",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": null,
+    "description": "{One to two sentence description of what this work item delivers.}",
+    "directory": "templates",
+    "doc_type": "Personal | Professional",
+    "path": "templates/work-item-template.md",
+    "project": "{General System Development | Curriculum Management | CYBER Range | CYBERPortal Platform}",
+    "snippet": "{One to two sentence description of what this work item delivers.} - Created: {YYYY-MM-DDTHH:MM} - Updated: {YYYY-MM-DDTHH:MM} - Tags: {tag1, tag2, tag3} - ID: {WI-N \u2014 auto-assigned, do not set manual",
+    "status": "Planned | In Progress | Complete",
+    "tags": [
+     "{tag1",
+     "tag2",
+     "tag3}"
+    ],
+    "title": "{Work Item Title}",
+    "type": "template",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": "2026-11-08T14:50",
+    "description": "Work on database migrations for the Search feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/database-migrations-story-16.md",
+    "project": "CYBER Range",
+    "snippet": "Work on database migrations for the Search feature. - Created: 2026-11-08T14:50 - Updated: 2026-11-13T15:56 - Tags: nextjs, testing - ID: WI-16 - Kind: Story - Type: Professional - Status: Complete - ",
+    "status": "Complete",
+    "tags": [
+     "nextjs",
+     "testing"
+    ],
+    "title": "Database Migrations story 16",
+    "type": "work-item",
+    "updated": "2026-11-13T15:56",
+    "work_id": "WI-16"
+   },
+   {
+    "created": "2026-11-16T10:44",
+    "description": "Work on database migrations for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/database-migrations-story-4.md",
+    "project": "CYBERPortal Platform",
+    "snippet": "Work on database migrations for the Range Console feature. - Created: 2026-11-16T10:44 - Updated: 2026-11-16T09:36 - Tags: architecture, python, react - ID: WI-4 - Kind: Story - Type: Professional - S",
+    "status": "Complete",
+    "tags": [
+     "architecture",
+     "python",
+     "react"
+    ],
+    "title": "Database Migrations story 4",
+    "type": "work-item",
+    "updated": "2026-11-16T09:36",
+    "work_id": "WI-4"
+   },
+   {
+    "created": "2026-12-10T10:02",
+    "description": "Work on theme engine for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/theme-engine-bug-28.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Range Console feature. - Created: 2026-12-10T10:02 - Updated: 2026-12-04T11:07 - Tags: django, portal - ID: WI-28 - Kind: Bug - Type: Professional - Status: Complete - Pro",
+    "status": "Complete",
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Theme Engine bug 28",
+    "type": "work-item",
+    "updated": "2026-12-04T11:07",
+    "work_id": "WI-28"
+   },
+   {
+    "created": "2026-11-04T09:52",
+    "description": "Work on access control for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/access-control-story-1.md",
+    "project": "General System Development",
+    "snippet": "Work on access control for the Lesson Editor feature. - Created: 2026-11-04T09:52 - Updated: 2026-12-05T09:23 - Tags: portal, architecture, range, api - ID: WI-1 - Kind: Story - Type: Professional - S",
+    "status": "In Progress",
+    "tags": [
+     "portal",
+     "architecture",
+     "range",
+     "api"
+    ],
+    "title": "Access Control story 1",
+    "type": "work-item",
+    "updated": "2026-12-05T09:23",
+    "work_id": "WI-1"
+   },
+   {
+    "created": "2026-11-11T16:01",
+    "description": "Work on access control for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/access-control-story-13.md",
+    "project": "General System Development",
+    "snippet": "Work on access control for the Lesson Editor feature. - Created: 2026-11-11T16:01 - Updated: 2026-11-14T16:23 - Tags: security, architecture - ID: WI-13 - Kind: Story - Type: Professional - Status: In",
+    "status": "In Progress",
+    "tags": [
+     "security",
+     "architecture"
+    ],
+    "title": "Access Control story 13",
+    "type": "work-item",
+    "updated": "2026-11-14T16:23",
+    "work_id": "WI-13"
+   },
+   {
+    "created": "2026-12-08T08:36",
+    "description": "Work on authentication for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/authentication-spike-2.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on authentication for the Search feature. - Created: 2026-12-08T08:36 - Updated: 2026-12-08T14:03 - Tags: portal, architecture - ID: WI-2 - Kind: Spike - Type: Professional - Status: Planned - Pr",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "architecture"
+    ],
+    "title": "Authentication spike 2",
+    "type": "work-item",
+    "updated": "2026-12-08T14:03",
+    "work_id": "WI-2"
+   },
+   {
+    "created": "2026-11-13T17:22",
+    "description": "Work on authentication for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/authentication-story-15.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on authentication for the Lesson Editor feature. - Created: 2026-11-13T17:22 - Updated: 2026-11-29T13:23 - Tags: range, portal-cms - ID: WI-15 - Kind: Story - Type: Professional - Status: Planned",
+    "status": "Planned",
+    "tags": [
+     "range",
+     "portal-cms"
+    ],
+    "title": "Authentication story 15",
+    "type": "work-item",
+    "updated": "2026-11-29T13:23",
+    "work_id": "WI-15"
+   },
+   {
+    "created": "2026-12-08T17:40",
+    "description": "Work on deployment pipeline for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/deployment-pipeline-spike-3.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on deployment pipeline for the Sign-in feature. - Created: 2026-12-08T17:40 - Updated: 2026-11-13T13:06 - Tags: security, portal-cms, search, portal - ID: WI-3 - Kind: Spike - Type: Professional ",
+    "status": "Planned",
+    "tags": [
+     "security",
+     "portal-cms",
+     "search",
+     "portal"
+    ],
+    "title": "Deployment Pipeline spike 3",
+    "type": "work-item",
+    "updated": "2026-11-13T13:06",
+    "work_id": "WI-3"
+   },
+   {
+    "created": "2026-11-08T11:56",
+    "description": "Work on file uploads for the Release Pipeline feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/file-uploads-story-26.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on file uploads for the Release Pipeline feature. - Created: 2026-11-08T11:56 - Updated: 2026-11-07T09:16 - Tags: portal, hypervisor, django - ID: WI-26 - Kind: Story - Type: Professional - Statu",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "hypervisor",
+     "django"
+    ],
+    "title": "File Uploads story 26",
+    "type": "work-item",
+    "updated": "2026-11-07T09:16",
+    "work_id": "WI-26"
+   },
+   {
+    "created": "2026-11-27T11:22",
+    "description": "Work on logging for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/logging-spike-25.md",
+    "project": "CYBERPortal Platform",
+    "snippet": "Work on logging for the Lesson Editor feature. - Created: 2026-11-27T11:22 - Updated: 2026-11-21T09:46 - Tags: portal, react, architecture - ID: WI-25 - Kind: Spike - Type: Professional - Status: Plan",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "react",
+     "architecture"
+    ],
+    "title": "Logging spike 25",
+    "type": "work-item",
+    "updated": "2026-11-21T09:46",
+    "work_id": "WI-25"
+   },
+   {
+    "created": "2026-11-04T10:27",
+    "description": "Work on reporting for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/reporting-story-27.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on reporting for the Search feature. - Created: 2026-11-04T10:27 - Updated: 2026-11-05T12:01 - Tags: portal-cms, django, api, search - ID: WI-27 - Kind: Story - Type: Professional - Status: Plann",
+    "status": "Planned",
+    "tags": [
+     "portal-cms",
+     "django",
+     "api",
+     "search"
+    ],
+    "title": "Reporting story 27",
+    "type": "work-item",
+    "updated": "2026-11-05T12:01",
+    "work_id": "WI-27"
+   },
+   {
+    "created": "2026-11-15T16:34",
+    "description": "Work on theme engine for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/theme-engine-story-14.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Sign-in feature. - Created: 2026-11-15T16:34 - Updated: 2026-12-03T13:40 - Tags: search, range - ID: WI-14 - Kind: Story - Type: Professional - Status: Planned - Project: ",
+    "status": "Planned",
+    "tags": [
+     "search",
+     "range"
+    ],
+    "title": "Theme Engine story 14",
+    "type": "work-item",
+    "updated": "2026-12-03T13:40",
+    "work_id": "WI-14"
+   }
+  ],
+  "tool": "search_hyperspace"
+ },
+ {
+  "label": "recent",
+  "result": [
+   {
+    "created": "2026-12-05T09:23",
+    "description": "About range provisioning.",
+    "directory": "notes",
+    "doc_type": null,
+    "path": "notes/note-11-range-provisioning.md",
+    "project": null,
+    "snippet": "About range provisioning. - Created: 2026-12-05T09:23 - Updated: 2026-12-10T08:04 - Tags: search, nextjs Virtual machines are provisioned from images and attached to a student network. The range provi",
+    "status": null,
+    "tags": [
+     "search",
+     "nextjs"
+    ],
+    "title": "Note 11 range provisioning",
+    "type": "note",
+    "updated": "2026-12-10T08:04",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-08T08:36",
+    "description": "Work on authentication for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/authentication-spike-2.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on authentication for the Search feature. - Created: 2026-12-08T08:36 - Updated: 2026-12-08T14:03 - Tags: portal, architecture - ID: WI-2 - Kind: Spike - Type: Professional - Status: Planned - Pr",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "architecture"
+    ],
+    "title": "Authentication spike 2",
+    "type": "work-item",
+    "updated": "2026-12-08T14:03",
+    "work_id": "WI-2"
+   },
+   {
+    "created": "2026-11-04T09:52",
+    "description": "Work on access control for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/access-control-story-1.md",
+    "project": "General System Development",
+    "snippet": "Work on access control for the Lesson Editor feature. - Created: 2026-11-04T09:52 - Updated: 2026-12-05T09:23 - Tags: portal, architecture, range, api - ID: WI-1 - Kind: Story - Type: Professional - S",
+    "status": "In Progress",
+    "tags": [
+     "portal",
+     "architecture",
+     "range",
+     "api"
+    ],
+    "title": "Access Control story 1",
+    "type": "work-item",
+    "updated": "2026-12-05T09:23",
+    "work_id": "WI-1"
+   },
+   {
+    "created": "2026-12-03T11:44",
+    "description": "About file uploads.",
+    "directory": "analysis",
+    "doc_type": null,
+    "path": "analysis/analysis-22-file-uploads.md",
+    "project": null,
+    "snippet": "About file uploads. - Created: 2026-12-03T11:44 - Updated: 2026-12-04T12:59 - Tags: range, python, hypervisor, nextjs Uploads are scanned, stored in object storage and linked to their owner. Operators",
+    "status": null,
+    "tags": [
+     "range",
+     "python",
+     "hypervisor",
+     "nextjs"
+    ],
+    "title": "Analysis 22 file uploads",
+    "type": "analysis",
+    "updated": "2026-12-04T12:59",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-10T10:02",
+    "description": "Work on theme engine for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/theme-engine-bug-28.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Range Console feature. - Created: 2026-12-10T10:02 - Updated: 2026-12-04T11:07 - Tags: django, portal - ID: WI-28 - Kind: Bug - Type: Professional - Status: Complete - Pro",
+    "status": "Complete",
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Theme Engine bug 28",
+    "type": "work-item",
+    "updated": "2026-12-04T11:07",
+    "work_id": "WI-28"
+   },
+   {
+    "created": "2026-11-15T16:34",
+    "description": "Work on theme engine for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/theme-engine-story-14.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Sign-in feature. - Created: 2026-11-15T16:34 - Updated: 2026-12-03T13:40 - Tags: search, range - ID: WI-14 - Kind: Story - Type: Professional - Status: Planned - Project: ",
+    "status": "Planned",
+    "tags": [
+     "search",
+     "range"
+    ],
+    "title": "Theme Engine story 14",
+    "type": "work-item",
+    "updated": "2026-12-03T13:40",
+    "work_id": "WI-14"
+   },
+   {
+    "created": "2026-11-07T14:56",
+    "description": "About notifications.",
+    "directory": "reference",
+    "doc_type": null,
+    "path": "reference/reference-24-notifications.md",
+    "project": null,
+    "snippet": "About notifications. - Created: 2026-11-07T14:56 - Updated: 2026-12-02T10:42 - Tags: hypervisor, security Events fan out to email and in-app channels with per-user preferences. Known limits of notific",
+    "status": null,
+    "tags": [
+     "hypervisor",
+     "security"
+    ],
+    "title": "Reference 24 notifications",
+    "type": "reference",
+    "updated": "2026-12-02T10:42",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-10T10:09",
+    "description": "About theme engine.",
+    "directory": "context",
+    "doc_type": null,
+    "path": "context/context-20-theme-engine.md",
+    "project": null,
+    "snippet": "About theme engine. - Created: 2026-11-10T10:09 - Updated: 2026-12-01T17:46 - Tags: architecture, portal Palettes are derived from an accent color and applied through design tokens. Operators check th",
+    "status": null,
+    "tags": [
+     "architecture",
+     "portal"
+    ],
+    "title": "Context 20 theme engine",
+    "type": "context",
+    "updated": "2026-12-01T17:46",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-02T15:30",
+    "description": "About range provisioning.",
+    "directory": "reference",
+    "doc_type": null,
+    "path": "reference/reference-12-range-provisioning.md",
+    "project": null,
+    "snippet": "About range provisioning. - Created: 2026-12-02T15:30 - Updated: 2026-12-01T12:05 - Tags: portal-cms, security Virtual machines are provisioned from images and attached to a student network. Known lim",
+    "status": null,
+    "tags": [
+     "portal-cms",
+     "security"
+    ],
+    "title": "Reference 12 range provisioning",
+    "type": "reference",
+    "updated": "2026-12-01T12:05",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-07T14:53",
+    "description": "About notifications.",
+    "directory": "reference",
+    "doc_type": null,
+    "path": "reference/reference-36-notifications.md",
+    "project": null,
+    "snippet": "About notifications. - Created: 2026-11-07T14:53 - Updated: 2026-11-29T16:03 - Tags: portal, testing, architecture, range Events fan out to email and in-app channels with per-user preferences. Operato",
+    "status": null,
+    "tags": [
+     "portal",
+     "testing",
+     "architecture",
+     "range"
+    ],
+    "title": "Reference 36 notifications",
+    "type": "reference",
+    "updated": "2026-11-29T16:03",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-03T09:32",
+    "description": "About access control.",
+    "directory": "patterns",
+    "doc_type": null,
+    "path": "patterns/pattern-21-access-control.md",
+    "project": null,
+    "snippet": "About access control. - Created: 2026-11-03T09:32 - Updated: 2026-11-29T16:01 - Tags: python, react Roles grant permissions and every endpoint checks them before returning data. A failure in access co",
+    "status": null,
+    "tags": [
+     "python",
+     "react"
+    ],
+    "title": "Pattern 21 access control",
+    "type": "pattern",
+    "updated": "2026-11-29T16:01",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-13T17:22",
+    "description": "Work on authentication for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/authentication-story-15.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on authentication for the Lesson Editor feature. - Created: 2026-11-13T17:22 - Updated: 2026-11-29T13:23 - Tags: range, portal-cms - ID: WI-15 - Kind: Story - Type: Professional - Status: Planned",
+    "status": "Planned",
+    "tags": [
+     "range",
+     "portal-cms"
+    ],
+    "title": "Authentication story 15",
+    "type": "work-item",
+    "updated": "2026-11-29T13:23",
+    "work_id": "WI-15"
+   },
+   {
+    "created": "2026-11-03T16:40",
+    "description": "About range provisioning.",
+    "directory": "notes",
+    "doc_type": null,
+    "path": "notes/note-35-range-provisioning.md",
+    "project": null,
+    "snippet": "About range provisioning. - Created: 2026-11-03T16:40 - Updated: 2026-11-28T16:08 - Tags: api, architecture, search, portal Virtual machines are provisioned from images and attached to a student netwo",
+    "status": null,
+    "tags": [
+     "api",
+     "architecture",
+     "search",
+     "portal"
+    ],
+    "title": "Note 35 range provisioning",
+    "type": "note",
+    "updated": "2026-11-28T16:08",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-07T15:40",
+    "description": "About file uploads.",
+    "directory": "analysis",
+    "doc_type": null,
+    "path": "analysis/analysis-10-file-uploads.md",
+    "project": null,
+    "snippet": "About file uploads. - Created: 2026-11-07T15:40 - Updated: 2026-11-26T08:12 - Tags: range, python Uploads are scanned, stored in object storage and linked to their owner. The file uploads work is trac",
+    "status": null,
+    "tags": [
+     "range",
+     "python"
+    ],
+    "title": "Analysis 10 file uploads",
+    "type": "analysis",
+    "updated": "2026-11-26T08:12",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-07T15:18",
+    "description": "About deployment pipeline.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/research-6-deployment-pipeline.md",
+    "project": null,
+    "snippet": "About deployment pipeline. - Created: 2026-12-07T15:18 - Updated: 2026-11-25T13:01 - Tags: react, hypervisor, search A pipeline builds the container image, runs tests and promotes to the next stage. A",
+    "status": null,
+    "tags": [
+     "react",
+     "hypervisor",
+     "search"
+    ],
+    "title": "Research 6 deployment pipeline",
+    "type": "research",
+    "updated": "2026-11-25T13:01",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-12T08:21",
+    "description": "About access control.",
+    "directory": "patterns",
+    "doc_type": null,
+    "path": "patterns/pattern-33-access-control.md",
+    "project": null,
+    "snippet": "About access control. - Created: 2026-11-12T08:21 - Updated: 2026-11-25T09:30 - Tags: architecture, testing, range Roles grant permissions and every endpoint checks them before returning data. Known l",
+    "status": null,
+    "tags": [
+     "architecture",
+     "testing",
+     "range"
+    ],
+    "title": "Pattern 33 access control",
+    "type": "pattern",
+    "updated": "2026-11-25T09:30",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-10T14:34",
+    "description": "About curriculum editor.",
+    "directory": "patterns",
+    "doc_type": null,
+    "path": "patterns/pattern-9-curriculum-editor.md",
+    "project": null,
+    "snippet": "About curriculum editor. - Created: 2026-11-10T14:34 - Updated: 2026-11-24T17:36 - Tags: hypervisor, security, architecture Authors compose lessons from blocks and publish them to a catalog. The curri",
+    "status": null,
+    "tags": [
+     "hypervisor",
+     "security",
+     "architecture"
+    ],
+    "title": "Pattern 9 curriculum editor",
+    "type": "pattern",
+    "updated": "2026-11-24T17:36",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-09T08:58",
+    "description": "About access control.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/adr-19-adr-19-access-control.md",
+    "project": null,
+    "snippet": "About access control. - Created: 2026-11-09T08:58 - Updated: 2026-11-23T15:42 - Tags: architecture, nextjs, api, hypervisor - Status: Proposed Roles grant permissions and every endpoint checks them be",
+    "status": "Proposed",
+    "tags": [
+     "architecture",
+     "nextjs",
+     "api",
+     "hypervisor"
+    ],
+    "title": "ADR 19: Access Control",
+    "type": "research",
+    "updated": "2026-11-23T15:42",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-27T11:22",
+    "description": "Work on logging for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/logging-spike-25.md",
+    "project": "CYBERPortal Platform",
+    "snippet": "Work on logging for the Lesson Editor feature. - Created: 2026-11-27T11:22 - Updated: 2026-11-21T09:46 - Tags: portal, react, architecture - ID: WI-25 - Kind: Spike - Type: Professional - Status: Plan",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "react",
+     "architecture"
+    ],
+    "title": "Logging spike 25",
+    "type": "work-item",
+    "updated": "2026-11-21T09:46",
+    "work_id": "WI-25"
+   },
+   {
+    "created": "2026-11-28T09:13",
+    "description": "About search indexing.",
+    "directory": "notes",
+    "doc_type": null,
+    "path": "notes/note-23-search-indexing.md",
+    "project": null,
+    "snippet": "About search indexing. - Created: 2026-11-28T09:13 - Updated: 2026-11-20T09:57 - Tags: security, testing The index splits documents into chunks and embeds each chunk for hybrid retrieval. A failure in",
+    "status": null,
+    "tags": [
+     "security",
+     "testing"
+    ],
+    "title": "Note 23 search indexing",
+    "type": "note",
+    "updated": "2026-11-20T09:57",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-19T10:47",
+    "description": "About search indexing.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/adr-7-adr-7-search-indexing.md",
+    "project": null,
+    "snippet": "About search indexing. - Created: 2026-11-19T10:47 - Updated: 2026-11-16T14:25 - Tags: portal-cms, hypervisor, python - Status: Proposed The index splits documents into chunks and embeds each chunk fo",
+    "status": "Proposed",
+    "tags": [
+     "portal-cms",
+     "hypervisor",
+     "python"
+    ],
+    "title": "ADR 7: Search Indexing",
+    "type": "research",
+    "updated": "2026-11-16T14:25",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-16T10:44",
+    "description": "Work on database migrations for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/database-migrations-story-4.md",
+    "project": "CYBERPortal Platform",
+    "snippet": "Work on database migrations for the Range Console feature. - Created: 2026-11-16T10:44 - Updated: 2026-11-16T09:36 - Tags: architecture, python, react - ID: WI-4 - Kind: Story - Type: Professional - S",
+    "status": "Complete",
+    "tags": [
+     "architecture",
+     "python",
+     "react"
+    ],
+    "title": "Database Migrations story 4",
+    "type": "work-item",
+    "updated": "2026-11-16T09:36",
+    "work_id": "WI-4"
+   },
+   {
+    "created": "2026-11-11T16:01",
+    "description": "Work on access control for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/access-control-story-13.md",
+    "project": "General System Development",
+    "snippet": "Work on access control for the Lesson Editor feature. - Created: 2026-11-11T16:01 - Updated: 2026-11-14T16:23 - Tags: security, architecture - ID: WI-13 - Kind: Story - Type: Professional - Status: In",
+    "status": "In Progress",
+    "tags": [
+     "security",
+     "architecture"
+    ],
+    "title": "Access Control story 13",
+    "type": "work-item",
+    "updated": "2026-11-14T16:23",
+    "work_id": "WI-13"
+   },
+   {
+    "created": "2026-11-14T08:16",
+    "description": "About authentication.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/research-18-authentication.md",
+    "project": null,
+    "snippet": "About authentication. - Created: 2026-11-14T08:16 - Updated: 2026-11-14T12:32 - Tags: api, search Users sign in through single sign-on and session tokens expire after eight hours. The authentication w",
+    "status": null,
+    "tags": [
+     "api",
+     "search"
+    ],
+    "title": "Research 18 authentication",
+    "type": "research",
+    "updated": "2026-11-14T12:32",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-03T12:44",
+    "description": "About curriculum editor.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/research-30-curriculum-editor.md",
+    "project": null,
+    "snippet": "About curriculum editor. - Created: 2026-12-03T12:44 - Updated: 2026-11-14T11:21 - Tags: security, api Authors compose lessons from blocks and publish them to a catalog. A failure in curriculum editor",
+    "status": null,
+    "tags": [
+     "security",
+     "api"
+    ],
+    "title": "Research 30 curriculum editor",
+    "type": "research",
+    "updated": "2026-11-14T11:21",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-08T14:50",
+    "description": "Work on database migrations for the Search feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/database-migrations-story-16.md",
+    "project": "CYBER Range",
+    "snippet": "Work on database migrations for the Search feature. - Created: 2026-11-08T14:50 - Updated: 2026-11-13T15:56 - Tags: nextjs, testing - ID: WI-16 - Kind: Story - Type: Professional - Status: Complete - ",
+    "status": "Complete",
+    "tags": [
+     "nextjs",
+     "testing"
+    ],
+    "title": "Database Migrations story 16",
+    "type": "work-item",
+    "updated": "2026-11-13T15:56",
+    "work_id": "WI-16"
+   },
+   {
+    "created": "2026-12-08T17:40",
+    "description": "Work on deployment pipeline for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/deployment-pipeline-spike-3.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on deployment pipeline for the Sign-in feature. - Created: 2026-12-08T17:40 - Updated: 2026-11-13T13:06 - Tags: security, portal-cms, search, portal - ID: WI-3 - Kind: Spike - Type: Professional ",
+    "status": "Planned",
+    "tags": [
+     "security",
+     "portal-cms",
+     "search",
+     "portal"
+    ],
+    "title": "Deployment Pipeline spike 3",
+    "type": "work-item",
+    "updated": "2026-11-13T13:06",
+    "work_id": "WI-3"
+   },
+   {
+    "created": "2026-11-29T16:43",
+    "description": "Improve deployment pipeline.",
+    "directory": "ideas",
+    "doc_type": "Professional",
+    "path": "ideas/idea-29-deployment-pipeline.md",
+    "project": null,
+    "snippet": "Improve deployment pipeline. - Created: 2026-11-29T16:43 - Updated: 2026-11-12T12:22 - Tags: django, portal - Type: Professional A pipeline builds the container image, runs tests and promotes to the n",
+    "status": null,
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Idea 29 deployment pipeline",
+    "type": "idea",
+    "updated": "2026-11-12T12:22",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-03T15:11",
+    "description": "About notifications.",
+    "directory": "context",
+    "doc_type": null,
+    "path": "context/context-32-notifications.md",
+    "project": null,
+    "snippet": "About notifications. - Created: 2026-11-03T15:11 - Updated: 2026-11-11T12:28 - Tags: django, react Events fan out to email and in-app channels with per-user preferences. A failure in notifications sur",
+    "status": null,
+    "tags": [
+     "django",
+     "react"
+    ],
+    "title": "Context 32 notifications",
+    "type": "context",
+    "updated": "2026-11-11T12:28",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-23T14:14",
+    "description": "About logging.",
+    "directory": "context",
+    "doc_type": null,
+    "path": "context/context-8-logging.md",
+    "project": null,
+    "snippet": "About logging. - Created: 2026-11-23T14:14 - Updated: 2026-11-10T09:11 - Tags: range, testing Structured logs are written with a rotating handler and shipped to a central store. Known limits of loggin",
+    "status": null,
+    "tags": [
+     "range",
+     "testing"
+    ],
+    "title": "Context 8 logging",
+    "type": "context",
+    "updated": "2026-11-10T09:11",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-08T11:56",
+    "description": "Work on file uploads for the Release Pipeline feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/file-uploads-story-26.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on file uploads for the Release Pipeline feature. - Created: 2026-11-08T11:56 - Updated: 2026-11-07T09:16 - Tags: portal, hypervisor, django - ID: WI-26 - Kind: Story - Type: Professional - Statu",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "hypervisor",
+     "django"
+    ],
+    "title": "File Uploads story 26",
+    "type": "work-item",
+    "updated": "2026-11-07T09:16",
+    "work_id": "WI-26"
+   },
+   {
+    "created": "2026-12-02T14:02",
+    "description": "Improve range provisioning.",
+    "directory": "ideas",
+    "doc_type": "Professional",
+    "path": "ideas/idea-5-range-provisioning.md",
+    "project": null,
+    "snippet": "Improve range provisioning. - Created: 2026-12-02T14:02 - Updated: 2026-11-05T16:36 - Tags: react, security, api - Type: Professional Virtual machines are provisioned from images and attached to a stu",
+    "status": null,
+    "tags": [
+     "react",
+     "security",
+     "api"
+    ],
+    "title": "Idea 5 range provisioning",
+    "type": "idea",
+    "updated": "2026-11-05T16:36",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-04T10:00",
+    "description": "About notifications.",
+    "directory": "research",
+    "doc_type": null,
+    "path": "research/adr-31-adr-31-notifications.md",
+    "project": null,
+    "snippet": "About notifications. - Created: 2026-11-04T10:00 - Updated: 2026-11-05T12:27 - Tags: portal, portal-cms - Status: Proposed Events fan out to email and in-app channels with per-user preferences. Operat",
+    "status": "Proposed",
+    "tags": [
+     "portal",
+     "portal-cms"
+    ],
+    "title": "ADR 31: Notifications",
+    "type": "research",
+    "updated": "2026-11-05T12:27",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-04T10:27",
+    "description": "Work on reporting for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/reporting-story-27.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on reporting for the Search feature. - Created: 2026-11-04T10:27 - Updated: 2026-11-05T12:01 - Tags: portal-cms, django, api, search - ID: WI-27 - Kind: Story - Type: Professional - Status: Plann",
+    "status": "Planned",
+    "tags": [
+     "portal-cms",
+     "django",
+     "api",
+     "search"
+    ],
+    "title": "Reporting story 27",
+    "type": "work-item",
+    "updated": "2026-11-05T12:01",
+    "work_id": "WI-27"
+   },
+   {
+    "created": "2026-11-04T09:00",
+    "description": "Starts with a byte order mark.",
+    "directory": "notes",
+    "doc_type": null,
+    "path": "notes/bom-note.md",
+    "project": null,
+    "snippet": "Starts with a byte order mark. - Created: 2026-11-04T09:00 - Updated: 2026-11-04T09:00 - Tags: portal, python Text.",
+    "status": null,
+    "tags": [
+     "portal",
+     "python"
+    ],
+    "title": "BOM note",
+    "type": "note",
+    "updated": "2026-11-04T09:00",
+    "work_id": null
+   },
+   {
+    "created": "2026-12-08T08:25",
+    "description": "About curriculum editor.",
+    "directory": "analysis",
+    "doc_type": null,
+    "path": "analysis/analysis-34-curriculum-editor.md",
+    "project": null,
+    "snippet": "About curriculum editor. - Created: 2026-12-08T08:25 - Updated: 2026-11-02T12:19 - Tags: range, portal-cms, search, architecture Authors compose lessons from blocks and publish them to a catalog. The ",
+    "status": null,
+    "tags": [
+     "range",
+     "portal-cms",
+     "search",
+     "architecture"
+    ],
+    "title": "Analysis 34 curriculum editor",
+    "type": "analysis",
+    "updated": "2026-11-02T12:19",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-11T10:08",
+    "description": "Improve reporting.",
+    "directory": "ideas",
+    "doc_type": "Professional",
+    "path": "ideas/idea-17-reporting.md",
+    "project": null,
+    "snippet": "Improve reporting. - Created: 2026-11-11T10:08 - Updated: 2026-11-02T10:37 - Tags: api, testing, hypervisor - Type: Professional Reports aggregate activity by week and export to spreadsheets. A failur",
+    "status": null,
+    "tags": [
+     "api",
+     "testing",
+     "hypervisor"
+    ],
+    "title": "Idea 17 reporting",
+    "type": "idea",
+    "updated": "2026-11-02T10:37",
+    "work_id": null
+   },
+   {
+    "created": "2026-11-02T00:00",
+    "description": "Missing the required sections.",
+    "directory": "ideas",
+    "doc_type": null,
+    "path": "ideas/bad-no-sections.md",
+    "project": null,
+    "snippet": "Missing the required sections. - Created: 2026-11-02 - Tags: nonsense-tag Only a concept.",
+    "status": null,
+    "tags": [
+     "nonsense-tag"
+    ],
+    "title": "Bad idea",
+    "type": "idea",
+    "updated": null,
+    "work_id": null
+   },
+   {
+    "created": "2026-02-01T00:00",
+    "description": "Use this template when creating a new Django app in the cyber-portal or portal-cms projects.",
+    "directory": "templates",
+    "doc_type": null,
+    "path": "templates/django-app-structure.md",
+    "project": null,
+    "snippet": "Use this template when creating a new Django app in the cyber-portal or portal-cms projects. - Created: 2026-02-01T00:00 - Updated: 2026-02-01T00:00 - Tags: portal, django, architecture - Related: Dja",
+    "status": null,
+    "tags": [
+     "portal",
+     "django",
+     "architecture"
+    ],
+    "title": "Django App Structure Template",
+    "type": "template",
+    "updated": "2026-02-01T00:00",
+    "work_id": null
+   },
+   {
+    "created": "2026-02-01T00:00",
+    "description": "Use this template when creating a new page in cyber-portal or portal-cms Next.js applications.",
+    "directory": "templates",
+    "doc_type": null,
+    "path": "templates/nextjs-page-template.md",
+    "project": null,
+    "snippet": "Use this template when creating a new page in cyber-portal or portal-cms Next.js applications. - Created: 2026-02-01T00:00 - Updated: 2026-02-01T00:00 - Tags: portal, nextjs, react, architecture - Rel",
+    "status": null,
+    "tags": [
+     "portal",
+     "nextjs",
+     "react",
+     "architecture"
+    ],
+    "title": "Next.js Page Template",
+    "type": "template",
+    "updated": "2026-02-01T00:00",
+    "work_id": null
+   }
+  ],
+  "tool": "recent_activity"
+ },
+ {
+  "label": "items_all",
+  "result": [
+   {
+    "created": "2026-11-04T09:52",
+    "description": "Work on access control for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/access-control-story-1.md",
+    "project": "General System Development",
+    "snippet": "Work on access control for the Lesson Editor feature. - Created: 2026-11-04T09:52 - Updated: 2026-12-05T09:23 - Tags: portal, architecture, range, api - ID: WI-1 - Kind: Story - Type: Professional - S",
+    "status": "In Progress",
+    "tags": [
+     "portal",
+     "architecture",
+     "range",
+     "api"
+    ],
+    "title": "Access Control story 1",
+    "type": "work-item",
+    "updated": "2026-12-05T09:23",
+    "work_id": "WI-1"
+   },
+   {
+    "created": "2026-11-11T16:01",
+    "description": "Work on access control for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/access-control-story-13.md",
+    "project": "General System Development",
+    "snippet": "Work on access control for the Lesson Editor feature. - Created: 2026-11-11T16:01 - Updated: 2026-11-14T16:23 - Tags: security, architecture - ID: WI-13 - Kind: Story - Type: Professional - Status: In",
+    "status": "In Progress",
+    "tags": [
+     "security",
+     "architecture"
+    ],
+    "title": "Access Control story 13",
+    "type": "work-item",
+    "updated": "2026-11-14T16:23",
+    "work_id": "WI-13"
+   },
+   {
+    "created": "2026-12-08T08:36",
+    "description": "Work on authentication for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/authentication-spike-2.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on authentication for the Search feature. - Created: 2026-12-08T08:36 - Updated: 2026-12-08T14:03 - Tags: portal, architecture - ID: WI-2 - Kind: Spike - Type: Professional - Status: Planned - Pr",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "architecture"
+    ],
+    "title": "Authentication spike 2",
+    "type": "work-item",
+    "updated": "2026-12-08T14:03",
+    "work_id": "WI-2"
+   },
+   {
+    "created": "2026-11-13T17:22",
+    "description": "Work on authentication for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/authentication-story-15.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on authentication for the Lesson Editor feature. - Created: 2026-11-13T17:22 - Updated: 2026-11-29T13:23 - Tags: range, portal-cms - ID: WI-15 - Kind: Story - Type: Professional - Status: Planned",
+    "status": "Planned",
+    "tags": [
+     "range",
+     "portal-cms"
+    ],
+    "title": "Authentication story 15",
+    "type": "work-item",
+    "updated": "2026-11-29T13:23",
+    "work_id": "WI-15"
+   },
+   {
+    "created": "2026-11-08T14:50",
+    "description": "Work on database migrations for the Search feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/database-migrations-story-16.md",
+    "project": "CYBER Range",
+    "snippet": "Work on database migrations for the Search feature. - Created: 2026-11-08T14:50 - Updated: 2026-11-13T15:56 - Tags: nextjs, testing - ID: WI-16 - Kind: Story - Type: Professional - Status: Complete - ",
+    "status": "Complete",
+    "tags": [
+     "nextjs",
+     "testing"
+    ],
+    "title": "Database Migrations story 16",
+    "type": "work-item",
+    "updated": "2026-11-13T15:56",
+    "work_id": "WI-16"
+   },
+   {
+    "created": "2026-11-16T10:44",
+    "description": "Work on database migrations for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/database-migrations-story-4.md",
+    "project": "CYBERPortal Platform",
+    "snippet": "Work on database migrations for the Range Console feature. - Created: 2026-11-16T10:44 - Updated: 2026-11-16T09:36 - Tags: architecture, python, react - ID: WI-4 - Kind: Story - Type: Professional - S",
+    "status": "Complete",
+    "tags": [
+     "architecture",
+     "python",
+     "react"
+    ],
+    "title": "Database Migrations story 4",
+    "type": "work-item",
+    "updated": "2026-11-16T09:36",
+    "work_id": "WI-4"
+   },
+   {
+    "created": "2026-12-08T17:40",
+    "description": "Work on deployment pipeline for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/deployment-pipeline-spike-3.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on deployment pipeline for the Sign-in feature. - Created: 2026-12-08T17:40 - Updated: 2026-11-13T13:06 - Tags: security, portal-cms, search, portal - ID: WI-3 - Kind: Spike - Type: Professional ",
+    "status": "Planned",
+    "tags": [
+     "security",
+     "portal-cms",
+     "search",
+     "portal"
+    ],
+    "title": "Deployment Pipeline spike 3",
+    "type": "work-item",
+    "updated": "2026-11-13T13:06",
+    "work_id": "WI-3"
+   },
+   {
+    "created": "2026-11-08T11:56",
+    "description": "Work on file uploads for the Release Pipeline feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/file-uploads-story-26.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on file uploads for the Release Pipeline feature. - Created: 2026-11-08T11:56 - Updated: 2026-11-07T09:16 - Tags: portal, hypervisor, django - ID: WI-26 - Kind: Story - Type: Professional - Statu",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "hypervisor",
+     "django"
+    ],
+    "title": "File Uploads story 26",
+    "type": "work-item",
+    "updated": "2026-11-07T09:16",
+    "work_id": "WI-26"
+   },
+   {
+    "created": "2026-11-27T11:22",
+    "description": "Work on logging for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/logging-spike-25.md",
+    "project": "CYBERPortal Platform",
+    "snippet": "Work on logging for the Lesson Editor feature. - Created: 2026-11-27T11:22 - Updated: 2026-11-21T09:46 - Tags: portal, react, architecture - ID: WI-25 - Kind: Spike - Type: Professional - Status: Plan",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "react",
+     "architecture"
+    ],
+    "title": "Logging spike 25",
+    "type": "work-item",
+    "updated": "2026-11-21T09:46",
+    "work_id": "WI-25"
+   },
+   {
+    "created": "2026-11-04T10:27",
+    "description": "Work on reporting for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/reporting-story-27.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on reporting for the Search feature. - Created: 2026-11-04T10:27 - Updated: 2026-11-05T12:01 - Tags: portal-cms, django, api, search - ID: WI-27 - Kind: Story - Type: Professional - Status: Plann",
+    "status": "Planned",
+    "tags": [
+     "portal-cms",
+     "django",
+     "api",
+     "search"
+    ],
+    "title": "Reporting story 27",
+    "type": "work-item",
+    "updated": "2026-11-05T12:01",
+    "work_id": "WI-27"
+   },
+   {
+    "created": "2026-12-10T10:02",
+    "description": "Work on theme engine for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/theme-engine-bug-28.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Range Console feature. - Created: 2026-12-10T10:02 - Updated: 2026-12-04T11:07 - Tags: django, portal - ID: WI-28 - Kind: Bug - Type: Professional - Status: Complete - Pro",
+    "status": "Complete",
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Theme Engine bug 28",
+    "type": "work-item",
+    "updated": "2026-12-04T11:07",
+    "work_id": "WI-28"
+   },
+   {
+    "created": "2026-11-15T16:34",
+    "description": "Work on theme engine for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/theme-engine-story-14.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Sign-in feature. - Created: 2026-11-15T16:34 - Updated: 2026-12-03T13:40 - Tags: search, range - ID: WI-14 - Kind: Story - Type: Professional - Status: Planned - Project: ",
+    "status": "Planned",
+    "tags": [
+     "search",
+     "range"
+    ],
+    "title": "Theme Engine story 14",
+    "type": "work-item",
+    "updated": "2026-12-03T13:40",
+    "work_id": "WI-14"
+   }
+  ],
+  "tool": "get_work_items"
+ },
+ {
+  "label": "items_status",
+  "result": [
+   {
+    "created": "2026-11-08T14:50",
+    "description": "Work on database migrations for the Search feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/database-migrations-story-16.md",
+    "project": "CYBER Range",
+    "snippet": "Work on database migrations for the Search feature. - Created: 2026-11-08T14:50 - Updated: 2026-11-13T15:56 - Tags: nextjs, testing - ID: WI-16 - Kind: Story - Type: Professional - Status: Complete - ",
+    "status": "Complete",
+    "tags": [
+     "nextjs",
+     "testing"
+    ],
+    "title": "Database Migrations story 16",
+    "type": "work-item",
+    "updated": "2026-11-13T15:56",
+    "work_id": "WI-16"
+   },
+   {
+    "created": "2026-11-16T10:44",
+    "description": "Work on database migrations for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/database-migrations-story-4.md",
+    "project": "CYBERPortal Platform",
+    "snippet": "Work on database migrations for the Range Console feature. - Created: 2026-11-16T10:44 - Updated: 2026-11-16T09:36 - Tags: architecture, python, react - ID: WI-4 - Kind: Story - Type: Professional - S",
+    "status": "Complete",
+    "tags": [
+     "architecture",
+     "python",
+     "react"
+    ],
+    "title": "Database Migrations story 4",
+    "type": "work-item",
+    "updated": "2026-11-16T09:36",
+    "work_id": "WI-4"
+   },
+   {
+    "created": "2026-12-10T10:02",
+    "description": "Work on theme engine for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/theme-engine-bug-28.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Range Console feature. - Created: 2026-12-10T10:02 - Updated: 2026-12-04T11:07 - Tags: django, portal - ID: WI-28 - Kind: Bug - Type: Professional - Status: Complete - Pro",
+    "status": "Complete",
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Theme Engine bug 28",
+    "type": "work-item",
+    "updated": "2026-12-04T11:07",
+    "work_id": "WI-28"
+   }
+  ],
+  "tool": "get_work_items"
+ },
+ {
+  "label": "items_project",
+  "result": [
+   {
+    "created": "2026-12-08T08:36",
+    "description": "Work on authentication for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/authentication-spike-2.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on authentication for the Search feature. - Created: 2026-12-08T08:36 - Updated: 2026-12-08T14:03 - Tags: portal, architecture - ID: WI-2 - Kind: Spike - Type: Professional - Status: Planned - Pr",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "architecture"
+    ],
+    "title": "Authentication spike 2",
+    "type": "work-item",
+    "updated": "2026-12-08T14:03",
+    "work_id": "WI-2"
+   },
+   {
+    "created": "2026-11-13T17:22",
+    "description": "Work on authentication for the Lesson Editor feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/authentication-story-15.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on authentication for the Lesson Editor feature. - Created: 2026-11-13T17:22 - Updated: 2026-11-29T13:23 - Tags: range, portal-cms - ID: WI-15 - Kind: Story - Type: Professional - Status: Planned",
+    "status": "Planned",
+    "tags": [
+     "range",
+     "portal-cms"
+    ],
+    "title": "Authentication story 15",
+    "type": "work-item",
+    "updated": "2026-11-29T13:23",
+    "work_id": "WI-15"
+   },
+   {
+    "created": "2026-12-08T17:40",
+    "description": "Work on deployment pipeline for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/deployment-pipeline-spike-3.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on deployment pipeline for the Sign-in feature. - Created: 2026-12-08T17:40 - Updated: 2026-11-13T13:06 - Tags: security, portal-cms, search, portal - ID: WI-3 - Kind: Spike - Type: Professional ",
+    "status": "Planned",
+    "tags": [
+     "security",
+     "portal-cms",
+     "search",
+     "portal"
+    ],
+    "title": "Deployment Pipeline spike 3",
+    "type": "work-item",
+    "updated": "2026-11-13T13:06",
+    "work_id": "WI-3"
+   },
+   {
+    "created": "2026-11-08T11:56",
+    "description": "Work on file uploads for the Release Pipeline feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/file-uploads-story-26.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on file uploads for the Release Pipeline feature. - Created: 2026-11-08T11:56 - Updated: 2026-11-07T09:16 - Tags: portal, hypervisor, django - ID: WI-26 - Kind: Story - Type: Professional - Statu",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "hypervisor",
+     "django"
+    ],
+    "title": "File Uploads story 26",
+    "type": "work-item",
+    "updated": "2026-11-07T09:16",
+    "work_id": "WI-26"
+   },
+   {
+    "created": "2026-11-04T10:27",
+    "description": "Work on reporting for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/reporting-story-27.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on reporting for the Search feature. - Created: 2026-11-04T10:27 - Updated: 2026-11-05T12:01 - Tags: portal-cms, django, api, search - ID: WI-27 - Kind: Story - Type: Professional - Status: Plann",
+    "status": "Planned",
+    "tags": [
+     "portal-cms",
+     "django",
+     "api",
+     "search"
+    ],
+    "title": "Reporting story 27",
+    "type": "work-item",
+    "updated": "2026-11-05T12:01",
+    "work_id": "WI-27"
+   },
+   {
+    "created": "2026-12-10T10:02",
+    "description": "Work on theme engine for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/theme-engine-bug-28.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Range Console feature. - Created: 2026-12-10T10:02 - Updated: 2026-12-04T11:07 - Tags: django, portal - ID: WI-28 - Kind: Bug - Type: Professional - Status: Complete - Pro",
+    "status": "Complete",
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Theme Engine bug 28",
+    "type": "work-item",
+    "updated": "2026-12-04T11:07",
+    "work_id": "WI-28"
+   },
+   {
+    "created": "2026-11-15T16:34",
+    "description": "Work on theme engine for the Sign-in feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/theme-engine-story-14.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Sign-in feature. - Created: 2026-11-15T16:34 - Updated: 2026-12-03T13:40 - Tags: search, range - ID: WI-14 - Kind: Story - Type: Professional - Status: Planned - Project: ",
+    "status": "Planned",
+    "tags": [
+     "search",
+     "range"
+    ],
+    "title": "Theme Engine story 14",
+    "type": "work-item",
+    "updated": "2026-12-03T13:40",
+    "work_id": "WI-14"
+   }
+  ],
+  "tool": "get_work_items"
+ },
+ {
+  "label": "items_tags",
+  "result": [
+   {
+    "created": "2026-11-08T11:56",
+    "description": "Work on file uploads for the Release Pipeline feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/file-uploads-story-26.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on file uploads for the Release Pipeline feature. - Created: 2026-11-08T11:56 - Updated: 2026-11-07T09:16 - Tags: portal, hypervisor, django - ID: WI-26 - Kind: Story - Type: Professional - Statu",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "hypervisor",
+     "django"
+    ],
+    "title": "File Uploads story 26",
+    "type": "work-item",
+    "updated": "2026-11-07T09:16",
+    "work_id": "WI-26"
+   },
+   {
+    "created": "2026-11-04T10:27",
+    "description": "Work on reporting for the Search feature.",
+    "directory": "work/to-do",
+    "doc_type": "Professional",
+    "path": "work/to-do/reporting-story-27.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on reporting for the Search feature. - Created: 2026-11-04T10:27 - Updated: 2026-11-05T12:01 - Tags: portal-cms, django, api, search - ID: WI-27 - Kind: Story - Type: Professional - Status: Plann",
+    "status": "Planned",
+    "tags": [
+     "portal-cms",
+     "django",
+     "api",
+     "search"
+    ],
+    "title": "Reporting story 27",
+    "type": "work-item",
+    "updated": "2026-11-05T12:01",
+    "work_id": "WI-27"
+   },
+   {
+    "created": "2026-12-10T10:02",
+    "description": "Work on theme engine for the Range Console feature.",
+    "directory": "work/done",
+    "doc_type": "Professional",
+    "path": "work/done/theme-engine-bug-28.md",
+    "project": "Curriculum Management",
+    "snippet": "Work on theme engine for the Range Console feature. - Created: 2026-12-10T10:02 - Updated: 2026-12-04T11:07 - Tags: django, portal - ID: WI-28 - Kind: Bug - Type: Professional - Status: Complete - Pro",
+    "status": "Complete",
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Theme Engine bug 28",
+    "type": "work-item",
+    "updated": "2026-12-04T11:07",
+    "work_id": "WI-28"
+   }
+  ],
+  "tool": "get_work_items"
+ },
+ {
+  "label": "tags",
+  "result": {
+   "tags": [
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "WCAG/508 compliance",
+     "name": "accessibility"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "AI and machine learning",
+     "name": "ai"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Data analytics and dashboards",
+     "name": "analytics"
+    },
+    {
+     "category": "domain",
+     "count": 8,
+     "description": "API design and integration",
+     "name": "api"
+    },
+    {
+     "category": "domain",
+     "count": 14,
+     "description": "System design and architecture",
+     "name": "architecture"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "Artillery.io load testing",
+     "name": "artillery"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "Amazon Web Services",
+     "name": "aws"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Pull request and code review",
+     "name": "code-review"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Database design and operations",
+     "name": "database"
+    },
+    {
+     "category": "application",
+     "count": 0,
+     "description": "Hypervisor PyWebView desktop application features and UI",
+     "name": "desktop-app"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "CI/CD, pipelines, and operations",
+     "name": "devops"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Developer tooling and productivity",
+     "name": "devtools"
+    },
+    {
+     "category": "technology",
+     "count": 6,
+     "description": "Django/DRF backend framework",
+     "name": "django"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Educational content and curriculum",
+     "name": "education"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Documents imported from outside hyperspace (team notes, vendor docs, external analysis)",
+     "name": "external"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Frontend patterns and components",
+     "name": "frontend"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "Git version control",
+     "name": "git"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "Apache Guacamole remote desktop",
+     "name": "guacamole"
+    },
+    {
+     "category": "application",
+     "count": 0,
+     "description": "The standalone AI chat desktop app (.hyperspace/.hyperagent/)",
+     "name": "hyperagent"
+    },
+    {
+     "category": "application",
+     "count": 0,
+     "description": "The Hyperbridge local visual bookmarking app (.hyperspace/.hyperbridge/)",
+     "name": "hyperbridge"
+    },
+    {
+     "category": "application",
+     "count": 0,
+     "description": "The Hyperline terminal emulator app (.hyperspace/.hyperline/)",
+     "name": "hyperline"
+    },
+    {
+     "category": "application",
+     "count": 8,
+     "description": "The hyperspace static site generator",
+     "name": "hypervisor"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Cloud infra and deployment",
+     "name": "infrastructure"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "JavaScript language (use 'typescript' for TypeScript code)",
+     "name": "javascript"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "Kiro AI development environment",
+     "name": "kiro"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Organization and user licensing",
+     "name": "licensing"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "Mantine UI component library",
+     "name": "mantine"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "Model Context Protocol",
+     "name": "mcp"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Data and schema migrations",
+     "name": "migration"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Minimum viable product \u2014 first functional milestone of a feature or app",
+     "name": "mvp"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "MySQL database",
+     "name": "mysql"
+    },
+    {
+     "category": "technology",
+     "count": 5,
+     "description": "Next.js framework",
+     "name": "nextjs"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Structured notes exported from Hypernote \u2014 meeting notes and session write-ups living in notes/",
+     "name": "notes"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Performance optimization and load testing",
+     "name": "performance"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Authorization, RBAC, and access control",
+     "name": "permissions"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "Playwright E2E browser testing framework",
+     "name": "playwright"
+    },
+    {
+     "category": "application",
+     "count": 14,
+     "description": "The main cyber-portal application",
+     "name": "portal"
+    },
+    {
+     "category": "application",
+     "count": 7,
+     "description": "The CMS application (portal-cms repo)",
+     "name": "portal-cms"
+    },
+    {
+     "category": "technology",
+     "count": 6,
+     "description": "Python language",
+     "name": "python"
+    },
+    {
+     "category": "application",
+     "count": 9,
+     "description": "CYBER Range VM infrastructure",
+     "name": "range"
+    },
+    {
+     "category": "technology",
+     "count": 7,
+     "description": "React frontend library",
+     "name": "react"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "User registration, onboarding, and account creation workflows",
+     "name": "registration"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Release changelogs and deploy-push summaries (qa to prod)",
+     "name": "release"
+    },
+    {
+     "category": "domain",
+     "count": 8,
+     "description": "Search functionality",
+     "name": "search"
+    },
+    {
+     "category": "domain",
+     "count": 8,
+     "description": "Security and access control",
+     "name": "security"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "Terraform infrastructure as code",
+     "name": "terraform"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "TypeScript language \u2014 the Playwright test tier (test/) is the platform's first and only TypeScript",
+     "name": "typescript"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "User experience and interface design",
+     "name": "ux"
+    },
+    {
+     "category": "domain",
+     "count": 0,
+     "description": "Input validation, data integrity checks, and form validation logic",
+     "name": "validation"
+    },
+    {
+     "category": "technology",
+     "count": 0,
+     "description": "WebGL/WebGL2 GPU rendering and GLSL shaders",
+     "name": "webgl"
+    }
+   ],
+   "total_documents": 51
+  },
+  "tool": "get_tags"
+ },
+ {
+  "label": "add_tag_ok",
+  "result": {
+   "success": true,
+   "tag": {
+    "category": "technology",
+    "description": "Usage telemetry",
+    "name": "telemetry"
+   }
+  },
+  "tool": "add_tag"
+ },
+ {
+  "label": "add_tag_dup",
+  "result": {
+   "error": "Tag 'telemetry' already exists in the registry."
+  },
+  "tool": "add_tag"
+ },
+ {
+  "label": "add_tag_bad",
+  "result": {
+   "error": "Tag must be lowercase. Got: 'Bad_Tag'"
+  },
+  "tool": "add_tag"
+ },
+ {
+  "label": "validate_all",
+  "result": {
+   "by_directory": {
+    "analysis": {
+     "total": 3,
+     "violations": 0
+    },
+    "context": {
+     "total": 4,
+     "violations": 2
+    },
+    "ideas": {
+     "total": 4,
+     "violations": 4
+    },
+    "notes": {
+     "total": 4,
+     "violations": 2
+    },
+    "patterns": {
+     "total": 3,
+     "violations": 1
+    },
+    "reference": {
+     "total": 3,
+     "violations": 1
+    },
+    "research": {
+     "total": 6,
+     "violations": 0
+    },
+    "work": {
+     "total": 12,
+     "violations": 1
+    }
+   },
+   "skipped": 12,
+   "top_issues": [
+    {
+     "count": 7,
+     "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+     "rule": "tag-unknown"
+    },
+    {
+     "count": 6,
+     "message": "Missing required section '## Related' for idea documents.",
+     "rule": "structure-missing-section"
+    },
+    {
+     "count": 2,
+     "message": "Missing 'Updated:' metadata field.",
+     "rule": "metadata-missing-updated"
+    },
+    {
+     "count": 1,
+     "message": "Missing 'Created:' metadata field.",
+     "rule": "metadata-missing-created"
+    },
+    {
+     "count": 1,
+     "message": "Created date should include time (YYYY-MM-DDTHH:MM). Got: '2026-11-02'",
+     "rule": "metadata-date-format"
+    },
+    {
+     "count": 1,
+     "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+     "rule": "tag-count-low"
+    },
+    {
+     "count": 1,
+     "message": "File starts with a UTF-8 byte-order mark, which breaks the H1 when rendered. Re-save as UTF-8 without BOM.",
+     "rule": "encoding-bom"
+    }
+   ],
+   "total_documents": 39,
+   "valid": 28,
+   "violations": 11,
+   "violations_by_file": {
+    "context/bad-bold-meta.md": [
+     {
+      "line": null,
+      "message": "Missing 'Created:' metadata field.",
+      "rule": "metadata-missing-created"
+     },
+     {
+      "line": null,
+      "message": "Missing 'Updated:' metadata field.",
+      "rule": "metadata-missing-updated"
+     }
+    ],
+    "context/context-8-logging.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     }
+    ],
+    "ideas/bad-no-sections.md": [
+     {
+      "line": 5,
+      "message": "Created date should include time (YYYY-MM-DDTHH:MM). Got: '2026-11-02'",
+      "rule": "metadata-date-format"
+     },
+     {
+      "line": null,
+      "message": "Missing 'Updated:' metadata field.",
+      "rule": "metadata-missing-updated"
+     },
+     {
+      "line": null,
+      "message": "Tag 'nonsense-tag' is not in the canonical registry.",
+      "rule": "tag-unknown"
+     },
+     {
+      "line": null,
+      "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+      "rule": "tag-count-low"
+     },
+     {
+      "line": null,
+      "message": "Missing required section '## Problem' for idea documents.",
+      "rule": "structure-missing-section"
+     },
+     {
+      "line": null,
+      "message": "Missing required section '## Rough Solution Plan' for idea documents.",
+      "rule": "structure-missing-section"
+     },
+     {
+      "line": null,
+      "message": "Missing required section '## Related' for idea documents.",
+      "rule": "structure-missing-section"
+     }
+    ],
+    "ideas/idea-17-reporting.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     },
+     {
+      "line": null,
+      "message": "Missing required section '## Related' for idea documents.",
+      "rule": "structure-missing-section"
+     }
+    ],
+    "ideas/idea-29-deployment-pipeline.md": [
+     {
+      "line": null,
+      "message": "Missing required section '## Related' for idea documents.",
+      "rule": "structure-missing-section"
+     }
+    ],
+    "ideas/idea-5-range-provisioning.md": [
+     {
+      "line": null,
+      "message": "Missing required section '## Related' for idea documents.",
+      "rule": "structure-missing-section"
+     }
+    ],
+    "notes/bom-note.md": [
+     {
+      "line": 1,
+      "message": "File starts with a UTF-8 byte-order mark, which breaks the H1 when rendered. Re-save as UTF-8 without BOM.",
+      "rule": "encoding-bom"
+     }
+    ],
+    "notes/note-23-search-indexing.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     }
+    ],
+    "patterns/pattern-33-access-control.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     }
+    ],
+    "reference/reference-36-notifications.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     }
+    ],
+    "work/done/database-migrations-story-16.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     }
+    ]
+   }
+  },
+  "tool": "validate_document"
+ },
+ {
+  "label": "validate_bad_idea",
+  "result": {
+   "path": "ideas/bad-no-sections.md",
+   "valid": false,
+   "violations": [
+    {
+     "line": 5,
+     "message": "Created date should include time (YYYY-MM-DDTHH:MM). Got: '2026-11-02'",
+     "rule": "metadata-date-format"
+    },
+    {
+     "line": null,
+     "message": "Missing 'Updated:' metadata field.",
+     "rule": "metadata-missing-updated"
+    },
+    {
+     "line": null,
+     "message": "Tag 'nonsense-tag' is not in the canonical registry.",
+     "rule": "tag-unknown"
+    },
+    {
+     "line": null,
+     "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+     "rule": "tag-count-low"
+    },
+    {
+     "line": null,
+     "message": "Missing required section '## Problem' for idea documents.",
+     "rule": "structure-missing-section"
+    },
+    {
+     "line": null,
+     "message": "Missing required section '## Rough Solution Plan' for idea documents.",
+     "rule": "structure-missing-section"
+    },
+    {
+     "line": null,
+     "message": "Missing required section '## Related' for idea documents.",
+     "rule": "structure-missing-section"
+    }
+   ]
+  },
+  "tool": "validate_document"
+ },
+ {
+  "label": "validate_bold",
+  "result": {
+   "path": "context/bad-bold-meta.md",
+   "valid": false,
+   "violations": [
+    {
+     "line": null,
+     "message": "Missing 'Created:' metadata field.",
+     "rule": "metadata-missing-created"
+    },
+    {
+     "line": null,
+     "message": "Missing 'Updated:' metadata field.",
+     "rule": "metadata-missing-updated"
+    }
+   ]
+  },
+  "tool": "validate_document"
+ },
+ {
+  "label": "validate_wi",
+  "result": {
+   "path": "work/to-do/access-control-story-1.md",
+   "valid": true,
+   "violations": []
+  },
+  "tool": "validate_document"
+ },
+ {
+  "label": "audit_story",
+  "result": {
+   "claims": {
+    "checked": 1,
+    "issues": {},
+    "truncated": false,
+    "unverifiable": 1,
+    "verified": 0
+   },
+   "clean": true,
+   "message": "Work item passes all checks. 1 claim(s) verified against the codebase, no pattern conformance issues, steering compliance satisfied.",
+   "path": "work/to-do/access-control-story-1.md",
+   "pattern_conformance": {
+    "count": 0,
+    "findings": []
+   },
+   "steering_compliance": {
+    "count": 0,
+    "findings": []
+   },
+   "summary": {
+    "claims_issues": 0,
+    "claims_verified": 0,
+    "open_questions_researched": 0,
+    "open_questions_with_evidence": 0,
+    "pattern_conformance_issues": 0,
+    "steering_compliance_issues": 0,
+    "total_findings": 0
+   }
+  },
+  "tool": "audit_work_item"
+ },
+ {
+  "label": "audit_bug",
+  "result": {
+   "claims": {
+    "checked": 0,
+    "issues": {},
+    "truncated": false,
+    "unverifiable": 0,
+    "verified": 0
+   },
+   "clean": true,
+   "message": "Work item passes all checks. 0 claim(s) verified against the codebase, no pattern conformance issues, steering compliance satisfied.",
+   "path": "work/done/theme-engine-bug-28.md",
+   "pattern_conformance": {
+    "count": 0,
+    "findings": []
+   },
+   "steering_compliance": {
+    "count": 0,
+    "findings": []
+   },
+   "summary": {
+    "claims_issues": 0,
+    "claims_verified": 0,
+    "open_questions_researched": 0,
+    "open_questions_with_evidence": 0,
+    "pattern_conformance_issues": 0,
+    "steering_compliance_issues": 0,
+    "total_findings": 0
+   }
+  },
+  "tool": "audit_work_item"
+ },
+ {
+  "label": "audit_missing",
+  "result": {
+   "error": "Work item 'no-such-item' not found in work/to-do/ or work/done/."
+  },
+  "tool": "audit_work_item"
+ },
+ {
+  "label": "claims",
+  "result": {
+   "claims_checked": 1,
+   "claims_truncated": false,
+   "clean": true,
+   "message": "No implementation gaps found. All 1 verifiable claim(s) in work/to-do/access-control-story-1.md were checked against the codebase and hold up (or carried no verifiable line reference).",
+   "path": "work/to-do/access-control-story-1.md"
+  },
+  "tool": "validate_work_item_claims"
+ },
+ {
+  "label": "claims_spike",
+  "result": {
+   "claims_checked": 0,
+   "claims_truncated": false,
+   "clean": true,
+   "message": "No implementation gaps found. All 0 verifiable claim(s) in work/to-do/authentication-spike-2.md were checked against the codebase and hold up (or carried no verifiable line reference).",
+   "path": "work/to-do/authentication-spike-2.md"
+  },
+  "tool": "validate_work_item_claims"
+ },
+ {
+  "label": "progress",
+  "result": {
+   "actionable_lines": [],
+   "assignee": "Josh Wooten",
+   "assignee_initials": "JW",
+   "author_prefix_disagreements": [],
+   "branch_candidates": {},
+   "coverage": {
+    "actionable": 0,
+    "already_checked": 0,
+    "assessed": 0,
+    "likely": 0,
+    "not_found": 0,
+    "satisfied": 0,
+    "tasks_total": 2,
+    "unassessable": 2
+   },
+   "fetched": {},
+   "findings": [
+    {
+     "checked": false,
+     "confidence": "none",
+     "evidence": [],
+     "line": 42,
+     "removal": false,
+     "text": "Implement access control",
+     "verdict": "unassessable",
+     "why": "no resolvable file reference in task text"
+    },
+    {
+     "checked": false,
+     "confidence": "none",
+     "evidence": [],
+     "line": 43,
+     "removal": false,
+     "text": "Write tests for access control",
+     "verdict": "unassessable",
+     "why": "no resolvable file reference in task text"
+    }
+   ],
+   "freshness_hours": {},
+   "note": "Only pushed work is visible to git - a teammate working locally produces no evidence. Findings are advisory; this tool never edits a document.",
+   "ok": true,
+   "repos_scoped": [],
+   "scope_basis": "fallback: all repos",
+   "work_item": "work/to-do/access-control-story-1.md"
+  },
+  "tool": "check_task_progress"
+ },
+ {
+  "label": "create_story",
+  "result": {
+   "id": "WI-100",
+   "path": "work/to-do/parity-story.md",
+   "slug": "parity-story",
+   "success": true,
+   "tags": [
+    "portal",
+    "search"
+   ],
+   "title": "Parity story"
+  },
+  "tool": "create_document"
+ },
+ {
+  "label": "create_bug",
+  "result": {
+   "id": "WI-101",
+   "path": "work/to-do/parity-bug.md",
+   "slug": "parity-bug",
+   "success": true,
+   "tags": [
+    "portal"
+   ],
+   "title": "Parity bug",
+   "warnings": [
+    {
+     "line": null,
+     "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+     "rule": "tag-count-low"
+    },
+    {
+     "line": null,
+     "message": "Missing required section '## Tasks' for work-item documents.",
+     "rule": "structure-missing-section"
+    }
+   ]
+  },
+  "tool": "create_document"
+ },
+ {
+  "label": "create_spike",
+  "result": {
+   "id": "WI-102",
+   "path": "work/to-do/parity-spike.md",
+   "slug": "parity-spike",
+   "success": true,
+   "tags": [
+    "api"
+   ],
+   "title": "Parity spike",
+   "warnings": [
+    {
+     "line": null,
+     "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+     "rule": "tag-count-low"
+    },
+    {
+     "line": null,
+     "message": "Missing required section '## Tasks' for work-item documents.",
+     "rule": "structure-missing-section"
+    }
+   ]
+  },
+  "tool": "create_document"
+ },
+ {
+  "label": "create_idea",
+  "result": {
+   "path": "ideas/parity-idea.md",
+   "slug": "parity-idea",
+   "success": true,
+   "tags": [
+    "search"
+   ],
+   "title": "Parity idea",
+   "warnings": [
+    {
+     "line": null,
+     "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+     "rule": "tag-count-low"
+    }
+   ]
+  },
+  "tool": "create_document"
+ },
+ {
+  "label": "create_doc",
+  "result": {
+   "path": "notes/parity-doc.md",
+   "slug": "parity-doc",
+   "success": true,
+   "tags": [
+    "notes"
+   ],
+   "title": "Parity doc",
+   "warnings": [
+    {
+     "line": null,
+     "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+     "rule": "tag-count-low"
+    }
+   ]
+  },
+  "tool": "create_document"
+ },
+ {
+  "label": "create_adr",
+  "result": {
+   "path": "research/adr-99-parity-adr.md",
+   "slug": "adr-99-parity-adr",
+   "success": true,
+   "tags": [
+    "architecture"
+   ],
+   "title": "Parity adr",
+   "warnings": [
+    {
+     "line": null,
+     "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+     "rule": "tag-count-low"
+    }
+   ]
+  },
+  "tool": "create_document"
+ },
+ {
+  "label": "create_bad_tag",
+  "result": {
+   "error": "Tag validation failed.",
+   "valid_tags": [],
+   "violations": [
+    {
+     "message": "Tag 'nonexistent' is not in the canonical registry.",
+     "suggestions": [],
+     "tag": "nonexistent"
+    }
+   ]
+  },
+  "tool": "create_document"
+ },
+ {
+  "label": "create_no_feature",
+  "result": {
+   "error": "Feature is required for work-items: the name of the feature this work item belongs to."
+  },
+  "tool": "create_document"
+ },
+ {
+  "label": "update_status",
+  "result": {
+   "path": "work/to-do/access-control-story-1.md",
+   "success": true,
+   "updated_fields": [
+    "status: In Progress"
+   ],
+   "updated_timestamp": "2026-12-17T12:00"
+  },
+  "tool": "update_document"
+ },
+ {
+  "label": "update_bad_transition",
+  "result": {
+   "error": "Cannot transition from 'Complete' to 'Not Started'. Valid transitions from 'Complete': none (immutable)."
+  },
+  "tool": "update_document"
+ },
+ {
+  "label": "update_meta",
+  "result": {
+   "path": "work/to-do/logging-spike-25.md",
+   "success": true,
+   "updated_fields": [
+    "tags: python, api",
+    "assignee: Jane Doe",
+    "horizon: Sprint+1"
+   ],
+   "updated_timestamp": "2026-12-17T12:00"
+  },
+  "tool": "update_document"
+ },
+ {
+  "label": "update_bad_project",
+  "result": {
+   "error": "Project 'Nope' is not in the registry."
+  },
+  "tool": "update_document"
+ },
+ {
+  "label": "move_not_done",
+  "result": {
+   "new_path": "work/done/access-control-story-13.md",
+   "old_path": "work/to-do/access-control-story-13.md",
+   "source_deleted": true,
+   "success": true,
+   "updated_backlinks": [
+    "_index.md"
+   ]
+  },
+  "tool": "move_work_item"
+ },
+ {
+  "label": "move_done",
+  "result": {
+   "error": "Work item not found: work/to-do/theme-engine-bug-28.md"
+  },
+  "tool": "move_work_item"
+ },
+ {
+  "label": "end_sprint",
+  "result": {
+   "affected_files": [
+    "work/to-do/logging-spike-25.md"
+   ],
+   "files_updated": 1,
+   "success": true,
+   "summary": {
+    "Backlog (unchanged)": 8,
+    "No horizon (unchanged)": 0,
+    "Sprint (rolled over)": 2,
+    "Sprint+1 -> Sprint": 1,
+    "Sprint+2 -> Sprint+1": 0,
+    "Sprint+3 -> Sprint+2": 0
+   }
+  },
+  "tool": "end_sprint"
+ },
+ {
+  "label": "stale",
+  "result": {
+   "stale_analysis": [
+    {
+     "days_stale": 44,
+     "last_updated": "2026-11-02T12:19",
+     "path": "analysis/analysis-34-curriculum-editor.md",
+     "status": null,
+     "tags": [
+      "range",
+      "portal-cms",
+      "search",
+      "architecture"
+     ],
+     "title": "Analysis 34 curriculum editor"
+    },
+    {
+     "days_stale": 21,
+     "last_updated": "2026-11-26T08:12",
+     "path": "analysis/analysis-10-file-uploads.md",
+     "status": null,
+     "tags": [
+      "range",
+      "python"
+     ],
+     "title": "Analysis 10 file uploads"
+    }
+   ],
+   "stale_contexts": [
+    {
+     "days_stale": 37,
+     "last_updated": "2026-11-10T09:11",
+     "path": "context/context-8-logging.md",
+     "status": null,
+     "tags": [
+      "range",
+      "testing"
+     ],
+     "title": "Context 8 logging"
+    },
+    {
+     "days_stale": 35,
+     "last_updated": "2026-11-11T12:28",
+     "path": "context/context-32-notifications.md",
+     "status": null,
+     "tags": [
+      "django",
+      "react"
+     ],
+     "title": "Context 32 notifications"
+    }
+   ],
+   "stale_ideas": [
+    {
+     "days_stale": 45,
+     "last_updated": "2026-11-02T00:00",
+     "path": "ideas/bad-no-sections.md",
+     "status": null,
+     "tags": [
+      "nonsense-tag"
+     ],
+     "title": "Bad idea"
+    },
+    {
+     "days_stale": 45,
+     "last_updated": "2026-11-02T10:37",
+     "path": "ideas/idea-17-reporting.md",
+     "status": null,
+     "tags": [
+      "api",
+      "testing",
+      "hypervisor"
+     ],
+     "title": "Idea 17 reporting"
+    },
+    {
+     "days_stale": 41,
+     "last_updated": "2026-11-05T16:36",
+     "path": "ideas/idea-5-range-provisioning.md",
+     "status": null,
+     "tags": [
+      "react",
+      "security",
+      "api"
+     ],
+     "title": "Idea 5 range provisioning"
+    },
+    {
+     "days_stale": 34,
+     "last_updated": "2026-11-12T12:22",
+     "path": "ideas/idea-29-deployment-pipeline.md",
+     "status": null,
+     "tags": [
+      "django",
+      "portal"
+     ],
+     "title": "Idea 29 deployment pipeline"
+    }
+   ],
+   "stale_notes": [
+    {
+     "days_stale": 43,
+     "last_updated": "2026-11-04T09:00",
+     "path": "notes/bom-note.md",
+     "status": null,
+     "tags": [
+      "portal",
+      "python"
+     ],
+     "title": "BOM note"
+    },
+    {
+     "days_stale": 27,
+     "last_updated": "2026-11-20T09:57",
+     "path": "notes/note-23-search-indexing.md",
+     "status": null,
+     "tags": [
+      "security",
+      "testing"
+     ],
+     "title": "Note 23 search indexing"
+    }
+   ],
+   "stale_patterns": [
+    {
+     "days_stale": 22,
+     "last_updated": "2026-11-25T09:30",
+     "path": "patterns/pattern-33-access-control.md",
+     "status": null,
+     "tags": [
+      "architecture",
+      "testing",
+      "range"
+     ],
+     "title": "Pattern 33 access control"
+    },
+    {
+     "days_stale": 22,
+     "last_updated": "2026-11-24T17:36",
+     "path": "patterns/pattern-9-curriculum-editor.md",
+     "status": null,
+     "tags": [
+      "hypervisor",
+      "security",
+      "architecture"
+     ],
+     "title": "Pattern 9 curriculum editor"
+    }
+   ],
+   "stale_researchs": [
+    {
+     "days_stale": 41,
+     "last_updated": "2026-11-05T12:27",
+     "path": "research/adr-31-adr-31-notifications.md",
+     "status": "Proposed",
+     "tags": [
+      "portal",
+      "portal-cms"
+     ],
+     "title": "ADR 31: Notifications"
+    },
+    {
+     "days_stale": 33,
+     "last_updated": "2026-11-14T11:21",
+     "path": "research/research-30-curriculum-editor.md",
+     "status": null,
+     "tags": [
+      "security",
+      "api"
+     ],
+     "title": "Research 30 curriculum editor"
+    },
+    {
+     "days_stale": 32,
+     "last_updated": "2026-11-14T12:32",
+     "path": "research/research-18-authentication.md",
+     "status": null,
+     "tags": [
+      "api",
+      "search"
+     ],
+     "title": "Research 18 authentication"
+    },
+    {
+     "days_stale": 30,
+     "last_updated": "2026-11-16T14:25",
+     "path": "research/adr-7-adr-7-search-indexing.md",
+     "status": "Proposed",
+     "tags": [
+      "portal-cms",
+      "hypervisor",
+      "python"
+     ],
+     "title": "ADR 7: Search Indexing"
+    },
+    {
+     "days_stale": 23,
+     "last_updated": "2026-11-23T15:42",
+     "path": "research/adr-19-adr-19-access-control.md",
+     "status": "Proposed",
+     "tags": [
+      "architecture",
+      "nextjs",
+      "api",
+      "hypervisor"
+     ],
+     "title": "ADR 19: Access Control"
+    },
+    {
+     "days_stale": 21,
+     "last_updated": "2026-11-25T13:01",
+     "path": "research/research-6-deployment-pipeline.md",
+     "status": null,
+     "tags": [
+      "react",
+      "hypervisor",
+      "search"
+     ],
+     "title": "Research 6 deployment pipeline"
+    }
+   ],
+   "stale_templates": [
+    {
+     "days_stale": 319,
+     "last_updated": "2026-02-01T00:00",
+     "path": "templates/django-app-structure.md",
+     "status": null,
+     "tags": [
+      "portal",
+      "django",
+      "architecture"
+     ],
+     "title": "Django App Structure Template"
+    },
+    {
+     "days_stale": 319,
+     "last_updated": "2026-02-01T00:00",
+     "path": "templates/nextjs-page-template.md",
+     "status": null,
+     "tags": [
+      "portal",
+      "nextjs",
+      "react",
+      "architecture"
+     ],
+     "title": "Next.js Page Template"
+    }
+   ],
+   "stale_work-items": [
+    {
+     "days_stale": 41,
+     "last_updated": "2026-11-05T12:01",
+     "path": "work/to-do/reporting-story-27.md",
+     "status": "Planned",
+     "tags": [
+      "portal-cms",
+      "django",
+      "api",
+      "search"
+     ],
+     "title": "Reporting story 27"
+    },
+    {
+     "days_stale": 40,
+     "last_updated": "2026-11-07T09:16",
+     "path": "work/to-do/file-uploads-story-26.md",
+     "status": "Planned",
+     "tags": [
+      "portal",
+      "hypervisor",
+      "django"
+     ],
+     "title": "File Uploads story 26"
+    },
+    {
+     "days_stale": 33,
+     "last_updated": "2026-11-13T15:56",
+     "path": "work/done/database-migrations-story-16.md",
+     "status": "Complete",
+     "tags": [
+      "nextjs",
+      "testing"
+     ],
+     "title": "Database Migrations story 16"
+    },
+    {
+     "days_stale": 33,
+     "last_updated": "2026-11-13T13:06",
+     "path": "work/to-do/deployment-pipeline-spike-3.md",
+     "status": "Planned",
+     "tags": [
+      "security",
+      "portal-cms",
+      "search",
+      "portal"
+     ],
+     "title": "Deployment Pipeline spike 3"
+    },
+    {
+     "days_stale": 31,
+     "last_updated": "2026-11-16T09:36",
+     "path": "work/done/database-migrations-story-4.md",
+     "status": "Complete",
+     "tags": [
+      "architecture",
+      "python",
+      "react"
+     ],
+     "title": "Database Migrations story 4"
+    }
+   ],
+   "threshold_days": 20,
+   "total_stale": 25
+  },
+  "tool": "stale_documents"
+ },
+ {
+  "label": "health",
+  "result": {
+   "by_directory": {
+    "analysis": {
+     "total": 3,
+     "violations": 0
+    },
+    "context": {
+     "total": 4,
+     "violations": 2
+    },
+    "ideas": {
+     "total": 5,
+     "violations": 5
+    },
+    "notes": {
+     "total": 5,
+     "violations": 3
+    },
+    "patterns": {
+     "total": 3,
+     "violations": 1
+    },
+    "reference": {
+     "total": 3,
+     "violations": 1
+    },
+    "research": {
+     "total": 7,
+     "violations": 1
+    },
+    "work": {
+     "total": 15,
+     "violations": 3
+    }
+   },
+   "current": {
+    "skipped": 13,
+    "total": 45,
+    "valid": 29,
+    "violations": 16
+   },
+   "docs_added_since_last": 0,
+   "previous": null,
+   "template_drift": {
+    "checked": 6,
+    "drift_detected": [],
+    "in_sync": true
+   },
+   "top_remaining_issues": [
+    {
+     "count": 8,
+     "message": "Missing required section '## Tasks' for work-item documents.",
+     "rule": "structure-missing-section"
+    },
+    {
+     "count": 7,
+     "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+     "rule": "tag-unknown"
+    },
+    {
+     "count": 6,
+     "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+     "rule": "tag-count-low"
+    },
+    {
+     "count": 2,
+     "message": "Missing 'Updated:' metadata field.",
+     "rule": "metadata-missing-updated"
+    },
+    {
+     "count": 1,
+     "message": "Missing 'Created:' metadata field.",
+     "rule": "metadata-missing-created"
+    }
+   ],
+   "trend": "unknown",
+   "violations_by_file": {
+    "context/bad-bold-meta.md": [
+     {
+      "line": null,
+      "message": "Missing 'Created:' metadata field.",
+      "rule": "metadata-missing-created"
+     },
+     {
+      "line": null,
+      "message": "Missing 'Updated:' metadata field.",
+      "rule": "metadata-missing-updated"
+     }
+    ],
+    "context/context-8-logging.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     }
+    ],
+    "ideas/bad-no-sections.md": [
+     {
+      "line": 5,
+      "message": "Created date should include time (YYYY-MM-DDTHH:MM). Got: '2026-11-02'",
+      "rule": "metadata-date-format"
+     },
+     {
+      "line": null,
+      "message": "Missing 'Updated:' metadata field.",
+      "rule": "metadata-missing-updated"
+     },
+     {
+      "line": null,
+      "message": "Tag 'nonsense-tag' is not in the canonical registry.",
+      "rule": "tag-unknown"
+     },
+     {
+      "line": null,
+      "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+      "rule": "tag-count-low"
+     },
+     {
+      "line": null,
+      "message": "Missing required section '## Problem' for idea documents.",
+      "rule": "structure-missing-section"
+     },
+     {
+      "line": null,
+      "message": "Missing required section '## Rough Solution Plan' for idea documents.",
+      "rule": "structure-missing-section"
+     },
+     {
+      "line": null,
+      "message": "Missing required section '## Related' for idea documents.",
+      "rule": "structure-missing-section"
+     }
+    ],
+    "ideas/idea-17-reporting.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     },
+     {
+      "line": null,
+      "message": "Missing required section '## Related' for idea documents.",
+      "rule": "structure-missing-section"
+     }
+    ],
+    "ideas/idea-29-deployment-pipeline.md": [
+     {
+      "line": null,
+      "message": "Missing required section '## Related' for idea documents.",
+      "rule": "structure-missing-section"
+     }
+    ],
+    "ideas/idea-5-range-provisioning.md": [
+     {
+      "line": null,
+      "message": "Missing required section '## Related' for idea documents.",
+      "rule": "structure-missing-section"
+     }
+    ],
+    "ideas/parity-idea.md": [
+     {
+      "line": null,
+      "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+      "rule": "tag-count-low"
+     }
+    ],
+    "notes/bom-note.md": [
+     {
+      "line": 1,
+      "message": "File starts with a UTF-8 byte-order mark, which breaks the H1 when rendered. Re-save as UTF-8 without BOM.",
+      "rule": "encoding-bom"
+     }
+    ],
+    "notes/note-23-search-indexing.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     }
+    ],
+    "notes/parity-doc.md": [
+     {
+      "line": null,
+      "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+      "rule": "tag-count-low"
+     }
+    ],
+    "patterns/pattern-33-access-control.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     }
+    ],
+    "reference/reference-36-notifications.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     }
+    ],
+    "research/adr-99-parity-adr.md": [
+     {
+      "line": null,
+      "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+      "rule": "tag-count-low"
+     }
+    ],
+    "work/done/database-migrations-story-16.md": [
+     {
+      "line": null,
+      "message": "Tag 'testing' is not in the canonical registry. Did you mean: licensing?",
+      "rule": "tag-unknown"
+     }
+    ],
+    "work/to-do/parity-bug.md": [
+     {
+      "line": null,
+      "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+      "rule": "tag-count-low"
+     },
+     {
+      "line": null,
+      "message": "Missing required section '## Tasks' for work-item documents.",
+      "rule": "structure-missing-section"
+     }
+    ],
+    "work/to-do/parity-spike.md": [
+     {
+      "line": null,
+      "message": "Only 1 tag(s). Convention recommends 2-4 tags.",
+      "rule": "tag-count-low"
+     },
+     {
+      "line": null,
+      "message": "Missing required section '## Tasks' for work-item documents.",
+      "rule": "structure-missing-section"
+     }
+    ]
+   }
+  },
+  "tool": "health_report"
+ },
+ {
+  "label": "tag_analytics",
+  "result": {
+   "co_occurrence": [
+    {
+     "count": 5,
+     "percentage": 10.9,
+     "tags": [
+      "architecture",
+      "portal"
+     ]
+    },
+    {
+     "count": 4,
+     "percentage": 8.7,
+     "tags": [
+      "architecture",
+      "range"
+     ]
+    },
+    {
+     "count": 3,
+     "percentage": 6.5,
+     "tags": [
+      "portal-cms",
+      "search"
+     ]
+    },
+    {
+     "count": 3,
+     "percentage": 6.5,
+     "tags": [
+      "range",
+      "testing"
+     ]
+    },
+    {
+     "count": 3,
+     "percentage": 6.5,
+     "tags": [
+      "django",
+      "portal"
+     ]
+    },
+    {
+     "count": 3,
+     "percentage": 6.5,
+     "tags": [
+      "api",
+      "architecture"
+     ]
+    },
+    {
+     "count": 3,
+     "percentage": 6.5,
+     "tags": [
+      "api",
+      "search"
+     ]
+    },
+    {
+     "count": 3,
+     "percentage": 6.5,
+     "tags": [
+      "portal",
+      "search"
+     ]
+    },
+    {
+     "count": 2,
+     "percentage": 4.3,
+     "tags": [
+      "python",
+      "range"
+     ]
+    },
+    {
+     "count": 2,
+     "percentage": 4.3,
+     "tags": [
+      "hypervisor",
+      "nextjs"
+     ]
+    },
+    {
+     "count": 2,
+     "percentage": 4.3,
+     "tags": [
+      "hypervisor",
+      "python"
+     ]
+    },
+    {
+     "count": 2,
+     "percentage": 4.3,
+     "tags": [
+      "architecture",
+      "search"
+     ]
+    },
+    {
+     "count": 2,
+     "percentage": 4.3,
+     "tags": [
+      "portal-cms",
+      "range"
+     ]
+    },
+    {
+     "count": 2,
+     "percentage": 4.3,
+     "tags": [
+      "range",
+      "search"
+     ]
+    },
+    {
+     "count": 2,
+     "percentage": 4.3,
+     "tags": [
+      "api",
+      "hypervisor"
+     ]
+    }
+   ],
+   "merge_candidates": [],
+   "orphaned_tags": [
+    "nonsense-tag",
+    "testing"
+   ],
+   "summary": {
+    "avg_tags_per_doc": 2.3,
+    "tags_actively_used": 13,
+    "total_documents": 46,
+    "total_tags_in_registry": 51
+   },
+   "underused": [
+    {
+     "count": 0,
+     "tag": "mantine"
+    },
+    {
+     "count": 0,
+     "tag": "terraform"
+    },
+    {
+     "count": 0,
+     "tag": "javascript"
+    },
+    {
+     "count": 0,
+     "tag": "mysql"
+    },
+    {
+     "count": 0,
+     "tag": "aws"
+    },
+    {
+     "count": 0,
+     "tag": "git"
+    },
+    {
+     "count": 0,
+     "tag": "mcp"
+    },
+    {
+     "count": 0,
+     "tag": "kiro"
+    },
+    {
+     "count": 0,
+     "tag": "artillery"
+    },
+    {
+     "count": 0,
+     "tag": "guacamole"
+    },
+    {
+     "count": 0,
+     "tag": "ux"
+    },
+    {
+     "count": 0,
+     "tag": "database"
+    },
+    {
+     "count": 0,
+     "tag": "infrastructure"
+    },
+    {
+     "count": 0,
+     "tag": "devops"
+    },
+    {
+     "count": 0,
+     "tag": "permissions"
+    },
+    {
+     "count": 0,
+     "tag": "performance"
+    },
+    {
+     "count": 0,
+     "tag": "accessibility"
+    },
+    {
+     "count": 0,
+     "tag": "education"
+    },
+    {
+     "count": 0,
+     "tag": "devtools"
+    },
+    {
+     "count": 0,
+     "tag": "code-review"
+    },
+    {
+     "count": 0,
+     "tag": "frontend"
+    },
+    {
+     "count": 0,
+     "tag": "analytics"
+    },
+    {
+     "count": 0,
+     "tag": "migration"
+    },
+    {
+     "count": 0,
+     "tag": "licensing"
+    },
+    {
+     "count": 0,
+     "tag": "ai"
+    },
+    {
+     "count": 0,
+     "tag": "registration"
+    },
+    {
+     "count": 0,
+     "tag": "validation"
+    },
+    {
+     "count": 0,
+     "tag": "desktop-app"
+    },
+    {
+     "count": 0,
+     "tag": "hyperagent"
+    },
+    {
+     "count": 0,
+     "tag": "playwright"
+    },
+    {
+     "count": 0,
+     "tag": "hyperline"
+    },
+    {
+     "count": 0,
+     "tag": "hyperbridge"
+    },
+    {
+     "count": 0,
+     "tag": "webgl"
+    },
+    {
+     "count": 0,
+     "tag": "external"
+    },
+    {
+     "count": 0,
+     "tag": "mvp"
+    },
+    {
+     "count": 0,
+     "tag": "typescript"
+    },
+    {
+     "count": 0,
+     "tag": "release"
+    },
+    {
+     "count": 0,
+     "tag": "telemetry"
+    },
+    {
+     "count": 1,
+     "tag": "notes"
+    }
+   ]
+  },
+  "tool": "tag_analytics"
+ },
+ {
+  "label": "brief",
+  "result": {
+   "active_work": [
+    {
+     "last_touched": "today",
+     "path": "work/to-do/access-control-story-1.md",
+     "project": "General System Development",
+     "tags": [
+      "portal",
+      "architecture",
+      "range",
+      "api"
+     ],
+     "tasks_completed": 0,
+     "tasks_remaining": 2,
+     "tasks_total": 2,
+     "title": "Access Control story 1"
+    }
+   ],
+   "planned_items": [
+    {
+     "path": "work/to-do/authentication-spike-2.md",
+     "project": "Curriculum Management",
+     "tags": [
+      "portal",
+      "architecture"
+     ],
+     "title": "Authentication spike 2"
+    },
+    {
+     "path": "work/to-do/authentication-story-15.md",
+     "project": "Curriculum Management",
+     "tags": [
+      "range",
+      "portal-cms"
+     ],
+     "title": "Authentication story 15"
+    },
+    {
+     "path": "work/to-do/deployment-pipeline-spike-3.md",
+     "project": "Curriculum Management",
+     "tags": [
+      "security",
+      "portal-cms",
+      "search",
+      "portal"
+     ],
+     "title": "Deployment Pipeline spike 3"
+    },
+    {
+     "path": "work/to-do/file-uploads-story-26.md",
+     "project": "Curriculum Management",
+     "tags": [
+      "portal",
+      "hypervisor",
+      "django"
+     ],
+     "title": "File Uploads story 26"
+    },
+    {
+     "path": "work/to-do/logging-spike-25.md",
+     "project": "CYBERPortal Platform",
+     "tags": [
+      "python",
+      "api"
+     ],
+     "title": "Logging spike 25"
+    },
+    {
+     "path": "work/to-do/parity-bug.md",
+     "project": "CYBER Range",
+     "tags": [
+      "portal"
+     ],
+     "title": "Parity bug"
+    },
+    {
+     "path": "work/to-do/parity-spike.md",
+     "project": "General System Development",
+     "tags": [
+      "api"
+     ],
+     "title": "Parity spike"
+    },
+    {
+     "path": "work/to-do/parity-story.md",
+     "project": "Curriculum Management",
+     "tags": [
+      "portal",
+      "search"
+     ],
+     "title": "Parity story"
+    },
+    {
+     "path": "work/to-do/reporting-story-27.md",
+     "project": "Curriculum Management",
+     "tags": [
+      "portal-cms",
+      "django",
+      "api",
+      "search"
+     ],
+     "title": "Reporting story 27"
+    },
+    {
+     "path": "work/to-do/theme-engine-story-14.md",
+     "project": "Curriculum Management",
+     "tags": [
+      "search",
+      "range"
+     ],
+     "title": "Theme Engine story 14"
+    }
+   ],
+   "project_filter": null,
+   "recent_activity": [
+    {
+     "age": "today",
+     "date": "2026-12-17T12:00",
+     "path": "ideas/parity-idea.md",
+     "title": "Parity idea",
+     "type": "idea"
+    },
+    {
+     "age": "today",
+     "date": "2026-12-17T12:00",
+     "path": "notes/parity-doc.md",
+     "title": "Parity doc",
+     "type": "note"
+    },
+    {
+     "age": "today",
+     "date": "2026-12-17T12:00",
+     "path": "research/adr-99-parity-adr.md",
+     "title": "ADR 99: Parity adr",
+     "type": "research"
+    },
+    {
+     "age": "today",
+     "date": "2026-12-17T00:00",
+     "path": "_index.md",
+     "title": "Hyperspace Knowledge Index",
+     "type": "document"
+    },
+    {
+     "age": "1 week ago",
+     "date": "2026-12-10T08:04",
+     "path": "notes/note-11-range-provisioning.md",
+     "title": "Note 11 range provisioning",
+     "type": "note"
+    },
+    {
+     "age": "1 week ago",
+     "date": "2026-12-04T12:59",
+     "path": "analysis/analysis-22-file-uploads.md",
+     "title": "Analysis 22 file uploads",
+     "type": "analysis"
+    }
+   ],
+   "recent_completions": [
+    {
+     "completed": "2026-12-17T12:00",
+     "path": "work/done/access-control-story-13.md",
+     "title": "Access Control story 13"
+    },
+    {
+     "completed": "2026-12-04T11:07",
+     "path": "work/done/theme-engine-bug-28.md",
+     "title": "Theme Engine bug 28"
+    }
+   ],
+   "stale_items": [],
+   "summary": {
+    "active_count": 1,
+    "planned_count": 10,
+    "recently_completed": 2,
+    "stale_count": 0
+   }
+  },
+  "tool": "session_brief"
+ },
+ {
+  "label": "brief_project",
+  "result": {
+   "active_work": [],
+   "planned_items": [
+    {
+     "path": "work/to-do/parity-bug.md",
+     "project": "CYBER Range",
+     "tags": [
+      "portal"
+     ],
+     "title": "Parity bug"
+    }
+   ],
+   "project_filter": "CYBER Range",
+   "recent_activity": [],
+   "recent_completions": [],
+   "stale_items": [],
+   "summary": {
+    "active_count": 0,
+    "planned_count": 1,
+    "recently_completed": 0,
+    "stale_count": 0
+   }
+  },
+  "tool": "session_brief"
+ },
+ {
+  "label": "next_action",
+  "result": {
+   "suggestions": [],
+   "summary": {
+    "possibly_blocked": 0,
+    "promotable_ideas": 0,
+    "ready_to_complete": 0,
+    "ready_to_resume": 0,
+    "ready_to_start": 0
+   },
+   "total": 0
+  },
+  "tool": "suggest_next_action"
+ },
+ {
+  "label": "context_wi",
+  "result": {
+   "backlinks": [
+    {
+     "path": "_index.md",
+     "snippet": "This index provides a navigable map of all content in hyperspace. Use it to discover related documents and understand what knowledge exists across the workspace. - Work - Actionable work items with de",
+     "title": "Hyperspace Knowledge Index",
+     "type": "document"
+    }
+   ],
+   "linked_docs": [],
+   "related_by_tags": [
+    {
+     "path": "notes/note-35-range-provisioning.md",
+     "shared_tags": [
+      "api",
+      "architecture",
+      "portal"
+     ],
+     "snippet": "About range provisioning. - Created: 2026-11-03T16:40 - Updated: 2026-11-28T16:08 - Tags: api, architecture, search, portal Virtual machines are provisioned from images and attached to a student netwo",
+     "title": "Note 35 range provisioning",
+     "type": "note"
+    },
+    {
+     "path": "reference/reference-36-notifications.md",
+     "shared_tags": [
+      "architecture",
+      "portal",
+      "range"
+     ],
+     "snippet": "About notifications. - Created: 2026-11-07T14:53 - Updated: 2026-11-29T16:03 - Tags: portal, testing, architecture, range Events fan out to email and in-app channels with per-user preferences. Operato",
+     "title": "Reference 36 notifications",
+     "type": "reference"
+    },
+    {
+     "path": "analysis/analysis-34-curriculum-editor.md",
+     "shared_tags": [
+      "architecture",
+      "range"
+     ],
+     "snippet": "About curriculum editor. - Created: 2026-12-08T08:25 - Updated: 2026-11-02T12:19 - Tags: range, portal-cms, search, architecture Authors compose lessons from blocks and publish them to a catalog. The ",
+     "title": "Analysis 34 curriculum editor",
+     "type": "analysis"
+    },
+    {
+     "path": "context/context-20-theme-engine.md",
+     "shared_tags": [
+      "architecture",
+      "portal"
+     ],
+     "snippet": "About theme engine. - Created: 2026-11-10T10:09 - Updated: 2026-12-01T17:46 - Tags: architecture, portal Palettes are derived from an accent color and applied through design tokens. Operators check th",
+     "title": "Context 20 theme engine",
+     "type": "context"
+    },
+    {
+     "path": "patterns/pattern-33-access-control.md",
+     "shared_tags": [
+      "architecture",
+      "range"
+     ],
+     "snippet": "About access control. - Created: 2026-11-12T08:21 - Updated: 2026-11-25T09:30 - Tags: architecture, testing, range Roles grant permissions and every endpoint checks them before returning data. Known l",
+     "title": "Pattern 33 access control",
+     "type": "pattern"
+    },
+    {
+     "path": "research/adr-19-adr-19-access-control.md",
+     "shared_tags": [
+      "api",
+      "architecture"
+     ],
+     "snippet": "About access control. - Created: 2026-11-09T08:58 - Updated: 2026-11-23T15:42 - Tags: architecture, nextjs, api, hypervisor - Status: Proposed Roles grant permissions and every endpoint checks them be",
+     "title": "ADR 19: Access Control",
+     "type": "research"
+    },
+    {
+     "path": "templates/django-app-structure.md",
+     "shared_tags": [
+      "architecture",
+      "portal"
+     ],
+     "snippet": "Use this template when creating a new Django app in the cyber-portal or portal-cms projects. - Created: 2026-02-01T00:00 - Updated: 2026-02-01T00:00 - Tags: portal, django, architecture - Related: Dja",
+     "title": "Django App Structure Template",
+     "type": "template"
+    },
+    {
+     "path": "templates/nextjs-page-template.md",
+     "shared_tags": [
+      "architecture",
+      "portal"
+     ],
+     "snippet": "Use this template when creating a new page in cyber-portal or portal-cms Next.js applications. - Created: 2026-02-01T00:00 - Updated: 2026-02-01T00:00 - Tags: portal, nextjs, react, architecture - Rel",
+     "title": "Next.js Page Template",
+     "type": "template"
+    },
+    {
+     "path": "work/to-do/authentication-spike-2.md",
+     "shared_tags": [
+      "architecture",
+      "portal"
+     ],
+     "snippet": "Work on authentication for the Search feature. - Created: 2026-12-08T08:36 - Updated: 2026-12-08T14:03 - Tags: portal, architecture - ID: WI-2 - Kind: Spike - Type: Professional - Status: Planned - Pr",
+     "title": "Authentication spike 2",
+     "type": "work-item"
+    }
+   ],
+   "stats": {
+    "backlinks": 1,
+    "outlinks": 0,
+    "related": 9
+   },
+   "work_item": {
+    "content": "# Access Control story 1\n\nWork on access control for the Lesson Editor feature.\n\n- Created: 2026-11-04T09:52\n- Updated: 2026-12-17T12:00\n- Tags: portal, architecture, range, api\n- ID: WI-1\n- Kind: Story\n- Type: Professional\n- Status: In Progress\n- Project: General System Development\n- Feature: Lesson Editor\n- Assignee: Josh Wooten\n- Horizon: Backlog\n\n---\n## Overview\n\nAs an operator, I want access control to work, so that the Lesson Editor feature is reliable. Roles grant permissions and every endpoint checks them before returning data. A failure in access control surfaces as a toast and a log line. The access control work is tracked and reviewed every sprint.\n\n---\n\n## Design\n\nRoles grant permissions and every endpoint checks them before returning data. Operators check the access control behavior after each release. The access control work is tracked and reviewed every sprint. A failure in access control surfaces as a toast and a log line.\n\nSee `sample-repo/api/views.py` for the entry point.\n\n---\n\n## Acceptance Criteria\n\n### Behavior\n- Access Control works end to end\n- Failures are visible\n\n---\n\n## Tasks\n\n- [ ] Implement access control\n- [ ] Write tests for access control\n\n---\n\n## Implementation Notes\n\n> [!NOTE]\n> Populate this section during implementation.\n",
+    "created": "2026-11-04T09:52",
+    "description": "Work on access control for the Lesson Editor feature.",
+    "path": "work/to-do/access-control-story-1.md",
+    "project": "General System Development",
+    "status": "In Progress",
+    "tags": [
+     "portal",
+     "architecture",
+     "range",
+     "api"
+    ],
+    "tasks_completed": 0,
+    "tasks_total": 2,
+    "title": "Access Control story 1",
+    "updated": "2026-12-17T12:00"
+   }
+  },
+  "tool": "context_for_work_item"
+ },
+ {
+  "label": "migrate_dry",
+  "result": {
+   "change_breakdown": [
+    {
+     "count": 6,
+     "type": "unknown tag replaced"
+    },
+    {
+     "count": 2,
+     "type": "bold\u2192dash-prefixed format"
+    },
+    {
+     "count": 2,
+     "type": "missing Updated added"
+    },
+    {
+     "count": 1,
+     "type": "date format normalized"
+    },
+    {
+     "count": 1,
+     "type": "unknown tag removed"
+    }
+   ],
+   "dry_run": true,
+   "needs_migration": 8,
+   "results": [
+    {
+     "changes": [
+      "Converted bold metadata 'Created' to dash-prefixed format",
+      "Converted bold metadata 'Tags' to dash-prefixed format",
+      "Added missing Updated: 2026-11-03T10:00"
+     ],
+     "diff": {
+      "new_metadata": [
+       "- Created: 2026-11-03T10:00",
+       "- Updated: 2026-11-03T10:00",
+       "- Tags: portal"
+      ],
+      "old_metadata": [
+       "**Created:** 2026-11-03T10:00",
+       "**Tags:** portal"
+      ]
+     },
+     "dry_run": true,
+     "migrated": false,
+     "path": "context/bad-bold-meta.md"
+    },
+    {
+     "changes": [
+      "Replaced unknown tag 'testing' \u2192 'licensing'"
+     ],
+     "diff": {
+      "new_metadata": [
+       "- Created: 2026-11-23T14:14",
+       "- Updated: 2026-11-10T09:11",
+       "- Tags: range, licensing"
+      ],
+      "old_metadata": [
+       "- Created: 2026-11-23T14:14",
+       "- Updated: 2026-11-10T09:11",
+       "- Tags: range, testing"
+      ]
+     },
+     "dry_run": true,
+     "migrated": false,
+     "path": "context/context-8-logging.md"
+    },
+    {
+     "changes": [
+      "Normalized Created date: '2026-11-02' \u2192 '2026-11-02T00:00'",
+      "Added missing Updated: 2026-11-02T00:00",
+      "Removed unknown tag 'nonsense-tag' (no close match)"
+     ],
+     "diff": {
+      "new_metadata": [
+       "- Created: 2026-11-02T00:00",
+       "- Updated: 2026-11-02T00:00",
+       "- Tags: "
+      ],
+      "old_metadata": [
+       "- Created: 2026-11-02",
+       "- Tags: nonsense-tag"
+      ]
+     },
+     "dry_run": true,
+     "migrated": false,
+     "path": "ideas/bad-no-sections.md"
+    },
+    {
+     "changes": [
+      "Replaced unknown tag 'testing' \u2192 'licensing'"
+     ],
+     "diff": {
+      "new_metadata": [
+       "- Created: 2026-11-11T10:08",
+       "- Updated: 2026-11-02T10:37",
+       "- Tags: api, licensing, hypervisor",
+       "- Type: Professional"
+      ],
+      "old_metadata": [
+       "- Created: 2026-11-11T10:08",
+       "- Updated: 2026-11-02T10:37",
+       "- Tags: api, testing, hypervisor",
+       "- Type: Professional"
+      ]
+     },
+     "dry_run": true,
+     "migrated": false,
+     "path": "ideas/idea-17-reporting.md"
+    },
+    {
+     "changes": [
+      "Replaced unknown tag 'testing' \u2192 'licensing'"
+     ],
+     "diff": {
+      "new_metadata": [
+       "- Created: 2026-11-28T09:13",
+       "- Updated: 2026-11-20T09:57",
+       "- Tags: security, licensing"
+      ],
+      "old_metadata": [
+       "- Created: 2026-11-28T09:13",
+       "- Updated: 2026-11-20T09:57",
+       "- Tags: security, testing"
+      ]
+     },
+     "dry_run": true,
+     "migrated": false,
+     "path": "notes/note-23-search-indexing.md"
+    },
+    {
+     "changes": [
+      "Replaced unknown tag 'testing' \u2192 'licensing'"
+     ],
+     "diff": {
+      "new_metadata": [
+       "- Created: 2026-11-12T08:21",
+       "- Updated: 2026-11-25T09:30",
+       "- Tags: architecture, licensing, range"
+      ],
+      "old_metadata": [
+       "- Created: 2026-11-12T08:21",
+       "- Updated: 2026-11-25T09:30",
+       "- Tags: architecture, testing, range"
+      ]
+     },
+     "dry_run": true,
+     "migrated": false,
+     "path": "patterns/pattern-33-access-control.md"
+    },
+    {
+     "changes": [
+      "Replaced unknown tag 'testing' \u2192 'licensing'"
+     ],
+     "diff": {
+      "new_metadata": [
+       "- Created: 2026-11-07T14:53",
+       "- Updated: 2026-11-29T16:03",
+       "- Tags: portal, licensing, architecture, range"
+      ],
+      "old_metadata": [
+       "- Created: 2026-11-07T14:53",
+       "- Updated: 2026-11-29T16:03",
+       "- Tags: portal, testing, architecture, range"
+      ]
+     },
+     "dry_run": true,
+     "migrated": false,
+     "path": "reference/reference-36-notifications.md"
+    },
+    {
+     "changes": [
+      "Replaced unknown tag 'testing' \u2192 'licensing'"
+     ],
+     "diff": {
+      "new_metadata": [
+       "- Created: 2026-11-08T14:50",
+       "- Updated: 2026-11-13T15:56",
+       "- Tags: nextjs, licensing",
+       "- ID: WI-16"
+      ],
+      "old_metadata": [
+       "- Created: 2026-11-08T14:50",
+       "- Updated: 2026-11-13T15:56",
+       "- Tags: nextjs, testing",
+       "- ID: WI-16"
+      ]
+     },
+     "dry_run": true,
+     "migrated": false,
+     "path": "work/done/database-migrations-story-16.md"
+    }
+   ],
+   "summary": "8 docs need migration. 6 unknown tag replaced, 2 bold\u2192dash-prefixed format, 2 missing Updated added, 1 date format normalized, 1 unknown tag removed",
+   "total_changes": 12,
+   "total_scanned": 58
+  },
+  "tool": "migrate_document"
+ },
+ {
+  "label": "migrate_one_dry",
+  "result": {
+   "changes": [
+    "Normalized Created date: '2026-11-02' \u2192 '2026-11-02T00:00'",
+    "Added missing Updated: 2026-11-02T00:00",
+    "Removed unknown tag 'nonsense-tag' (no close match)"
+   ],
+   "diff": {
+    "new_metadata": [
+     "- Created: 2026-11-02T00:00",
+     "- Updated: 2026-11-02T00:00",
+     "- Tags: "
+    ],
+    "old_metadata": [
+     "- Created: 2026-11-02",
+     "- Tags: nonsense-tag"
+    ]
+   },
+   "dry_run": true,
+   "migrated": false,
+   "path": "ideas/bad-no-sections.md"
+  },
+  "tool": "migrate_document"
+ },
+ {
+  "label": "changelog",
+  "result": {
+   "current_conventions": {
+    "canonical_order": [
+     "Created",
+     "Updated",
+     "Tags",
+     "ID",
+     "Type",
+     "Status",
+     "Project",
+     "Severity",
+     "Affected",
+     "Related"
+    ],
+    "date_format": "YYYY-MM-DDTHH:MM",
+    "metadata_format": "- Key: value (dash-prefixed)",
+    "optional_fields": [
+     "Type",
+     "Status",
+     "Project",
+     "Severity",
+     "Affected",
+     "Related"
+    ],
+    "required_fields": [
+     "Created",
+     "Updated",
+     "Tags"
+    ]
+   },
+   "latest_change_date": "2026-06-08",
+   "total_versions": 3,
+   "versions": [
+    {
+     "changes": [
+      "Added Project field to work items"
+     ],
+     "date": "2026-01-01"
+    },
+    {
+     "changes": [
+      "Renamed Date \u2192 Created",
+      "Added Updated field"
+     ],
+     "date": "2026-03-15"
+    },
+    {
+     "changes": [
+      "Added doc_type field to work items and ideas"
+     ],
+     "date": "2026-06-08"
+    }
+   ]
+  },
+  "tool": "get_schema_changelog"
+ },
+ {
+  "label": "suggest_tags",
+  "result": {
+   "suggestions": [
+    {
+     "confidence": 1.0,
+     "reason": "Matches: endpoint, django, rest",
+     "tag": "django"
+    },
+    {
+     "confidence": 0.72,
+     "reason": "Matches: range",
+     "tag": "range"
+    },
+    {
+     "confidence": 0.67,
+     "reason": "Matches: endpoint, rest",
+     "tag": "api"
+    },
+    {
+     "confidence": 0.63,
+     "reason": "Matches: security",
+     "tag": "security"
+    },
+    {
+     "confidence": 0.6,
+     "reason": "Matches: permissions",
+     "tag": "permissions"
+    }
+   ],
+   "total_candidates": 5
+  },
+  "tool": "suggest_tags"
+ },
+ {
+  "label": "similar",
+  "result": {
+   "proposed_tags": [
+    "portal",
+    "portal-cms"
+   ],
+   "recommendation": "review_existing",
+   "similar": [
+    {
+     "path": "work/to-do/file-uploads-story-26.md",
+     "reason": "semantic similarity 68%; title 72% match; shared tags: portal",
+     "score": 0.681,
+     "similarity": "medium",
+     "title": "File Uploads story 26",
+     "title_match": 72,
+     "type": "work-item"
+    },
+    {
+     "path": "analysis/analysis-10-file-uploads.md",
+     "reason": "semantic similarity 66%; title 66% match",
+     "score": 0.663,
+     "similarity": "low",
+     "title": "Analysis 10 file uploads",
+     "title_match": 66,
+     "type": "analysis"
+    },
+    {
+     "path": "analysis/analysis-22-file-uploads.md",
+     "reason": "semantic similarity 66%; title 66% match",
+     "score": 0.66,
+     "similarity": "low",
+     "title": "Analysis 22 file uploads",
+     "title_match": 66,
+     "type": "analysis"
+    },
+    {
+     "path": "context/bad-bold-meta.md",
+     "reason": "semantic similarity 58%",
+     "score": 0.582,
+     "similarity": "low",
+     "title": "Bold metadata",
+     "title_match": 31,
+     "type": "context"
+    },
+    {
+     "path": "work/done/database-migrations-story-4.md",
+     "reason": "semantic similarity 56%",
+     "score": 0.564,
+     "similarity": "low",
+     "title": "Database Migrations story 4",
+     "title_match": 20,
+     "type": "work-item"
+    }
+   ]
+  },
+  "tool": "similar_documents"
+ },
+ {
+  "label": "outline",
+  "result": {
+   "description_analyzed": "Add a search box to the Range Console that filters labs by tag",
+   "similar_existing": [
+    {
+     "path": "ideas/idea-5-range-provisioning.md",
+     "similarity": "low",
+     "title": "Idea 5 range provisioning"
+    },
+    {
+     "path": "reference/reference-12-range-provisioning.md",
+     "similarity": "low",
+     "title": "Reference 12 range provisioning"
+    },
+    {
+     "path": "notes/note-23-search-indexing.md",
+     "similarity": "low",
+     "title": "Note 23 search indexing"
+    }
+   ],
+   "suggested_ac": {
+    "A search box to the Range Console that filters labs by tag": [
+     "Core functionality works as described",
+     "Edge cases are handled gracefully",
+     "Changes do not break existing functionality"
+    ]
+   },
+   "suggested_overview": "As a user, I want add a search box to the range console that filters labs by tag, so that the system better serves its intended purpose.",
+   "suggested_project": "CYBER Range",
+   "suggested_tags": [
+    "search",
+    "range"
+   ],
+   "suggested_tasks": [
+    "Investigate current implementation",
+    "Implement core changes",
+    "Verify changes work end-to-end"
+   ],
+   "suggested_title": "A search box to the Range Console that filters labs by tag"
+  },
+  "tool": "outline_work_item"
+ },
+ {
+  "label": "semantic_hybrid",
+  "result": [
+   {
+    "below_floor": false,
+    "chunk_id": 5,
+    "confidence": "high",
+    "content": "# Context 20 theme engine\n\nAbout theme engine.\n\n\n\n## Summary\n\nPalettes are derived from an accent color and applied through design tokens. Operators check the theme engine behavior after each release. Known limits of theme engine are listed with their workarounds. The theme engine work is tracked and reviewed every sprint.\n\n## Details\n\nPalettes are derived from an accent color and applied through design tokens. A failure in theme engine surfaces as a toast and a log line. The theme engine work is tracked and reviewed every sprint. Known limits of theme engine are listed with their workarounds.\n\n## Sources\n\n1. [Docs](https://example.com)",
+    "doc_type": "context",
+    "matched_by": "vector",
+    "path": "context/context-20-theme-engine.md",
+    "project": null,
+    "rerank_score": 0.9992,
+    "score": 0.0369,
+    "section": null,
+    "similarity": 0.7273,
+    "source_type": "doc",
+    "status": null,
+    "tags": [
+     "architecture",
+     "portal"
+    ],
+    "title": "Context 20 theme engine",
+    "token_count": 139,
+    "updated": "2026-12-01T17:46"
+   },
+   {
+    "below_floor": false,
+    "chunk_id": 39,
+    "confidence": "high",
+    "content": "# Theme Engine story 14\n\nWork on theme engine for the Sign-in feature.\n\n- Kind: Story\n- Feature: Sign-in\n- Assignee: Josh Wooten\n- Horizon: Backlog\n\n## Overview\n\nAs an operator, I want theme engine to work, so that the Sign-in feature is reliable. Palettes are derived from an accent color and applied through design tokens. Operators check the theme engine behavior after each release. The theme engine work is tracked and reviewed every sprint.\n\n---\n\n## Design\n\nPalettes are derived from an accent color and applied through design tokens. A failure in theme engine surfaces as a toast and a log line. Operators check the theme engine behavior after each release. The theme engine work is tracked and reviewed every sprint.\n\nSee `sample-repo/api/views.py` for the entry point.\n\n---\n\n## Acceptance Criteria\n\n### Behavior\n- Theme Engine works end to end\n- Failures are visible\n\n---\n\n## Tasks\n\n- [ ] Implement theme engine\n- [ ] Write tests for theme engine\n\n---\n\n## Implementation Notes\n\n> [!NOTE]\n> Populate this section during implementation.",
+    "doc_type": "work-item",
+    "matched_by": "vector",
+    "path": "work/to-do/theme-engine-story-14.md",
+    "project": "Curriculum Management",
+    "rerank_score": 0.9973,
+    "score": 0.0358,
+    "section": null,
+    "similarity": 0.6123,
+    "source_type": "doc",
+    "status": "Planned",
+    "tags": [
+     "search",
+     "range"
+    ],
+    "title": "Theme Engine story 14",
+    "token_count": 243,
+    "updated": "2026-12-03T13:40"
+   },
+   {
+    "below_floor": false,
+    "chunk_id": 30,
+    "confidence": "high",
+    "content": "# Theme Engine bug 28\n\nWork on theme engine for the Range Console feature.\n\n- Kind: Bug\n- Feature: Range Console\n- Assignee: Josh Wooten\n- Horizon: Sprint\n\n## Overview\n\nAs an operator, I want theme engine to work, so that the Range Console feature is reliable. Palettes are derived from an accent color and applied through design tokens. Known limits of theme engine are listed with their workarounds. A failure in theme engine surfaces as a toast and a log line.\n\n---\n\n## Problem\n\nPalettes are derived from an accent color and applied through design tokens. Known limits of theme engine are listed with their workarounds. A failure in theme engine surfaces as a toast and a log line.\n\n---\n\n## Root Cause\n\nNot yet diagnosed.\n\n---\n\n## Location\n\nBlame unavailable: no file or line range was given.\n\n---\n\n## Fix\n\nPalettes are derived from an accent color and applied through design tokens. Operators check the theme engine behavior after each release.\n\n---\n\n## Acceptance Criteria\n\n### Behavior\n- Theme Engine works end to end\n- Failures are visible\n\n---\n\n## Testing\n\nReproduce and confirm the fix.\n\n---\n\n## Tasks\n\n- [x] Implement theme engine\n- [ ] Write tests for theme engine\n\n---\n\n## Implementation Notes\n\n> [!NOTE]\n> Populate this section during implementation.",
+    "doc_type": "work-item",
+    "matched_by": "vector",
+    "path": "work/done/theme-engine-bug-28.md",
+    "project": "Curriculum Management",
+    "rerank_score": 0.9978,
+    "score": 0.0364,
+    "section": null,
+    "similarity": 0.6455,
+    "source_type": "doc",
+    "status": "Complete",
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Theme Engine bug 28",
+    "token_count": 290,
+    "updated": "2026-12-04T11:07"
+   },
+   {
+    "below_floor": true,
+    "chunk_id": 12,
+    "confidence": "low",
+    "content": "# BOM note\n\nStarts with a byte order mark.\n\n\n\n## Summary\n\nText.",
+    "doc_type": "note",
+    "matched_by": "vector",
+    "path": "notes/bom-note.md",
+    "project": null,
+    "rerank_score": 0.0,
+    "score": 0.014,
+    "section": null,
+    "similarity": 0.4826,
+    "source_type": "doc",
+    "status": null,
+    "tags": [
+     "portal",
+     "python"
+    ],
+    "title": "BOM note",
+    "token_count": 19,
+    "updated": "2026-11-04T09:00"
+   },
+   {
+    "below_floor": true,
+    "chunk_id": 24,
+    "confidence": "low",
+    "content": "# ADR 7: Search Indexing\n\nAbout search indexing.\n\n\n\n## Context\n\nThe index splits documents into chunks and embeds each chunk for hybrid retrieval. A failure in search indexing surfaces as a toast and a log line. The search indexing work is tracked and reviewed every sprint.\n\n## Decision\n\nWe will keep it simple.\n\n## Rationale\n\nThe index splits documents into chunks and embeds each chunk for hybrid retrieval. Operators check the search indexing behavior after each release.\n\n## Related",
+    "doc_type": "research",
+    "matched_by": "vector",
+    "path": "research/adr-7-adr-7-search-indexing.md",
+    "project": null,
+    "rerank_score": 0.0,
+    "score": 0.0154,
+    "section": null,
+    "similarity": 0.5033,
+    "source_type": "doc",
+    "status": "Proposed",
+    "tags": [
+     "portal-cms",
+     "hypervisor",
+     "python"
+    ],
+    "title": "ADR 7: Search Indexing",
+    "token_count": 109,
+    "updated": "2026-11-16T14:25"
+   }
+  ],
+  "tool": "semantic_search"
+ },
+ {
+  "label": "semantic_id",
+  "result": [
+   {
+    "below_floor": false,
+    "chunk_id": 31,
+    "confidence": "high",
+    "content": "# Access Control story 1\n\nWork on access control for the Lesson Editor feature.\n\n- Kind: Story\n- Feature: Lesson Editor\n- Assignee: Josh Wooten\n- Horizon: Backlog\n\n## Overview\n\nAs an operator, I want access control to work, so that the Lesson Editor feature is reliable. Roles grant permissions and every endpoint checks them before returning data. A failure in access control surfaces as a toast and a log line. The access control work is tracked and reviewed every sprint.\n\n---\n\n## Design\n\nRoles grant permissions and every endpoint checks them before returning data. Operators check the access control behavior after each release. The access control work is tracked and reviewed every sprint. A failure in access control surfaces as a toast and a log line.\n\nSee `sample-repo/api/views.py` for the entry point.\n\n---\n\n## Acceptance Criteria\n\n### Behavior\n- Access Control works end to end\n- Failures are visible\n\n---\n\n## Tasks\n\n- [ ] Implement access control\n- [ ] Write tests for access control\n\n---\n\n## Implementation Notes\n\n> [!NOTE]\n> Populate this section during implementation.",
+    "doc_type": "work-item",
+    "matched_by": "id",
+    "path": "work/to-do/access-control-story-1.md",
+    "project": "General System Development",
+    "rerank_score": null,
+    "score": 1.0,
+    "section": null,
+    "similarity": 0.6436,
+    "source_type": "doc",
+    "status": "In Progress",
+    "tags": [
+     "portal",
+     "architecture",
+     "range",
+     "api"
+    ],
+    "title": "Access Control story 1",
+    "token_count": 242,
+    "updated": "2026-12-05T09:23"
+   },
+   {
+    "below_floor": true,
+    "chunk_id": 32,
+    "confidence": "low",
+    "content": "# Access Control story 13\n\nWork on access control for the Lesson Editor feature.\n\n- Kind: Story\n- Feature: Lesson Editor\n- Assignee: Josh Wooten\n- Horizon: Sprint+1\n\n## Overview\n\nAs an operator, I want access control to work, so that the Lesson Editor feature is reliable. Roles grant permissions and every endpoint checks them before returning data. Known limits of access control are listed with their workarounds. A failure in access control surfaces as a toast and a log line.\n\n---\n\n## Design\n\nRoles grant permissions and every endpoint checks them before returning data. The access control work is tracked and reviewed every sprint. Known limits of access control are listed with their workarounds. Operators check the access control behavior after each release.\n\nSee `sample-repo/api/views.py` for the entry point.\n\n---\n\n## Acceptance Criteria\n\n### Behavior\n- Access Control works end to end\n- Failures are visible\n\n---\n\n## Tasks\n\n- [ ] Implement access control\n- [ ] Write tests for access control\n\n---\n\n## Implementation Notes\n\n> [!NOTE]\n> Populate this section during implementation.",
+    "doc_type": "work-item",
+    "matched_by": "vector",
+    "path": "work/to-do/access-control-story-13.md",
+    "project": "General System Development",
+    "rerank_score": 0.0,
+    "score": 0.0162,
+    "section": null,
+    "similarity": 0.5803,
+    "source_type": "doc",
+    "status": "In Progress",
+    "tags": [
+     "security",
+     "architecture"
+    ],
+    "title": "Access Control story 13",
+    "token_count": 244,
+    "updated": "2026-11-14T16:23"
+   },
+   {
+    "below_floor": true,
+    "chunk_id": 12,
+    "confidence": "low",
+    "content": "# BOM note\n\nStarts with a byte order mark.\n\n\n\n## Summary\n\nText.",
+    "doc_type": "note",
+    "matched_by": "vector",
+    "path": "notes/bom-note.md",
+    "project": null,
+    "rerank_score": 0.0,
+    "score": 0.0146,
+    "section": null,
+    "similarity": 0.5029,
+    "source_type": "doc",
+    "status": null,
+    "tags": [
+     "portal",
+     "python"
+    ],
+    "title": "BOM note",
+    "token_count": 19,
+    "updated": "2026-11-04T09:00"
+   }
+  ],
+  "tool": "semantic_search"
+ },
+ {
+  "label": "semantic_filter",
+  "result": [
+   {
+    "below_floor": false,
+    "chunk_id": 11,
+    "confidence": "high",
+    "content": "# Idea 5 range provisioning\n\nImprove range provisioning.\n\n\n\n## Problem\n\nVirtual machines are provisioned from images and attached to a student network. A failure in range provisioning surfaces as a toast and a log line. Known limits of range provisioning are listed with their workarounds.\n\n---\n\n## Concept\n\nVirtual machines are provisioned from images and attached to a student network. A failure in range provisioning surfaces as a toast and a log line. The range provisioning work is tracked and reviewed every sprint. Known limits of range provisioning are listed with their workarounds.\n\n---\n\n## Rough Solution Plan\n\nPrototype, measure, then decide.\n\n---\n\n## Key Questions\n\n- How does range provisioning scale?",
+    "doc_type": "idea",
+    "matched_by": "vector",
+    "path": "ideas/idea-5-range-provisioning.md",
+    "project": null,
+    "rerank_score": 0.9994,
+    "score": 0.0359,
+    "section": null,
+    "similarity": 0.7994,
+    "source_type": "doc",
+    "status": null,
+    "tags": [
+     "react",
+     "security",
+     "api"
+    ],
+    "title": "Idea 5 range provisioning",
+    "token_count": 153,
+    "updated": "2026-11-05T16:36"
+   },
+   {
+    "below_floor": true,
+    "chunk_id": 8,
+    "confidence": "low",
+    "content": "# Bad idea\n\nMissing the required sections.\n\n\n\n## Concept\n\nOnly a concept.",
+    "doc_type": "idea",
+    "matched_by": "vector",
+    "path": "ideas/bad-no-sections.md",
+    "project": null,
+    "rerank_score": 0.0,
+    "score": 0.017,
+    "section": null,
+    "similarity": 0.5413,
+    "source_type": "doc",
+    "status": null,
+    "tags": [
+     "nonsense-tag"
+    ],
+    "title": "Bad idea",
+    "token_count": 17,
+    "updated": "2026-11-02T00:00"
+   },
+   {
+    "below_floor": true,
+    "chunk_id": 9,
+    "confidence": "low",
+    "content": "# Idea 17 reporting\n\nImprove reporting.\n\n\n\n## Problem\n\nReports aggregate activity by week and export to spreadsheets. A failure in reporting surfaces as a toast and a log line. Known limits of reporting are listed with their workarounds.\n\n---\n\n## Concept\n\nReports aggregate activity by week and export to spreadsheets. Known limits of reporting are listed with their workarounds. The reporting work is tracked and reviewed every sprint. A failure in reporting surfaces as a toast and a log line.\n\n---\n\n## Rough Solution Plan\n\nPrototype, measure, then decide.\n\n---\n\n## Key Questions\n\n- How does reporting scale?",
+    "doc_type": "idea",
+    "matched_by": "vector",
+    "path": "ideas/idea-17-reporting.md",
+    "project": null,
+    "rerank_score": 0.0,
+    "score": 0.0173,
+    "section": null,
+    "similarity": 0.5629,
+    "source_type": "doc",
+    "status": null,
+    "tags": [
+     "api",
+     "testing",
+     "hypervisor"
+    ],
+    "title": "Idea 17 reporting",
+    "token_count": 131,
+    "updated": "2026-11-02T10:37"
+   },
+   {
+    "below_floor": true,
+    "chunk_id": 10,
+    "confidence": "low",
+    "content": "# Idea 29 deployment pipeline\n\nImprove deployment pipeline.\n\n\n\n## Problem\n\nA pipeline builds the container image, runs tests and promotes to the next stage. The deployment pipeline work is tracked and reviewed every sprint. A failure in deployment pipeline surfaces as a toast and a log line.\n\n---\n\n## Concept\n\nA pipeline builds the container image, runs tests and promotes to the next stage. Operators check the deployment pipeline behavior after each release. Known limits of deployment pipeline are listed with their workarounds. A failure in deployment pipeline surfaces as a toast and a log line.\n\n---\n\n## Rough Solution Plan\n\nPrototype, measure, then decide.\n\n---\n\n## Key Questions\n\n- How does deployment pipeline scale?",
+    "doc_type": "idea",
+    "matched_by": "vector",
+    "path": "ideas/idea-29-deployment-pipeline.md",
+    "project": null,
+    "rerank_score": 0.0,
+    "score": 0.0178,
+    "section": null,
+    "similarity": 0.627,
+    "source_type": "doc",
+    "status": null,
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Idea 29 deployment pipeline",
+    "token_count": 145,
+    "updated": "2026-11-12T12:22"
+   }
+  ],
+  "tool": "semantic_search"
+ },
+ {
+  "label": "semantic_tags",
+  "result": [
+   {
+    "below_floor": true,
+    "chunk_id": 6,
+    "confidence": "low",
+    "content": "# Context 32 notifications\n\nAbout notifications.\n\n\n\n## Summary\n\nEvents fan out to email and in-app channels with per-user preferences. A failure in notifications surfaces as a toast and a log line. Known limits of notifications are listed with their workarounds. Operators check the notifications behavior after each release.\n\n## Details\n\nEvents fan out to email and in-app channels with per-user preferences. Operators check the notifications behavior after each release. Known limits of notifications are listed with their workarounds. A failure in notifications surfaces as a toast and a log line.\n\n## Sources\n\n1. [Docs](https://example.com)",
+    "doc_type": "context",
+    "matched_by": "vector",
+    "path": "context/context-32-notifications.md",
+    "project": null,
+    "rerank_score": 0.0,
+    "score": 0.018,
+    "section": null,
+    "similarity": 0.5197,
+    "source_type": "doc",
+    "status": null,
+    "tags": [
+     "django",
+     "react"
+    ],
+    "title": "Context 32 notifications",
+    "token_count": 143,
+    "updated": "2026-11-11T12:28"
+   },
+   {
+    "below_floor": true,
+    "chunk_id": 36,
+    "confidence": "low",
+    "content": "# File Uploads story 26\n\nWork on file uploads for the Release Pipeline feature.\n\n- Kind: Story\n- Feature: Release Pipeline\n- Assignee: Josh Wooten\n- Horizon: Backlog\n\n## Overview\n\nAs an operator, I want file uploads to work, so that the Release Pipeline feature is reliable. Uploads are scanned, stored in object storage and linked to their owner. Known limits of file uploads are listed with their workarounds. Operators check the file uploads behavior after each release.\n\n---\n\n## Design\n\nUploads are scanned, stored in object storage and linked to their owner. Operators check the file uploads behavior after each release. Known limits of file uploads are listed with their workarounds. A failure in file uploads surfaces as a toast and a log line.\n\nSee `sample-repo/api/views.py` for the entry point.\n\n---\n\n## Acceptance Criteria\n\n### Behavior\n- File Uploads works end to end\n- Failures are visible\n\n---\n\n## Tasks\n\n- [ ] Implement file uploads\n- [ ] Write tests for file uploads\n\n---\n\n## Implementation Notes\n\n> [!NOTE]\n> Populate this section during implementation.",
+    "doc_type": "work-item",
+    "matched_by": "vector",
+    "path": "work/to-do/file-uploads-story-26.md",
+    "project": "Curriculum Management",
+    "rerank_score": 0.0,
+    "score": 0.0169,
+    "section": null,
+    "similarity": 0.4502,
+    "source_type": "doc",
+    "status": "Planned",
+    "tags": [
+     "portal",
+     "hypervisor",
+     "django"
+    ],
+    "title": "File Uploads story 26",
+    "token_count": 270,
+    "updated": "2026-11-07T09:16"
+   },
+   {
+    "below_floor": true,
+    "chunk_id": 30,
+    "confidence": "low",
+    "content": "# Theme Engine bug 28\n\nWork on theme engine for the Range Console feature.\n\n- Kind: Bug\n- Feature: Range Console\n- Assignee: Josh Wooten\n- Horizon: Sprint\n\n## Overview\n\nAs an operator, I want theme engine to work, so that the Range Console feature is reliable. Palettes are derived from an accent color and applied through design tokens. Known limits of theme engine are listed with their workarounds. A failure in theme engine surfaces as a toast and a log line.\n\n---\n\n## Problem\n\nPalettes are derived from an accent color and applied through design tokens. Known limits of theme engine are listed with their workarounds. A failure in theme engine surfaces as a toast and a log line.\n\n---\n\n## Root Cause\n\nNot yet diagnosed.\n\n---\n\n## Location\n\nBlame unavailable: no file or line range was given.\n\n---\n\n## Fix\n\nPalettes are derived from an accent color and applied through design tokens. Operators check the theme engine behavior after each release.\n\n---\n\n## Acceptance Criteria\n\n### Behavior\n- Theme Engine works end to end\n- Failures are visible\n\n---\n\n## Testing\n\nReproduce and confirm the fix.\n\n---\n\n## Tasks\n\n- [x] Implement theme engine\n- [ ] Write tests for theme engine\n\n---\n\n## Implementation Notes\n\n> [!NOTE]\n> Populate this section during implementation.",
+    "doc_type": "work-item",
+    "matched_by": "vector",
+    "path": "work/done/theme-engine-bug-28.md",
+    "project": "Curriculum Management",
+    "rerank_score": 0.0,
+    "score": 0.0182,
+    "section": null,
+    "similarity": 0.5043,
+    "source_type": "doc",
+    "status": "Complete",
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Theme Engine bug 28",
+    "token_count": 290,
+    "updated": "2026-12-04T11:07"
+   },
+   {
+    "below_floor": true,
+    "chunk_id": 10,
+    "confidence": "low",
+    "content": "# Idea 29 deployment pipeline\n\nImprove deployment pipeline.\n\n\n\n## Problem\n\nA pipeline builds the container image, runs tests and promotes to the next stage. The deployment pipeline work is tracked and reviewed every sprint. A failure in deployment pipeline surfaces as a toast and a log line.\n\n---\n\n## Concept\n\nA pipeline builds the container image, runs tests and promotes to the next stage. Operators check the deployment pipeline behavior after each release. Known limits of deployment pipeline are listed with their workarounds. A failure in deployment pipeline surfaces as a toast and a log line.\n\n---\n\n## Rough Solution Plan\n\nPrototype, measure, then decide.\n\n---\n\n## Key Questions\n\n- How does deployment pipeline scale?",
+    "doc_type": "idea",
+    "matched_by": "vector",
+    "path": "ideas/idea-29-deployment-pipeline.md",
+    "project": null,
+    "rerank_score": 0.0,
+    "score": 0.0172,
+    "section": null,
+    "similarity": 0.4513,
+    "source_type": "doc",
+    "status": null,
+    "tags": [
+     "django",
+     "portal"
+    ],
+    "title": "Idea 29 deployment pipeline",
+    "token_count": 145,
+    "updated": "2026-11-12T12:22"
+   },
+   {
+    "below_floor": true,
+    "chunk_id": 38,
+    "confidence": "low",
+    "content": "# Reporting story 27\n\nWork on reporting for the Search feature.\n\n- Kind: Story\n- Feature: Search\n- Assignee: Josh Wooten\n- Horizon: Sprint\n\n## Overview\n\nAs an operator, I want reporting to work, so that the Search feature is reliable. Reports aggregate activity by week and export to spreadsheets. Known limits of reporting are listed with their workarounds. The reporting work is tracked and reviewed every sprint.\n\n---\n\n## Design\n\nReports aggregate activity by week and export to spreadsheets. A failure in reporting surfaces as a toast and a log line. The reporting work is tracked and reviewed every sprint. Operators check the reporting behavior after each release.\n\nSee `sample-repo/api/views.py` for the entry point.\n\n---\n\n## Acceptance Criteria\n\n### Behavior\n- Reporting works end to end\n- Failures are visible\n\n---\n\n## Tasks\n\n- [ ] Implement reporting\n- [ ] Write tests for reporting\n\n---\n\n## Implementation Notes\n\n> [!NOTE]\n> Populate this section during implementation.",
+    "doc_type": "work-item",
+    "matched_by": "vector",
+    "path": "work/to-do/reporting-story-27.md",
+    "project": "Curriculum Management",
+    "rerank_score": 0.0,
+    "score": 0.0174,
+    "section": null,
+    "similarity": 0.4986,
+    "source_type": "doc",
+    "status": "Planned",
+    "tags": [
+     "portal-cms",
+     "django",
+     "api",
+     "search"
+    ],
+    "title": "Reporting story 27",
+    "token_count": 221,
+    "updated": "2026-11-05T12:01"
+   }
+  ],
+  "tool": "semantic_search"
+ },
+ {
+  "label": "tree_final",
+  "result": {
+   "_index.md": {
+    "sha1": "34b4e75bf52433dab513802bbeee4fb99c6d64d2"
+   },
+   "analysis/analysis-10-file-uploads.md": {
+    "sha1": "f7fc864e1e09f88d55180fdece6e8588431f99e8"
+   },
+   "analysis/analysis-22-file-uploads.md": {
+    "sha1": "8aa7ce3dce824a4a63265a14a89ebbf718a1a529"
+   },
+   "analysis/analysis-34-curriculum-editor.md": {
+    "sha1": "cbaf5096e70c341275f350ae635710ca4532968a"
+   },
+   "context/bad-bold-meta.md": {
+    "sha1": "a769057316f743dc28bc3efee833c32007a47934"
+   },
+   "context/context-20-theme-engine.md": {
+    "sha1": "7fe82cfa56bf58cf3bee56a1cda0818777030eff"
+   },
+   "context/context-32-notifications.md": {
+    "sha1": "c257a8bfdfddda5d94705e88da8bc618d837f30e"
+   },
+   "context/context-8-logging.md": {
+    "sha1": "3a974fb745a7c18cd6560a0623f4567ff3f8af51"
+   },
+   "ideas/bad-no-sections.md": {
+    "sha1": "04d7886298dbd5436b90517916a168a718088c20"
+   },
+   "ideas/idea-17-reporting.md": {
+    "sha1": "05421556c95c28578f902ff4afc08a06745a2519"
+   },
+   "ideas/idea-29-deployment-pipeline.md": {
+    "sha1": "48bb4b896e583e665ddf1fd1f74b2a950915ddd4"
+   },
+   "ideas/idea-5-range-provisioning.md": {
+    "sha1": "402c8adc2d1ca3c8714c9782e1bd51c0fc4f5205"
+   },
+   "ideas/parity-idea.md": {
+    "sha1": "266e76c44bcc41c051fb3094d25dd7039e921f72",
+    "text": "# Parity idea\n\nAn idea.\n\n- Created: 2026-12-17T12:00\n- Updated: 2026-12-17T12:00\n- Tags: search\n- Type: Professional\n\n---\n\n## Problem\n\n_To be defined - what's broken, missing, or painful today?_\n\n---\n\n## Concept\n\nA new concept.\n\n---\n\n## Rough Solution Plan\n\nBuild small.\n\n---\n\n## Key Questions\n\n- How big?\n\n---\n\n## Related\n"
+   },
+   "notes/bom-note.md": {
+    "sha1": "5f02dd995e223de8bdf83ca6eac7a0329cd4228c"
+   },
+   "notes/note-11-range-provisioning.md": {
+    "sha1": "66e59eaceac0d7c406914390098727ef06ec8805"
+   },
+   "notes/note-23-search-indexing.md": {
+    "sha1": "d0792548c12cd1fe78a6cb79298653ccbaab3520"
+   },
+   "notes/note-35-range-provisioning.md": {
+    "sha1": "ae7316f20628308f5e856f4a057298bc45dc9f77"
+   },
+   "notes/parity-doc.md": {
+    "sha1": "b416c9e0f045da3eb044097516180e7cf90c4e6b",
+    "text": "# Parity doc\n\nA doc.\n\n- Created: 2026-12-17T12:00\n- Updated: 2026-12-17T12:00\n- Tags: notes\n\n---\n\nBody text for the parity document.\n\n## Sources\n\n<!-- For research/analysis content: number sources (1., 2., ...) and cite each substantive claim inline with [N] (or grouped [2][5]). At render time [N] becomes a link to the matching source below. Web: full URL + descriptor. Codebase: `path:line` + symbol. Remove this section for non-analytical docs. -->\n"
+   },
+   "patterns/pattern-21-access-control.md": {
+    "sha1": "0e819e732b9c302c254b4141f704267b089d866b"
+   },
+   "patterns/pattern-33-access-control.md": {
+    "sha1": "265cac751756fc1c275a768cc337d92c31c3a2b0"
+   },
+   "patterns/pattern-9-curriculum-editor.md": {
+    "sha1": "3eff6d3cb2ef9f95d42670572581364ade4281c3"
+   },
+   "reference/reference-12-range-provisioning.md": {
+    "sha1": "6ebac30e82347919faf9429f249ae2e1bc39d9c6"
+   },
+   "reference/reference-24-notifications.md": {
+    "sha1": "1ad284e00243d464aa6637c460d4f8bb9743f63c"
+   },
+   "reference/reference-36-notifications.md": {
+    "sha1": "e3a1228a7ac6c8f266fd4eb71e271563c36ef3f8"
+   },
+   "research/adr-19-adr-19-access-control.md": {
+    "sha1": "7d7d98e258b4fbf19bae1439cea59ffdeb2a78d1"
+   },
+   "research/adr-31-adr-31-notifications.md": {
+    "sha1": "3854f208d296e425a58993c8903044ea75fa5fdc"
+   },
+   "research/adr-7-adr-7-search-indexing.md": {
+    "sha1": "22113ae207192119e8d091b59e4b4578088d16e5"
+   },
+   "research/adr-99-parity-adr.md": {
+    "sha1": "f3e496d190d1c7cf6a53562fe7cd89ef24c6851d",
+    "text": "# ADR 99: Parity adr\n\nArchitecture decision record for parity adr.\n\n- Created: 2026-12-17T12:00\n- Updated: 2026-12-17T12:00\n- Tags: architecture\n- Status: Proposed\n\n---\n\n## Context\n\nWe need a choice.\n\n---\n\n## Decision\n\nChoose A.\n\n---\n\n## Rationale\n\nA is simpler.\n\n---\n\n## Consequences\n\nLess flexibility.\n\n---\n\n## Related\n"
+   },
+   "research/research-18-authentication.md": {
+    "sha1": "7ad220996a91c69579d2af50871477048208ab72"
+   },
+   "research/research-30-curriculum-editor.md": {
+    "sha1": "cc65d64c2b7626083406e3d96687baaeecbe6b1d"
+   },
+   "research/research-6-deployment-pipeline.md": {
+    "sha1": "8305a112d065706b86cf415774e0dc02e9d8ba4f"
+   },
+   "work/done/access-control-story-13.md": {
+    "sha1": "957f461049298e141a7621e16e63a498b89ab579"
+   },
+   "work/done/database-migrations-story-16.md": {
+    "sha1": "8a8ae7f02598d68ceb80d25c00874cdedd6c2e9e"
+   },
+   "work/done/database-migrations-story-4.md": {
+    "sha1": "5fb466c6c1635c9d1cb014e24b0018c9d89ce302"
+   },
+   "work/done/theme-engine-bug-28.md": {
+    "sha1": "9ac14a5b7326937ecc54a6ef6366ef75d6b1c30a"
+   },
+   "work/to-do/access-control-story-1.md": {
+    "sha1": "f5fab5ff8105d9dc203411b82987515c72cd6321"
+   },
+   "work/to-do/authentication-spike-2.md": {
+    "sha1": "d495f1f225621ab6a4a08ea9ac5fd0bf6705600c"
+   },
+   "work/to-do/authentication-story-15.md": {
+    "sha1": "ef91be3ffd293709a60b0d160690a557503326f2"
+   },
+   "work/to-do/deployment-pipeline-spike-3.md": {
+    "sha1": "c42dc3ce193e93aec5ee747f6b4f907c4501af32"
+   },
+   "work/to-do/file-uploads-story-26.md": {
+    "sha1": "37db0814a5d55ee5943ee25de3efca9b7f4aaa45"
+   },
+   "work/to-do/logging-spike-25.md": {
+    "sha1": "8528df36d4ebb51baff2aa4a5609378055e7ea8d"
+   },
+   "work/to-do/parity-bug.md": {
+    "sha1": "2d32d1c36d006aefdb39559d636f6ed29de01574",
+    "text": "# Parity bug\n\nDelivers the Search feature so operators can find documents quickly.\n\n- Created: 2026-12-17T12:00\n- Updated: 2026-12-17T12:00\n- Tags: portal\n- ID: WI-101\n- Kind: Bug\n- Type: Professional\n- Status: Planned\n- Project: CYBER Range\n- Feature: Search\n- Assignee: Josh Wooten\n- Horizon: Sprint\n\n---\n\n## Overview\n\nDelivers the Search feature so operators can find documents quickly.\n\n---\n\n## Problem\n\nSearch returns nothing.\n\n---\n\n## Root Cause\n\nIndex stale.\n\n---\n\n## Location\n\nBlame unavailable: no file or line range was given.\n\n---\n\n## Fix\n\nRebuild.\n\n---\n\n## Testing\n\nQuery again.\n\n---\n\n## Implementation Notes\n\n> [!NOTE]\n> Populate this section during implementation. Capture decisions that differ from the original design.\n"
+   },
+   "work/to-do/parity-spike.md": {
+    "sha1": "d213f605c612855746dcb4329d0abf0f18d787fc",
+    "text": "# Parity spike\n\nDelivers the Search feature so operators can find documents quickly.\n\n- Created: 2026-12-17T12:00\n- Updated: 2026-12-17T12:00\n- Tags: api\n- ID: WI-102\n- Kind: Spike\n- Type: Professional\n- Status: Planned\n- Project: General System Development\n- Feature: Search\n- Assignee: Josh Wooten\n- Horizon: Backlog\n\n---\n\n## Overview\n\nDelivers the Search feature so operators can find documents quickly.\n\n---\n\n## Question\n\nIs FTS enough?\n\n---\n\n## Time-box\n\n2 days\n\n---\n\n## Findings\n\n_To be determined._\n\n---\n\n## Recommendation\n\nYes.\n\n---\n\n## Implementation Notes\n\n> [!NOTE]\n> Populate this section during implementation. Capture decisions that differ from the original design.\n"
+   },
+   "work/to-do/parity-story.md": {
+    "sha1": "0008a3bc2e41f2ed7f2e74e82e5bb87908217093",
+    "text": "# Parity story\n\nDelivers the Search feature so operators can find documents quickly.\n\n- Created: 2026-12-17T12:00\n- Updated: 2026-12-17T12:00\n- Tags: portal, search\n- ID: WI-100\n- Kind: Story\n- Type: Professional\n- Status: Planned\n- Project: Curriculum Management\n- Feature: Search\n- Assignee: Josh Wooten\n- Horizon: Backlog\n\n---\n\n## Overview\n\nDelivers the Search feature so operators can find documents quickly.\n\n---\n\n## Design\n\nReuse the existing index.\n\n---\n\n## Acceptance Criteria\n\n### Behavior\n- Results appear\n- Errors are shown\n\n---\n\n## Tasks\n\n- [ ] Update api/views.py\n- [ ] Add tests\n\n---\n\n## Open Questions\n\n- Which ranking?\n\n---\n\n## Implementation Notes\n\n> [!NOTE]\n> Populate this section during implementation. Capture decisions that differ from the original design.\n"
+   },
+   "work/to-do/reporting-story-27.md": {
+    "sha1": "6134ac162fd1aa285b7639cc441d57f23cc4cbfa"
+   },
+   "work/to-do/theme-engine-story-14.md": {
+    "sha1": "f3289c73eaf439bd24f3b60ec5c34d4aa82179e6"
+   }
+  },
+  "tool": "__tree__"
+ }
+]

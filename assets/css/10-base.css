@@ -1,0 +1,30 @@
+/* Local layout measures; the narrow cap matches Hypervisor's condensed width. */
+:root { --reading-max-width: 1480px; --browse-w: 44rem; --outline-w: 13rem; --wordmark-w: 16rem; }
+html, body { height: 100%; overflow: hidden; }
+body { display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+/* ===== Icons ===== */
+.ic { width: var(--icon-md); height: var(--icon-md); fill: currentColor; flex: none; }
+.ic-sm { width: var(--icon-sm); height: var(--icon-sm); }
+.ic-lg { width: var(--icon-lg); height: var(--icon-lg); }
+
+
+.status-chip-selected { color: var(--selected); border-color: var(--selected-border); background: var(--selected-wash); }
+.tile-md { --glyph-tile-size: var(--icon-md); }
+/* ===== Shared controls ===== */
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-1); color: var(--text-dim); border-radius: var(--radius); position: relative; transition: color var(--motion-fast) var(--ease); }
+.icon-btn:hover { color: var(--interactive); }
+.legend { color: var(--text-dim); text-transform: uppercase; letter-spacing: var(--track-label); font-size: var(--fs-mono); }
+.num { color: var(--text-bright); }
+
+/* ===== App layout ===== */
+.app { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; }
+.reader { flex: 1; min-width: 0; display: flex; justify-content: center; padding: var(--space-5) var(--space-4) 0; }
+
+.overlay { position: fixed; inset: 0; z-index: var(--z-modal); background: var(--scrim); display: flex; justify-content: center; align-items: flex-start; padding-top: 12vh; animation: fade-in var(--motion-base) var(--ease) both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.menu-item-on { color: var(--text-bright); }
+.menu-item-on .menu-item-check { color: var(--selected); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: var(--motion-off) !important; transition-duration: var(--motion-off) !important; }
+}

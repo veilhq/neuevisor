@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-width="full">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<title>Neuevisor</title>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <main class="reader" id="reader"></main>
+</div>
+
+<div class="overlay" id="browse-overlay" hidden>
+  <div class="browse" role="dialog" aria-label="Browse docs">
+    <div class="browse-head">
+      <span class="legend" id="browse-count"></span>
+      <div class="browse-tools">
+        <button class="icon-btn" id="clear-btn" data-tooltip="Clear filters" aria-label="Clear filters" hidden></button>
+      </div>
+    </div>
+    <div class="chip-row" id="chip-row"></div>
+    <div class="browse-scroll" id="browse-scroll" role="listbox" aria-label="Docs"></div>
+  </div>
+</div>
+
+<div class="floating-panel context-menu" id="menu" role="menu" hidden></div>
+{{JS_BLOCKS}}
+</body>
+</html>
