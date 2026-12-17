@@ -3,20 +3,6 @@ var openToken = 0;
 
 function when(ms) { return ms ? ymd(new Date(ms)) : ''; }
 
-function chipStrip(d, fields) {
-  var chips = '';
-  if (d.workId) chips += chip(d.workId, 'status-chip-outlined-accent');
-  if (d.status) chips += '<span class="doc-status st-' + statusState(d.status) + '">' + tile(statusState(d.status), 'tile-md') + esc(d.status) + '</span>';
-  if (fields.kind) chips += chip(fields.kind);
-  chips += chip(typeLabel(d.type));
-  if (d.project) chips += chip(d.project);
-  if (fields.horizon) chips += chip(fields.horizon);
-  if (d.scope) chips += chip(d.scope);
-  d.tags.slice(0, 3).forEach(function (t) { chips += chip(t); });
-  if (d.tags.length > 3) chips += chip('+' + pad2(d.tags.length - 3));
-  return chips;
-}
-
 function indexedAgo(iso) {
   if (!iso) return '';
   var t = Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? iso : String(iso).replace(' ', 'T') + 'Z');
@@ -28,10 +14,11 @@ function readoutHtml(doc) {
     ? '<span class="readout-item warn" title="' + esc((doc.drift.items || []).map(function (i) { return i.message; }).join('; ')) + '">' + ic('triangle-alert', 'ic-sm') + 'Drift ' + pad2(doc.drift.count) + '</span>'
     : '<span class="readout-item ok">' + ic('circle-check', 'ic-sm') + 'Structure ok</span>';
   var st = (doc.freshness || {}).state, fresh;
-  if (st === 'current') fresh = '<span class="readout-item ok">' + ic('refresh-cw', 'ic-sm') + 'Indexed' + indexedAgo(doc.freshness.indexed_at) + '</span>';
+  if (S.reindexing) fresh = '<span class="readout-item">' + tile('running') + 'Reindexing</span>';
+  else if (st === 'current') fresh = '<span class="readout-item ok">' + ic('refresh-cw', 'ic-sm') + 'Indexed' + indexedAgo(doc.freshness.indexed_at) + '</span>';
   else if (st === 'behind') fresh = '<span class="readout-item warn">' + ic('refresh-cw', 'ic-sm') + 'Index behind this file</span>';
   else fresh = '<span class="readout-item warn">' + ic('refresh-cw', 'ic-sm') + 'Not indexed</span>';
-  return '<div class="doc-readout">' + drift + fresh + '<span class="readout-item">' + ic('file-text', 'ic-sm') + esc(doc.path) + '</span></div>';
+  return '<span class="doc-header-extra doc-readout">' + drift + fresh + '</span>';
 }
 
 function cellBar(filled, total) {
@@ -39,19 +26,7 @@ function cellBar(filled, total) {
   for (var i = 0; i < total; i++) h += '<span class="viz-cell' + (i < filled ? ' viz-cell-filled' : '') + '"></span>';
   return h + '</div>';
 }
-function footRow(entry, right) {
-  var d = shapeDoc(entry);
-  return '<button class="foot-row" data-open="' + esc(d.path) + '"><span>' + leadHtml(d) + '</span><span class="row-title">' + esc(d.title) + '</span>' + (right || '<span></span>') + '</button>';
-}
-function footHtml(doc) {
-  var bl = doc.backlinks || [], rl = (doc.related || {}).items || [], foot = '';
-  if (bl.length) foot += '<div class="foot-head">' + ic('corner-up-left', 'ic-sm') + '<span class="legend">Backlinks</span><span class="legend num">' + pad2(bl.length) + '</span></div>' + bl.map(function (e) { return footRow(e, ''); }).join('');
-  if (rl.length) {
-    foot += '<div class="foot-head">' + ic('sparkles', 'ic-sm') + '<span class="legend">Related</span><span class="legend num">' + pad2(rl.length) + '</span></div>' +
-      rl.map(function (e) { return footRow(e, '<div class="foot-score">' + cellBar(Math.max(1, Math.round((e.score || 0) * 5)), 5) + '</div>'); }).join('');
-  }
-  return foot ? '<div class="doc-foot">' + foot + '</div>' : '';
-}
+
 function outlineHtml(doc) {
   return '<nav class="outline" aria-label="Outline">' + (doc.outline || []).map(function (o) {
     return '<button class="outline-item' + (o.level === 3 ? ' outline-sub' : '') + '" data-sec="' + esc(o.id) + '">' + ic('chevron-right', 'ic-sm') + '<span>' + esc(o.title) + '</span></button>';
@@ -59,32 +34,63 @@ function outlineHtml(doc) {
 }
 
 function docHtml(doc) {
-  var d = S.byPath[doc.path] || shapeDoc(doc.entry), f = doc.fields || {};
-  return '<div class="doc-layout"><div class="doc-main"><h1 class="doc-title">' + esc(d.title) + '</h1>' +
-    (d.desc ? '<p class="doc-desc">' + esc(d.desc) + '</p>' : '') +
-    '<div class="doc-strip"><div class="doc-chips">' + chipStrip(d, f) + '</div><div class="doc-dates"><span>' + when(d.created) + '</span><span>' + when(d.updated) + '</span></div></div>' +
-    readoutHtml(doc) + '<div class="doc-body markdown-body">' + doc.html + '</div>' + footHtml(doc) + '</div>' + outlineHtml(doc) + '</div>';
+  var d = S.byPath[doc.path] || shapeDoc(doc.entry);
+  var body = S.edit ? editorHtml() : '<div class="doc-body">' + doc.html + '</div>' + connectionsHtml(doc);
+  return '<div class="doc-layout has-outline"><div class="doc-main"><div class="markdown-body">' + docHeaderHtml(doc, d) + body + '</div></div>' +
+    (S.edit ? '' : outlineHtml(doc)) + '</div>';
 }
 
 function emptyHtml() {
-  return '<div class="reader-empty">' + BRAND_WORDMARK + '<span class="legend"><span class="kbd">z</span> browse</span></div>';
+  return '<div class="reader-empty">' + BRAND_WORDMARK + '<div class="home-search" id="home-search"></div><span class="legend"><span class="kbd">Ctrl</span> <span class="kbd">K</span> command bar <span class="kbd">z</span> browse <span class="kbd">g</span> directory <span class="kbd">a</span> apps <span class="kbd">?</span> help</span></div>';
 }
 function missingHtml(path, message) {
-  return '<div class="doc-surface" id="surface" data-outline="off"><div class="doc-layout"><div class="doc-main"><div class="doc-missing">' +
+  return '<div class="dir-surface doc-surface" id="surface" data-outline="off"><div class="doc-layout"><div class="doc-main"><div class="doc-missing">' +
     ic('circle-alert', 'ic-lg') + '<p>' + esc(message) + '</p><p class="legend">' + esc(path) + '</p></div></div></div></div>';
 }
 
+/* Every reader swap goes through here so the docked search panel is returned before its slot is replaced. */
+function setReader(html) {
+  undockCb();
+  swapReader(html);
+  cascade(document.querySelectorAll('#reader > :first-child .dir-folder, #reader > :first-child .dir-item'));
+  renderTopbar();
+}
+
 function renderReader() {
-  var r = $('#reader');
-  if (!S.doc) { r.innerHTML = emptyHtml(); return; }
-  r.innerHTML = '<div class="doc-surface" id="surface" data-outline="' + (S.outline ? 'on' : 'off') + '">' + docHtml(S.doc) + '</div>';
+  if (S.browse) { renderBrowse(); return; }
+  if (S.dirPath !== null && S.dirData) { renderDirectory(); return; }
+  if (!S.doc) { setReader(emptyHtml()); dockCb(); return; }
+  setReader('<div class="dir-surface doc-surface" id="surface" data-outline="' + (S.outline ? 'on' : 'off') + '">' + docHtml(S.doc) + '</div>');
   var sf = $('#surface');
   sf.addEventListener('scroll', updateActive);
   decorateBody(sf);
   updateActive();
+  if (S.edit) bindEditor();
+}
+
+/* Turn each H2 section into a collapsible with its section icon: only the first starts open. */
+function foldSections(root) {
+  $$('.doc-body > section[data-h]', root).forEach(function (s, i) {
+    var h2 = s.querySelector(':scope > h2'), body = document.createElement('div');
+    if (!h2) return;
+    s.classList.add('doc-section');
+    h2.classList.add('doc-section-summary');
+    body.className = 'section-body doc-section-content';
+    while (h2.nextSibling) body.appendChild(h2.nextSibling);
+    s.appendChild(body);
+    h2.innerHTML = '<button class="section-toggle" aria-expanded="false">' + ic(sectionIcon(h2.textContent), 'section-icon') + '<span>' + h2.innerHTML + '</span></button>';
+    setSection(s, i === 0);
+  });
+}
+function setSection(s, open) {
+  s.classList.toggle('is-open', open);
+  s.toggleAttribute('open', open);
+  var b = s.querySelector('.section-toggle');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
 function decorateBody(root) {
+  foldSections(root);
   $$('.task-box', root).forEach(function (b) {
     var done = b.parentNode.classList.contains('task-done');
     b.outerHTML = ic(done ? 'square-check' : 'square');
@@ -104,7 +110,7 @@ function updateActive() {
   var items = $$('.outline-item', sf), cur = 0, top = sf.getBoundingClientRect().top;
   items.forEach(function (b, i) {
     var el = document.getElementById(b.getAttribute('data-sec'));
-    if (el && el.getBoundingClientRect().top - top <= 48) cur = i;
+    if (el && el.getClientRects().length && el.getBoundingClientRect().top - top <= 48) cur = i;
   });
   items.forEach(function (b, i) { b.classList.toggle('is-active', i === cur); });
 }
@@ -112,34 +118,49 @@ function updateActive() {
 function scrollToId(id) {
   var sf = $('#surface'), el = id && document.getElementById(id);
   if (!sf || !el) return;
+  var owner = el.closest('section[data-h]');
+  if (owner) setSection(owner, true);
+  S.scrolled = id;
   sf.scrollTop += el.getBoundingClientRect().top - sf.getBoundingClientRect().top - 16;
   var target = el.tagName === 'SECTION' ? el : el.parentNode;
   target.classList.remove('hit'); void target.offsetWidth; target.classList.add('hit');
   setTimeout(function () { target.classList.remove('hit'); }, 1000);
 }
 
-function openDoc(path, anchor) {
+function openDoc(path, anchor, section) {
+  if (editGuard(function () { openDoc(path, anchor, section); })) return Promise.resolve();
   var token = ++openToken;
-  if (S.browse) closeBrowse();
+  closeOverlays();
   return bridge('open_doc', path).then(function (doc) {
     if (token !== openToken) return;
     if (!doc || doc.error) {
       S.doc = null; S.path = null;
-      $('#reader').innerHTML = missingHtml(path, doc ? 'That document could not be opened.' : 'The reader is not connected.');
+      setReader(missingHtml(path, doc ? 'That document could not be opened.' : 'The reader is not connected.'));
       return;
     }
+    S.back = S.browse ? 'browse' : S.doc ? S.back : null;
     S.path = doc.path; S.doc = doc; S.seen[doc.path] = Date.now();
+    S.browse = false; S.dirPath = null; S.dirData = null; S.scrolled = '';
     renderReader();
     var sf = $('#surface'); if (sf) sf.scrollTop = 0;
+    anchor = anchor || (section ? sectionAnchor(doc, section) : null);
     if (anchor) scrollToId(anchor);
     document.title = 'Neuevisor - ' + (S.byPath[doc.path] ? S.byPath[doc.path].title : doc.path);
     saveState();
   });
 }
 
+function atHome() { return !!$('#reader > .reader-empty:not(.reader-ghost)'); }
+
+function goHome() { S.back = null; S.browseFrom = null; S.browse = false; closeDoc(); }
+
+/* Esc steps back: doc to the browse page it came from, browse to the folder it came from, else home. */
 function closeDoc() {
+  if (editGuard(closeDoc)) return;
+  if (S.doc && S.back === 'browse') { openBrowse(); return; }
+  if (S.browse && S.browseFrom !== null) { var dir = S.browseFrom; S.browseFrom = null; openDir(dir); return; }
   openToken++;
-  S.doc = null; S.path = null;
+  S.doc = null; S.path = null; S.dirPath = null; S.dirData = null; S.browse = false; S.back = null; S.browseFrom = null;
   renderReader();
   document.title = 'Neuevisor';
   saveState({ doc: '' });
@@ -149,4 +170,5 @@ function setOutline(on) {
   S.outline = on;
   var sf = $('#surface');
   if (sf) { sf.setAttribute('data-outline', on ? 'on' : 'off'); updateActive(); }
+  renderTopbar();
 }

@@ -9,22 +9,51 @@
 </style>
 </head>
 <body>
+<div class="app-splash" id="app-splash" aria-hidden="true">{{BRAND_ICON}}</div>
+<header class="topbar" id="topbar" hidden>
+  <button class="home-btn" id="home-btn" data-tooltip="Home - Esc" aria-label="Home"></button>
+  <nav class="topbar-crumbs" id="topbar-crumbs" aria-label="Path"></nav>
+  <div class="topbar-actions" id="topbar-actions"></div>
+</header>
 <div class="app" id="app">
   <main class="reader" id="reader"></main>
 </div>
 
-<div class="overlay" id="browse-overlay" hidden>
-  <div class="browse" role="dialog" aria-label="Browse docs">
-    <div class="browse-head">
-      <span class="legend" id="browse-count"></span>
-      <div class="browse-tools">
-        <button class="icon-btn" id="clear-btn" data-tooltip="Clear filters" aria-label="Clear filters" hidden></button>
-      </div>
+<div class="modal-overlay visible overlay" id="cb-overlay" hidden>
+  <div class="modal-panel cb" role="dialog" aria-label="Command bar">
+    <div class="cb-input-row">
+      <span id="cb-icon"></span>
+      <input class="cb-input" id="cb-input" type="text" spellcheck="false" autocomplete="off" aria-label="Command bar">
+      <span class="legend" id="cb-mode"></span>
     </div>
-    <div class="chip-row" id="chip-row"></div>
-    <div class="browse-scroll" id="browse-scroll" role="listbox" aria-label="Docs"></div>
+    <div class="cb-list" id="cb-list" role="listbox" aria-label="Results"></div>
+    <div class="cb-foot" id="cb-foot"></div>
   </div>
 </div>
+
+<div class="modal-overlay visible overlay" id="help-overlay" hidden>
+  <div class="modal-panel help" role="dialog" aria-label="Keyboard help">
+    <div class="help-title"><span>Keyboard</span><span class="legend"><span class="kbd">Esc</span> close</span></div>
+    <div class="help-grid" id="help-grid"></div>
+    <div class="help-foot" id="help-foot"></div>
+  </div>
+</div>
+
+<div class="modal-overlay visible overlay" id="dlg-overlay" hidden>
+  <div class="modal-panel dlg" id="dlg-panel" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="modal-overlay visible overlay" id="drop-overlay" hidden>
+  <div class="modal-panel drop-panel" role="status">
+    <span id="drop-icon" class="drop-icon"></span>
+    <h2 class="modal-title">Drop a markdown file to import it</h2>
+    <p class="modal-hint">Only .md files are accepted. You pick the destination next.</p>
+  </div>
+</div>
+
+<input type="file" id="import-file" accept=".md,text/markdown" multiple hidden>
+
+<div class="app-launcher" id="app-launcher" role="dialog" aria-label="Apps"></div>
 
 <div class="floating-panel context-menu" id="menu" role="menu" hidden></div>
 {{JS_BLOCKS}}

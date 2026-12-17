@@ -8,6 +8,7 @@ from core.docs.constants import SKIP_DIRS
 from core.docs.parsing import collect_files, extract_dates, get_title, read_md, _extract_tags_from_text, _extract_status_from_text, _extract_type_from_text
 from core.docs.snippets import _extract_snippet
 from core.docs.backlinks import _extract_links, refresh_backlinks_for, remove_backlinks_for, set_link_graph
+from core.docs.live import emit_change as _emit_change
 
 
 # ---------------------------------------------------------------------------
@@ -291,8 +292,6 @@ def remove_from_index(rel_path: str):
 # ---------------------------------------------------------------------------
 
 _watcher_started = False
-
-
 _DEBOUNCE_SECONDS = 0.1
 
 
@@ -351,6 +350,7 @@ def start_watcher():
                     refresh_single(rel)
                     from core.index.access import notify_changed
                     notify_changed(rel)
+                _emit_change(rel)
 
             def _apply_removal(self, rel):
                 self._cancel_pending(rel)
@@ -358,6 +358,7 @@ def start_watcher():
                     remove_from_index(rel)
                     from core.index.access import notify_changed
                     notify_changed(rel)
+                _emit_change(rel)
 
             def on_created(self, event):
                 if event.is_directory:
@@ -366,12 +367,7 @@ def start_watcher():
                 if not self._should_skip(rel):
                     self._safe_refresh(rel)
 
-            def on_modified(self, event):
-                if event.is_directory:
-                    return
-                rel = self._rel(event.src_path)
-                if not self._should_skip(rel):
-                    self._safe_refresh(rel)
+            on_modified = on_created
 
             def on_deleted(self, event):
                 if event.is_directory:

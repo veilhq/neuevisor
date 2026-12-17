@@ -2,7 +2,7 @@
 
 # Directory names skipped when collecting documents.
 SKIP_DIRS = {
-    "__pycache__", "site", "learn", ".scratch", ".kb",
+    "__pycache__", "site", "learn", ".kb",
     ".hyperagent", ".hyperkit", ".hypereye", ".hypercycle",
     ".hyperfield", ".hyperline", ".hypernote", ".hyperbridge", ".events",
 }

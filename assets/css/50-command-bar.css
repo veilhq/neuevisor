@@ -1,0 +1,44 @@
+/* Command bar, key caps and the help overlay. */
+.kbd-seq { display: inline-flex; gap: var(--space-1); }
+.cb { width: min(42rem, 92vw); max-width: none; max-height: 76vh; display: flex; flex-direction: column; overflow: hidden; padding: var(--space-5); }
+.cb-input-row { display: flex; align-items: center; gap: var(--space-3); padding: 0 0 var(--space-4); border-bottom: var(--border-hair) solid var(--border); color: var(--text-dim); }
+.cb-input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font-family: var(--font-body); font-size: var(--fs-prose-body); color: var(--text-bright); caret-color: var(--focus); }
+.cb-input::placeholder { color: var(--text-dim); }
+.cb-list { flex: 1; overflow-y: auto; padding-top: var(--space-2); }
+.cb-group { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-2) var(--space-1); }
+.cb-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: center; width: 100%; padding: var(--space-2); border-radius: var(--radius); text-align: left; color: var(--text); }
+.cb-item.is-active { background: var(--state-hover-bg); }
+.cb-item.is-active .cb-title, .cb-item.is-active .cb-act { color: var(--interactive); }
+.cb-item .lead { color: var(--text-dim); display: inline-flex; width: var(--icon-md); justify-content: center; }
+.cb-text { min-width: 0; }
+.cb-title { font-family: var(--font-body); font-size: var(--fs-prose-ui); font-weight: var(--fw-semibold); color: var(--text-bright); line-height: var(--lh-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-act { letter-spacing: var(--track-body); }
+.cb-sub { font-family: var(--font-body); font-size: var(--fs-prose-sm); color: var(--text-muted); line-height: var(--lh-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-sub .legend { margin-right: var(--space-2); }
+.cb-right { display: flex; align-items: center; gap: var(--space-2); color: var(--text-dim); white-space: nowrap; }
+.cb-bar { display: inline-flex; width: 6rem; }
+.cb-item:not(.is-active) .cb-enter { visibility: hidden; }
+.cb-item.is-active .cb-enter { color: var(--interactive); }
+.hl { color: var(--selected); font-weight: var(--fw-semibold); }
+.cb-empty { margin: var(--space-4) var(--space-2); padding: var(--space-5); border: var(--border-hair) dashed var(--border-strong); border-radius: var(--radius); color: var(--text-dim); text-align: center; }
+.cb-foot { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); padding: var(--space-4) 0 0; border-top: var(--border-hair) solid var(--border); color: var(--text-dim); }
+.cb-foot span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.cb-foot .cb-brand { margin-left: auto; }
+.cb-foot .cb-brand .brand-mark { width: var(--icon-lg); height: var(--icon-lg); color: var(--text-muted); }
+/* Docked on the home page: an input under the wordmark, results dropping down while it has focus. */
+.home-search { width: min(calc(var(--wordmark-w) * 1.5), 92vw); }
+.cb.is-docked { width: 100%; max-height: none; position: relative; overflow: visible; box-shadow: none; padding: var(--space-3) var(--space-4); animation: none; }
+.cb.is-docked .cb-input-row { padding: 0; }
+.cb.is-docked .cb-input-row { border-bottom: 0; }
+.cb.is-docked .cb-input { font-size: var(--fs-prose-ui); }
+.cb.is-docked .cb-foot { display: none; }
+.cb.is-docked .cb-list { padding: var(--space-2); position: absolute; top: calc(100% + var(--space-2)); left: 0; right: 0; max-height: 38vh; z-index: var(--z-dropdown); background: var(--bg-card); border: var(--border-hair) solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow-panel); }
+.cb.is-docked:not(:focus-within) .cb-list, .cb.is-docked .cb-list:empty { display: none; }
+.help { width: min(44rem, 94vw); max-width: none; max-height: 76vh; }
+.help-title { font-family: var(--font-heading); font-size: var(--fs-prose-lg); font-weight: var(--fw-semibold); color: var(--text-bright); margin-bottom: var(--space-4); display: flex; align-items: center; justify-content: space-between; }
+.help-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-6); }
+.help-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-hair) solid var(--border); }
+.help-row .keys { display: inline-flex; gap: var(--space-2); align-items: center; color: var(--text-dim); }
+.help-sect { grid-column: 1 / -1; padding: var(--space-4) 0 var(--space-1); }
+.help-foot { display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-top: var(--space-5); color: var(--text-dim); }
+.help-sigil { font-family: var(--font-body); font-size: var(--fs-prose-lg); line-height: var(--lh-tight); color: var(--text-muted); }

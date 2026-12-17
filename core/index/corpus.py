@@ -23,6 +23,7 @@ INCLUDE_PREFIXES = (
     "notes/",
     "reference/",
     ".external/",
+    ".scratch/",
     ".kb/",
 )
 
@@ -33,7 +34,6 @@ EXCLUDE_DIR_PARTS = {
     "__pycache__",
     "site",
     "learn",
-    ".scratch",
     ".hypervisor",
     ".hyperagent",
     ".hyperkit",

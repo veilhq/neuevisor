@@ -12,8 +12,9 @@ function restoreState(st) {
 function boot() {
   if (window.HvCursorTrail) window.HvCursorTrail.start(document.body);
   if (window.HvCursorBox) window.HvCursorBox.start(document.body);
-  $('#clear-btn').innerHTML = ic('x');
+  $('#home-btn').innerHTML = BRAND_MARK;
   applyZoom(); applyWidth(); renderReader();
+  loadApps().then(function () { if (!S.doc && S.dirPath === null) renderReader(); });
   bridge('get_accent').then(applyAccent);
   bridge('get_ui_state').then(function (st) {
     restoreState(st);

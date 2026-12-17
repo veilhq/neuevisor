@@ -2,12 +2,25 @@
 
 import webbrowser
 
-from core.docs.safe_path import PathRejected
+from bridge import runtime
+from core.apps import launcher
+from core.crud.compose import create_from_title
+from core.docs import directory, import_doc, organize, scratch, write, writeback
+from core.docs.safe_path import PathRejected, resolve_doc
 from core.render import reader
-from core.service import client
-from core.ui import palette, state
+from core.search import hybrid
+from core.service import client, reindex_job
+from core.ui import clipboard, export, palette, state
 
 URL_SCHEMES = ("http://", "https://")
+
+
+def _checked(call, *args):
+    """Run a path-checked core call; a rejected path comes back as an error entry."""
+    try:
+        return call(*args)
+    except PathRejected as exc:
+        return {"error": str(exc)}
 
 
 class NeuevisorAPI:
@@ -23,6 +36,7 @@ class NeuevisorAPI:
             return {"error": str(exc), "path": path if isinstance(path, str) else ""}
         if "error" not in doc:
             doc["related"] = reader.related_documents(doc["path"])
+            doc["hash"] = write.disk_hash(resolve_doc(doc["path"])[1])
         return doc
 
     def reindex_status(self) -> dict:
@@ -48,3 +62,77 @@ class NeuevisorAPI:
 
     def set_ui_state(self, values) -> bool:
         return state.save(values)
+
+    def search_local(self, query) -> dict:
+        return hybrid.local_results(query)
+
+    def search_keyword(self, query) -> dict:
+        return hybrid.keyword_hits(query)
+
+    def search_semantic(self, query) -> dict:
+        return hybrid.semantic_hits(query)
+
+    def list_directory(self, path="") -> dict:
+        return directory.list_directory(path)
+
+    def list_apps(self) -> list:
+        return launcher.list_apps()
+
+    def launch_app(self, app_id) -> dict:
+        return launcher.launch(app_id)
+
+    def start_reindex(self) -> dict:
+        return reindex_job.start()
+
+    def reindex_progress(self) -> dict:
+        return reindex_job.status()
+
+    def full_refresh(self) -> dict:
+        return runtime.full_refresh()
+
+    def toggle_fullscreen(self) -> bool:
+        return runtime.toggle_fullscreen()
+
+    def copy_text(self, text) -> bool:
+        return clipboard.copy_text(text)
+
+    def export_doc(self, title, css, root_style, body) -> dict:
+        return export.save(title, css, root_style, body, runtime.pick_save_path)
+
+    def read_for_edit(self, path) -> dict:
+        return _checked(write.read_for_edit, path)
+
+    def save_doc(self, path, text, base_hash, force=False) -> dict:
+        return _checked(writeback.save_doc, path, text, base_hash, bool(force))
+
+    def toggle_task(self, path, line, checked, base_hash) -> dict:
+        return _checked(writeback.toggle_task, path, line, bool(checked), base_hash)
+
+    def set_status(self, path, status, base_hash) -> dict:
+        return _checked(writeback.set_status, path, status, base_hash)
+
+    def create_doc(self, kind, title) -> dict:
+        return create_from_title(kind, title)
+
+    def set_tags(self, path, tags, base_hash=None) -> dict:
+        if base_hash is not None and not isinstance(base_hash, str):
+            return {"error": "invalid hash"}
+        return _checked(organize.set_tags, path, tags, base_hash)
+
+    def move_done(self, path) -> dict:
+        return _checked(organize.move_done, path)
+
+    def delete_doc(self, path) -> dict:
+        return _checked(organize.delete_doc, path)
+
+    def doc_options(self, path) -> dict:
+        return _checked(organize.doc_options, path)
+
+    def list_folders(self) -> list:
+        return organize.folders()
+
+    def open_scratch(self) -> dict:
+        return scratch.open_today()
+
+    def import_doc(self, name, text, folder=None) -> dict:
+        return import_doc.import_markdown(name, text, folder)

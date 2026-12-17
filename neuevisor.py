@@ -7,7 +7,7 @@ import time
 import config
 import shell_build
 from bridge.api import NeuevisorAPI
-from bridge.runtime import ensure_index_service, start_theme_watcher
+from bridge.runtime import ensure_index_service, start_live_updates, start_theme_watcher
 from core.docs import catalog
 
 TITLE = "Neuevisor"
@@ -25,8 +25,20 @@ def load_shell() -> tuple[str, str | None]:
         return HTML, f"Neuevisor build failed, showing the last good build: {exc}"
 
 
+def set_app_user_model_id() -> None:
+    """Give the process its own taskbar identity so the shortcut and the window group together."""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(config.APP_USER_MODEL_ID)
+    except (AttributeError, OSError):
+        pass
+
+
 def main() -> int:
     import webview
+    set_app_user_model_id()
     html, notice = load_shell()
     catalog.rebuild_index()
     catalog.start_watcher()
@@ -39,14 +51,16 @@ def main() -> int:
         try:
             sys.path.append(str(config.HYPERKIT_PYTHON_DIR))
             from window_chrome import apply_window_chrome
-            apply_window_chrome(TITLE)
+            apply_window_chrome(TITLE, config.ICON_FILE)
         except Exception:  # noqa: BLE001 - chrome is cosmetic
             pass
         if notice:
             window.evaluate_js("window.HvToast&&window.HvToast.show({variant:'error',message:%s,duration:'sticky'})" % json.dumps(notice))
         start_theme_watcher(window)
+        start_live_updates(window)
 
-    webview.start(on_start, debug=False)
+    icon = str(config.ICON_FILE) if config.ICON_FILE.exists() else None
+    webview.start(on_start, icon=icon, debug=False)
     return 0
 
 

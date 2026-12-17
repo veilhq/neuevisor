@@ -3,6 +3,7 @@ import atexit
 import json
 import os
 import shutil
+import socket
 import sys
 from pathlib import Path
 
@@ -24,5 +25,9 @@ fixture_tree.seed_registry(DATA / "registry")
 os.environ["NEUEVISOR_WORKSPACE_ROOT"] = str(WORKSPACE)
 os.environ["NEUEVISOR_DATA_DIR"] = str(DATA)
 os.environ["NEUEVISOR_TEMPLATES_DIR"] = str(WORKSPACE / "templates")
+# A free loopback port, so tests never reach the index service of a running app.
+with socket.socket() as _probe:
+    _probe.bind(("127.0.0.1", 0))
+    os.environ["NEUEVISOR_INDEX_PORT"] = str(_probe.getsockname()[1])
 if os.environ.get("NV_FREEZE", "1") == "1":
     freeze.install()

@@ -58,6 +58,14 @@ class Reader(unittest.TestCase):
         self.assertEqual([(o["level"], o["title"]) for o in body["outline"]],
                          [(2, "Overview"), (3, "Detail"), (2, "Diagram")])
 
+    def test_body_drops_the_head_of_untagged_non_work_docs(self):
+        doc = "# Plain note\n\nPlain description.\n\n- Created: 2026-12-16T10:00\n- Type: Analysis\n\n---\n## Findings\n\nBody.\n"
+        html = reader.render_body("analysis/plain-note.md", doc)["html"]
+        self.assertNotIn("<h1", html)
+        self.assertNotIn("Plain description.", html)
+        self.assertNotIn("Created", html)
+        self.assertTrue(html.startswith('<section data-h="0" id="doc-findings">'))
+
     def test_body_is_sanitized_and_links_become_doc_targets(self):
         html = reader.render_body(self.rel, DOC)["html"]
         self.assertNotIn("<script", html)

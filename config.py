@@ -34,6 +34,9 @@ ASSETS_DIR = APP_DIR / "assets"
 VENDOR_DIR = ASSETS_DIR / "vendor"
 MERMAID_FILE = VENDOR_DIR / "mermaid.min.js"
 GENERATED_SHELL_FILE = APP_DIR / "generated_html.py"
+ICON_FILE = ASSETS_DIR / "brand" / "neuevisor-box.ico"
+APP_USER_MODEL_ID = "Hyper.Neuevisor"
+BRAND_ICON_FILE = ASSETS_DIR / "brand" / "nv-icon.svg"
 # Hypervisor's theme preferences. Neuevisor only ever reads this file.
 HYPERVISOR_PREFERENCES_FILE = _env_path("NEUEVISOR_HYPERVISOR_PREFERENCES",
                                         WORKSPACE_ROOT / ".hypervisor" / "preferences.json")
@@ -54,6 +57,47 @@ PROJECTS_FILE = REGISTRY_DIR / "projects.json"
 WORK_ID_FILE = STATE_DIR / "work-item-counter.json"
 HEALTH_FILE = STATE_DIR / "health-history.json"
 INDEX_FILE = WORKSPACE_ROOT / "_index.md"
+# Folder of reference sheets (tables of codes and commands) that the command bar can copy from.
+REFERENCE_FOLDER = "reference"
+
+# Write limits and locations for the editor, scratch journal and drop import.
+MAX_DOC_BYTES = 2 * 1024 * 1024
+MAX_IMPORT_BYTES = 1024 * 1024
+SCRATCH_FOLDER = ".scratch"
+IMPORT_FOLDER = ".external"
+
+# One-line descriptions shown under a top-level folder's title on its directory page.
+FOLDER_DESCRIPTIONS = {
+    "": "Work items, research, and references for the workspace",
+    "context": "Project overviews, architecture docs, and high-level references",
+    "diagrams": "ERDs, system flows, and visual documentation",
+    "work": "Actionable work items - design, acceptance criteria, tasks, and PR notes in one document",
+    "ideas": "Lightweight concept capture for someday/maybe items",
+    "patterns": "Reusable architectural patterns and proven solutions",
+    "reference": "Quick-lookup cheatsheets, syntax tables, and code snippets",
+    "research": "Technical investigations, comparisons, and ADRs",
+    "templates": "Boilerplate starting points for new documents",
+    "analysis": "Progress analysis, PR reviews, and milestone assessments",
+    "notes": "Structured meeting and session notes authored in Hypernote",
+    "releases": "Release changelogs - manual deploy actions and test scope for each QA to PROD push",
+    ".scratch": "Daily scratch journal - quick time-stamped notes",
+    ".external": "External documents, vendor investigations, and third-party references",
+    "goals": "Multi-session agent goals - milestones, dated check-ins, and a closing report",
+    "prototypes": "Single-file interactive proofs of concept",
+}
+
+# Launcher tile marks: SVG files of the sibling apps, read by the launcher (missing files are skipped).
+APP_MARKS = {
+    "neuevisor": ASSETS_DIR / "brand" / "nv-mark.svg",
+    "hypervisor": WORKSPACE_ROOT / ".hypervisor" / "assets" / "hypervisor.svg",
+    "hyperagent": WORKSPACE_ROOT / ".hyperagent" / "assets" / "hyperagent.svg",
+    "hypernote": WORKSPACE_ROOT / ".hypernote" / "assets" / "hypernote.svg",
+    "hypereye": WORKSPACE_ROOT / ".hypereye" / "assets" / "hypereye.svg",
+    "hyperbridge": WORKSPACE_ROOT / ".hypervisor" / "assets" / "SVG" / "BRIDGE2.svg",
+    "hyperfield": WORKSPACE_ROOT / ".hyperfield" / "assets" / "hyperfield.svg",
+    "hyperline": WORKSPACE_ROOT / ".hypervisor" / "assets" / "SVG" / "hyperline.svg",
+    "hypercycle": WORKSPACE_ROOT / ".hypercycle" / "assets" / "icons" / "hypercycle.svg",
+}
 
 # Localhost index service. Bound to loopback only.
 INDEX_SERVICE_HOST = "127.0.0.1"

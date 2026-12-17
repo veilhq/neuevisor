@@ -1,11 +1,11 @@
 /* Shell state: the catalog, view state and what is persisted through the bridge. */
 var ZOOMS = [0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
-var BROWSE_MAX = 12;
 var RECENT_MAX = 5;
-var RECENT_WINDOW_MIN = 1440;
 var S = {
   docs: [], byPath: {}, path: null, doc: null, browse: false, outline: false, narrow: false, zoom: 2,
-  filters: {}, cursor: -1, vis: [], seen: {}, loading: 0
+  filters: {}, cursor: -1, vis: [], seen: {}, loading: 0,
+  sort: 'updated', browseQ: '', facetMore: {}, back: null, browseFrom: null, shown: 0,
+  dirPath: null, dirData: null, apps: [], reindexing: false, scrolled: '', edit: null
 };
 
 function parseWhen(s) { var t = s ? Date.parse(s) : NaN; return isNaN(t) ? 0 : t; }

@@ -1,0 +1,16 @@
+/* Full-window app launcher layer; the tiles are the HyperKit launcher row. */
+.app-launcher {
+  position: fixed; inset: 0; z-index: var(--z-modal); display: flex; flex-direction: column; gap: var(--space-4);
+  align-items: center; justify-content: center; visibility: hidden; pointer-events: none;
+  transition: visibility 0s linear var(--motion-base), background-color var(--motion-fast) var(--ease);
+}
+.app-launcher.open { visibility: visible; pointer-events: auto; background-color: var(--scrim); transition: visibility 0s, background-color var(--motion-fast) var(--ease); }
+.app-launcher .launcher-row { max-width: min(52rem, calc(100vw - 2 * var(--space-6))); }
+.app-launcher .launcher-box { opacity: 0; transform: translateY(var(--space-4)) scale(0.5); animation: none; transition: opacity var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease); }
+.app-launcher.open .launcher-box {
+  opacity: 1; transform: none;
+  transition: opacity var(--motion-base) var(--ease) calc(var(--motion-fast) + var(--motion-stagger) * var(--launcher-i, 0)),
+              transform var(--motion-enter) var(--ease-bounce) calc(var(--motion-fast) + var(--motion-stagger) * var(--launcher-i, 0));
+}
+.app-launcher-subtitle { opacity: 0; transition: opacity var(--motion-fast) var(--ease); }
+.app-launcher.open .app-launcher-subtitle { opacity: 1; transition: opacity var(--motion-base) var(--ease) calc(var(--motion-fast) + var(--motion-stagger) * var(--launcher-n, 8)); }

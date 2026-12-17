@@ -1,8 +1,16 @@
 /* Local layout measures; the narrow cap matches Hypervisor's condensed width. */
-:root { --reading-max-width: 1480px; --browse-w: 44rem; --outline-w: 13rem; --wordmark-w: 16rem; }
+:root { --reading-max-width: 1480px; --facet-w: 15rem; --outline-w: 13rem; --wordmark-w: min(40rem, 70vw); }
 html, body { height: 100%; overflow: hidden; }
-body { display: flex; flex-direction: column; }
+body {
+  display: flex; flex-direction: column;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: var(--fs-mono); line-height: var(--lh-body);
+  letter-spacing: var(--track-body);
+}
 [hidden] { display: none !important; }
+/* Strip native button and input chrome so components start from the page's ink and type. */
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input { font: inherit; color: inherit; }
 /* ===== Icons ===== */
 .ic { width: var(--icon-md); height: var(--icon-md); fill: currentColor; flex: none; }
 .ic-sm { width: var(--icon-sm); height: var(--icon-sm); }
@@ -21,10 +29,5 @@ body { display: flex; flex-direction: column; }
 .app { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; }
 .reader { flex: 1; min-width: 0; display: flex; justify-content: center; padding: var(--space-5) var(--space-4) 0; }
 
-.overlay { position: fixed; inset: 0; z-index: var(--z-modal); background: var(--scrim); display: flex; justify-content: center; align-items: flex-start; padding-top: 12vh; animation: fade-in var(--motion-base) var(--ease) both; }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 .menu-item-on { color: var(--text-bright); }
 .menu-item-on .menu-item-check { color: var(--selected); }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: var(--motion-off) !important; transition-duration: var(--motion-off) !important; }
-}

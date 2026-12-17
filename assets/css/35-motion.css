@@ -1,0 +1,50 @@
+/* ===== Motion: page ghosts, entrance cascades, overlay fades ===== */
+/* Entrances play while the reader is unsettled; .is-settled stills re-renders of the same page. */
+.reader { position: relative; }
+
+/* The outgoing page holds its place and fades up and out over the arriving one. */
+#reader > .reader-ghost { position: absolute; inset: var(--space-5) var(--space-4) 0; margin-inline: auto; pointer-events: none; animation: nvOut var(--motion-fast) var(--ease) forwards; }
+#reader > .reader-ghost * { animation: none; }
+#reader > .reader-empty.reader-ghost { justify-content: center; }
+.modal-overlay.overlay:not([hidden]) { animation: nvIn var(--motion-fast) var(--ease) both; }
+.modal-overlay.overlay.is-closing { pointer-events: none; animation: nvOut var(--motion-fast) var(--ease) forwards; }
+@keyframes nvOut { from { opacity: 1; } to { opacity: 0; transform: translateY(calc(var(--space-2) * -1)); } }
+@keyframes nvIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Home: wordmark, then search, then the key legend. */
+.reader:not(.is-settled) .reader-empty > * { animation: fadeSlideIn var(--motion-enter) var(--ease) both; }
+.reader:not(.is-settled) .reader-empty > :nth-child(2) { animation-delay: calc(var(--motion-stagger) * 2); }
+.reader:not(.is-settled) .reader-empty > :nth-child(3) { animation-delay: calc(var(--motion-stagger) * 4); }
+
+/* Directory and doc pages: the surface rises (HyperKit keyframes, slower here), then its contents and rows cascade. */
+.dir-surface { animation-duration: var(--motion-reveal); }
+.dir-folder { animation: fadeSlideIn var(--motion-slow) var(--ease) both; animation-delay: calc(var(--dir-content-start, var(--motion-reveal)) + var(--i, 0) * var(--motion-stagger)); }
+.reader:not(.is-settled) .doc-main > * { animation: fadeSlideIn var(--motion-slow) var(--ease) var(--motion-enter) both; }
+.reader:not(.is-settled) .doc-main > :nth-child(2) { animation-delay: calc(var(--motion-enter) + var(--motion-stagger) * 2); }
+.reader:not(.is-settled) .doc-main > :nth-child(n+3) { animation-delay: calc(var(--motion-enter) + var(--motion-stagger) * 4); }
+
+/* Browse: the facet rail, then the first rows one step apart; later rows land together. */
+.reader:not(.is-settled) .facet-rail,
+.reader:not(.is-settled) .outline { animation: fadeSlideIn var(--motion-slow) var(--ease) var(--motion-enter) both; }
+.reader:not(.is-settled) .browse-view .row { animation: fadeSlideIn var(--motion-slow) var(--ease) calc(var(--motion-enter) + var(--i, 12) * var(--motion-stagger)) both; }
+
+.reader.is-settled .dir-surface,
+.reader.is-settled .dir-head,
+.reader.is-settled .dir-item,
+.reader.is-settled .dir-folder { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-ghost { display: none; }
+  .modal-overlay.overlay,
+  .reader .reader-empty > *,
+  .reader .doc-main > *,
+  .reader .facet-rail,
+  .reader .outline,
+  .reader .row,
+  .reader .dir-surface,
+  .reader .dir-head,
+  .reader .dir-item,
+  .reader .dir-folder { animation: none; }
+  .reader .outline,
+  .reader .doc-layout.has-outline { transition: none; }
+}

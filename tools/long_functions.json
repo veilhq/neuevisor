@@ -35,8 +35,6 @@
  "core/render/blocks.py:style_task_lists": 67,
  "core/render/links.py:link_citations": 93,
  "core/render/links.py:structure_sources": 74,
- "core/render/metadata_block.py:_build_strip": 121,
- "core/render/metadata_block.py:extract_metadata_block": 299,
  "core/render/sections.py:restyle": 73,
  "core/render/sections.py:style_related_section": 123,
  "core/render/sections.py:wrap_h2_sections": 106,

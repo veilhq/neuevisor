@@ -1,0 +1,19 @@
+/* ===== Editor, dialogs, drop prompt, row actions and the danger menu row ===== */
+.editor { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
+.editor-bar { display: flex; align-items: center; gap: var(--space-4); }
+.editor-state { display: inline-flex; align-items: center; gap: var(--space-2); margin-left: auto; color: var(--text-dim); font-size: var(--fs-mono); }
+.editor-state.is-dirty { color: var(--warning); }
+.editor-area { width: 100%; min-height: 60vh; resize: vertical; font-family: var(--font-body); font-size: var(--fs-prose-body); line-height: var(--lh-prose); tab-size: 2; }
+
+.dlg { width: min(32rem, 92vw); }
+.dlg-input { width: 100%; }
+.dlg-choices { display: flex; flex-direction: column; max-height: 50vh; overflow-y: auto; }
+.drop-panel { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; color: var(--interactive); }
+
+.menu-item-danger, .menu-item-danger .menu-item-icon { color: var(--error); }
+.menu-item-danger:hover, .menu-item-danger:hover .menu-item-icon { color: var(--error); background: var(--danger-hover-bg); }
+
+.dir-row { position: relative; }
+.row-actions { position: absolute; top: var(--space-2); right: var(--space-3); display: flex; gap: var(--space-1); opacity: 0; pointer-events: none; transition: opacity var(--motion-fast) var(--ease); }
+.dir-row:hover .row-actions, .dir-row:focus-within .row-actions { opacity: 1; pointer-events: auto; }
+.dir-row:hover .dir-item-date, .dir-row:focus-within .dir-item-date { visibility: hidden; }

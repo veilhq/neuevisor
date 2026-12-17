@@ -1,0 +1,15 @@
+/* ===== Boot splash: the app icon centered, fading in, then out once the shell is ready ===== */
+.app-splash { position: fixed; inset: 0; z-index: var(--z-splash); display: flex; align-items: center; justify-content: center; background: var(--bg); transition: opacity var(--motion-reveal) var(--ease); }
+.app-splash svg { width: calc(var(--space-6) * 2); height: calc(var(--space-6) * 2); animation: splashIn var(--motion-reveal) var(--ease) both; }
+.app-splash.is-leaving { opacity: 0; pointer-events: none; }
+.app-splash.is-gone { display: none; }
+.app-splash.is-held svg { animation: none; }
+@keyframes splashIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+
+/* Page entrances wait under the splash so they play as it lifts. */
+html:not([data-splash-done]) .reader *,
+html:not([data-splash-done]) .reader { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-splash, .app-splash svg { animation: none; transition: none; }
+}

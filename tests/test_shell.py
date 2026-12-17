@@ -58,17 +58,25 @@ class Shell(unittest.TestCase):
         self.assertIn("boom", notice)
         self.assertTrue(html.lstrip().startswith("<!"))
 
-    def test_excluded_features_are_absent(self):
+    def test_later_work_is_still_absent(self):
         js = "\n".join(p.read_text(encoding="utf-8") for p in (config.ASSETS_DIR / "js").glob("*.js"))
-        for word in ("command bar", "Ctrl+K", "launcher", "cb-input"):
+        for word in ("screensaver",):
             self.assertNotIn(word, js)
+
+    def test_command_bar_layers_are_in_the_shell(self):
+        html = (config.ASSETS_DIR / "shell.html").read_text(encoding="utf-8")
+        for ident in ("cb-overlay", "cb-input", "help-overlay", "app-launcher"):
+            self.assertIn(f'id="{ident}"', html)
 
     def test_mermaid_is_vendored_and_strict(self):
         self.assertTrue(config.MERMAID_FILE.is_file())
         self.assertIn("securityLevel: 'strict'", (config.ASSETS_DIR / "js" / "35-mermaid.js").read_text(encoding="utf-8"))
 
-    def test_browse_cap_is_twelve(self):
-        self.assertIn("var BROWSE_MAX = 12;", (config.ASSETS_DIR / "js" / "10-state.js").read_text(encoding="utf-8"))
+    def test_browse_is_a_page_not_an_overlay(self):
+        html = self.html
+        self.assertNotIn('id="browse-overlay"', html)
+        self.assertIn("function openBrowse(", html)
+        self.assertIn("var BROWSE_BATCH = ", html)
 
 
 if __name__ == "__main__":

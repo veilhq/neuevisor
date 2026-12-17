@@ -16,7 +16,6 @@ from core.render.tables import render_markdown
 from core.validate.validation import validate_single
 
 ID_PREFIX = "doc-"
-HEADER_CLASSES = ("doc-title-row", "doc-header-strip")
 HEADER_FIELDS = ("kind", "horizon", "feature", "assignee", "id")
 SECTION = re.compile(
     r'<details class="doc-section"(?: open)?( id="[^"]*")?>\s*<summary class="doc-section-summary">'
@@ -62,7 +61,7 @@ def render_body(rel_path: str, md_text: str, description: str = "") -> dict:
     """Render markdown to sanitized reader markup plus its outline; cached by content hash."""
     def build():
         raw, _toc = render_markdown(md_text, rel_path)
-        clean = sanitize(raw, ID_PREFIX, HEADER_CLASSES)
+        clean = sanitize(raw, ID_PREFIX)
         clean = clean.strip()
         match = LEADING_PARAGRAPH.match(clean)
         if match and description and TAG.sub("", html.unescape(match.group(1))).strip() == description.strip():

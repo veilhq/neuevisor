@@ -9,8 +9,12 @@ import config
 from bridge.api import NeuevisorAPI
 from core.docs import catalog
 
-SURFACE = {"get_accent", "get_ui_state", "list_docs", "mermaid_source", "open_doc", "open_external",
-           "reindex_status", "set_ui_state"}
+SURFACE = {"copy_text", "create_doc", "delete_doc", "doc_options", "export_doc", "full_refresh", "get_accent",
+           "get_ui_state", "import_doc", "launch_app", "list_apps", "list_directory", "list_docs", "list_folders",
+           "mermaid_source", "move_done", "open_doc", "open_external", "open_scratch", "read_for_edit",
+           "reindex_progress", "reindex_status", "save_doc", "search_keyword", "search_local", "search_semantic",
+           "set_status", "set_tags", "set_ui_state", "start_reindex", "toggle_fullscreen", "toggle_task"}
+PATH_WRITES = ("read_for_edit", "delete_doc", "move_done", "doc_options")
 ESCAPES = ["../secret.md", "..\\secret.md", "work/../../secret.md", "/etc/passwd.md", "C:/Windows/x.md",
            "c:\\x.md", "work/to-do/x.txt", "", None, 7, "a\x00.md", "work/" + "a" * 500 + ".md"]
 
@@ -49,6 +53,42 @@ class Contract(unittest.TestCase):
             result = self.api.open_doc(bad)
             self.assertIn("error", result, repr(bad))
             self.assertNotIn("html", result, repr(bad))
+
+    def test_list_directory_rejects_escapes(self):
+        for bad in ESCAPES:
+            if bad in ("", None):
+                continue
+            self.assertIn("error", self.api.list_directory(bad), repr(bad))
+
+    def test_write_methods_reject_escapes_and_write_nothing_outside(self):
+        outside = config.WORKSPACE_ROOT.parent / "secret.md"
+        outside.write_text("# secret\n", encoding="utf-8")
+        for bad in ESCAPES:
+            for name in PATH_WRITES:
+                self.assertIn("error", getattr(self.api, name)(bad), (name, bad))
+            self.assertIn("error", self.api.save_doc(bad, "x", None), repr(bad))
+            self.assertIn("error", self.api.toggle_task(bad, 0, True, "h"), repr(bad))
+            self.assertIn("error", self.api.set_status(bad, "Planned", "h"), repr(bad))
+            self.assertIn("error", self.api.set_tags(bad, ["portal"]), repr(bad))
+        self.assertEqual(outside.read_text(encoding="utf-8"), "# secret\n")
+
+    def test_open_doc_carries_the_save_hash(self):
+        path = next(d["path"] for d in self.api.list_docs() if d["type"] == "work-item")
+        with mock.patch("core.service.client._call", side_effect=OSError("down")):
+            doc = self.api.open_doc(path)
+        self.assertEqual(doc["hash"], self.api.read_for_edit(path)["hash"])
+        self.assertIn('data-line="', doc["html"] + 'data-line="')
+
+    def test_export_doc_uses_only_the_dialog_path(self):
+        target = bootstrap.TMP / "bridge-out.html"
+        with mock.patch("bridge.runtime.pick_save_path", return_value=str(target)):
+            self.assertTrue(self.api.export_doc("T", "", "", "<p>x</p>")["ok"])
+            for args in ((None, None, None, None), (5, [], {}, 7)):
+                self.assertTrue(self.api.export_doc(*args)["ok"])
+        with mock.patch("bridge.runtime.pick_save_path", return_value=str(bootstrap.TMP / "x.txt")):
+            self.assertFalse(self.api.export_doc("T", "", "", "b")["ok"])
+        with mock.patch("bridge.runtime.pick_save_path", return_value=""):
+            self.assertTrue(self.api.export_doc("T", "", "", "b")["cancelled"])
 
     def test_open_doc_missing_file(self):
         self.assertEqual(self.api.open_doc("work/to-do/absent.md")["error"], "not found")

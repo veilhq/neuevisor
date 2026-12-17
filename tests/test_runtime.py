@@ -48,5 +48,38 @@ class RelatedTimeout(unittest.TestCase):
         self.assertLessEqual(reader.RELATED_TIMEOUT, 3)
 
 
+class LiveBatch(unittest.TestCase):
+    def test_a_burst_flushes_once_with_unique_paths(self):
+        from core.docs.live import ChangeBatcher
+        got = []
+        batch = ChangeBatcher(got.append, hold=0.1, max_hold=1.0)
+        for p in ("a.md", "b.md", "a.md"):
+            batch.add(p)
+        time.sleep(0.4)
+        self.assertEqual(got, [["a.md", "b.md"]])
+
+    def test_steady_changes_flush_by_the_max_hold(self):
+        from core.docs.live import ChangeBatcher
+        got = []
+        batch = ChangeBatcher(got.append, hold=0.2, max_hold=0.3)
+        for i in range(8):
+            batch.add("d%d.md" % i)
+            time.sleep(0.08)
+        time.sleep(0.4)
+        self.assertGreaterEqual(len(got), 2)
+        self.assertEqual(sum(len(g) for g in got), 8)
+
+    def test_live_updates_send_one_call_per_batch(self):
+        from core.docs import live
+        window = mock.Mock()
+        with mock.patch.object(live, "_listeners", []), \
+                mock.patch.object(live.ChangeBatcher.__init__, "__defaults__", (0.05, 1.0)):
+            runtime.start_live_updates(window)
+            live.emit_change("work/x.md")
+            live.emit_change("work/y.md")
+            time.sleep(0.3)
+        window.evaluate_js.assert_called_once_with('window.liveUpdate&&liveUpdate(["work/x.md", "work/y.md"])')
+
+
 if __name__ == "__main__":
     unittest.main()

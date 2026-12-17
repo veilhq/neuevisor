@@ -12,7 +12,7 @@ if str(config.HYPERKIT_PYTHON_DIR) not in sys.path:
 from hyperkit_css import hyperkit_css  # noqa: E402
 
 HYPERKIT_JS_MODULES = ["utils.js", "cursor-trail.js", "toast.js", "tooltip.js", "cursor-box.js"]
-HYPERKIT_CSS_MODULES = ("components", "content", "viz")
+HYPERKIT_CSS_MODULES = ("components", "cards", "content", "viz")
 MAX_SHELL_BYTES = 1_900_000  # NavigateToString rejects pages over 2 MB.
 CSP_PARTS = ["default-src 'none'", "script-src {hashes} blob:", "style-src 'unsafe-inline'", "img-src data: blob:",
              "font-src data:", "object-src 'none'", "base-uri 'none'", "form-action 'none'"]
@@ -43,7 +43,9 @@ def build_html() -> str:
     blocks = _blocks()
     js = "\n".join(f"<!-- {label} -->\n<script>\n{src}\n</script>" for label, src in blocks)
     shell = (config.ASSETS_DIR / "shell.html").read_text(encoding="utf-8")
-    html = shell.replace("{{CSP}}", _csp(blocks)).replace("{{CSS}}", css).replace("{{JS_BLOCKS}}", js)
+    icon = config.BRAND_ICON_FILE.read_text(encoding="utf-8").strip()
+    html = (shell.replace("{{CSP}}", _csp(blocks)).replace("{{CSS}}", css)
+            .replace("{{BRAND_ICON}}", icon).replace("{{JS_BLOCKS}}", js))
     size = len(html.encode("utf-8"))
     if size > MAX_SHELL_BYTES:
         raise ValueError(f"shell is {size} bytes; the window accepts at most {MAX_SHELL_BYTES}")
