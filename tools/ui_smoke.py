@@ -159,6 +159,13 @@ def check_document(page: Page) -> None:
     record("doc: header chip strip", page.js("document.querySelectorAll('.doc-header-chips .status-chip').length") >= 2)
     record("doc: status chip", page.js("!!document.querySelector('.doc-header-chips .doc-header-chip-status')"))
     record("doc: drift and freshness readout", page.js("document.querySelectorAll('.doc-header-extras .doc-readout .readout-item').length") == 2)
+    page.js("FRESH_POLL_MS = 50; S.doc.freshness = {state: 'behind'}; window.__freshProbe = {state: 'current', indexed_at: null};"
+            "window.__realBridge = bridge; bridge = function (n, p) { return n === 'open_doc' ? __realBridge(n, p).then(function (d) {"
+            " d.freshness = __freshProbe; return d; }) : __realBridge.apply(null, arguments); }; setReindexing(false); watchFreshness();")
+    record("doc: a stale index shows as behind", page.js("document.querySelector('.doc-readout').textContent.indexOf('Index behind') >= 0"))
+    record("doc: a behind readout re-checks until the index catches up",
+           page.wait("document.querySelector('.doc-readout .readout-item.ok:last-child') !== null", 5))
+    page.js("bridge = __realBridge; FRESH_POLL_MS = 3000;")
     record("doc: task list icons", page.js("document.querySelectorAll('.doc-body .task svg.ic').length") == 2)
     record("doc: admonition icon", page.js("!!document.querySelector('.admonition-icon svg.ic')"))
     record("doc: mermaid renders", page.wait("!!document.querySelector('pre.mermaid[data-rendered] svg')", 60))

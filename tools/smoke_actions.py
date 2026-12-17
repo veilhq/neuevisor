@@ -91,6 +91,8 @@ def check_editor(page: Page) -> None:
     record("editor: the doc opens", open_doc(page, ACT))
     page.key("e")
     record("editor: e switches to an editable view", page.wait("!!S.edit && !!document.getElementById('editor')", 10))
+    record("editor: the editor spans the surface width",
+           page.js("document.getElementById('editor').offsetWidth > document.getElementById('surface').clientWidth * 0.6"))
     page.js("(function(){var t=document.getElementById('editor');t.focus();t.setSelectionRange(0,0);})()")
     page.js("document.getElementById('editor').dispatchEvent(new KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}))")
     record("editor: Tab indents", page.js("document.getElementById('editor').value.indexOf('  # Actions doc') === 0"))

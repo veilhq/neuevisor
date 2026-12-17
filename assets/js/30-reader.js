@@ -36,7 +36,7 @@ function outlineHtml(doc) {
 function docHtml(doc) {
   var d = S.byPath[doc.path] || shapeDoc(doc.entry);
   var body = S.edit ? editorHtml() : '<div class="doc-body">' + doc.html + '</div>' + connectionsHtml(doc);
-  return '<div class="doc-layout has-outline"><div class="doc-main"><div class="markdown-body">' + docHeaderHtml(doc, d) + body + '</div></div>' +
+  return '<div class="doc-layout' + (S.edit ? '' : ' has-outline') + '"><div class="doc-main"><div class="markdown-body">' + docHeaderHtml(doc, d) + body + '</div></div>' +
     (S.edit ? '' : outlineHtml(doc)) + '</div>';
 }
 
@@ -66,6 +66,7 @@ function renderReader() {
   decorateBody(sf);
   updateActive();
   if (S.edit) bindEditor();
+  watchFreshness();
 }
 
 /* Turn each H2 section into a collapsible with its section icon: only the first starts open. */

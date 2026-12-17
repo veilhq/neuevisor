@@ -1,15 +1,26 @@
 /* Window actions: reindex with a readout, export to HTML, and the delegated clicks for the new views. */
-var REINDEX_POLL_MS = 1500;
+var REINDEX_POLL_MS = 1500, FRESH_POLL_MS = 3000, FRESH_POLL_TRIES = 20, freshWatch = 0;
 
 function refreshReadout() {
-  if (!S.doc) return;
+  if (!S.doc) return Promise.resolve();
   var path = S.path;
-  bridge('open_doc', path).then(function (doc) {
-    if (!doc || doc.error || path !== S.path) return;
+  return bridge('open_doc', path).then(function (doc) {
+    if (!doc || doc.error || path !== S.path || !S.doc) return;
     S.doc.freshness = doc.freshness; S.doc.drift = doc.drift;
     var old = $('.doc-readout');
     if (old) old.outerHTML = readoutHtml(S.doc);
   });
+}
+
+/* While the open doc's index entry is behind or missing, re-check it until the index catches up. */
+function watchFreshness() {
+  var token = ++freshWatch, path = S.path, tries = 0;
+  function tick() {
+    if (token !== freshWatch || !S.doc || S.path !== path || (S.doc.freshness || {}).state === 'current') return;
+    if (++tries > FRESH_POLL_TRIES) return;
+    setTimeout(function () { if (token === freshWatch) refreshReadout().then(tick); }, FRESH_POLL_MS);
+  }
+  tick();
 }
 function setReindexing(on) { S.reindexing = on; var old = $('.doc-readout'); if (old && S.doc) old.outerHTML = readoutHtml(S.doc); }
 function startReindex() {
