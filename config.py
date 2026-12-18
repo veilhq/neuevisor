@@ -37,15 +37,6 @@ GENERATED_SHELL_FILE = APP_DIR / "generated_html.py"
 ICON_FILE = ASSETS_DIR / "brand" / "neuevisor-box.ico"
 APP_USER_MODEL_ID = "Hyper.Neuevisor"
 BRAND_ICON_FILE = ASSETS_DIR / "brand" / "nv-icon.svg"
-# Hypervisor's theme preferences. Neuevisor only ever reads this file.
-HYPERVISOR_PREFERENCES_FILE = _env_path("NEUEVISOR_HYPERVISOR_PREFERENCES",
-                                        WORKSPACE_ROOT / ".hypervisor" / "preferences.json")
-
-# Hypervisor's shared MCP HTTP service: the script it runs, its lock file and its loopback port.
-MCP_SERVER_SCRIPT = _env_path("NEUEVISOR_MCP_SCRIPT", WORKSPACE_ROOT / ".hypervisor" / "mcp-server.py")
-MCP_LOCK_FILE = _env_path("NEUEVISOR_MCP_LOCK", MCP_SERVER_SCRIPT.parent / ".mcp_service_running")
-MCP_HOST = "127.0.0.1"
-MCP_PORT = int(os.environ.get("NEUEVISOR_MCP_PORT", "8321"))
 
 # Per-user data folder: the installed app folder stays read-only.
 DATA_DIR = _env_path("NEUEVISOR_DATA_DIR", _default_data_dir())
@@ -110,3 +101,5 @@ APP_MARKS = {
 # Localhost index service. Bound to loopback only.
 INDEX_SERVICE_HOST = "127.0.0.1"
 INDEX_SERVICE_PORT = int(os.environ.get("NEUEVISOR_INDEX_PORT", "8738"))
+# Written by the running index service (pid, port, MCP URL) so other apps can find the visor MCP endpoint.
+VISOR_LOCK_FILE = STATE_DIR / "visor-service.json"

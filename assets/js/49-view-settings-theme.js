@@ -1,5 +1,5 @@
-/* Settings view, Theme section: gradient map or custom accent, light mode, and a way back to the shared theme. */
-var THEME_MAPS = [['frost2', 'Frost'], ['tundra', 'Tundra'], ['nordic', 'Nordic'], ['chase', 'Chase'], ['custom', 'Custom']];
+/* Settings view, Theme section: the ecosystem theme every hyper app paints with - gradient map or custom accent, and light mode. */
+var THEME_MAPS = [['mono', 'Mono'], ['frost2', 'Frost'], ['tundra', 'Tundra'], ['nordic', 'Nordic'], ['chase', 'Chase'], ['custom', 'Custom']];
 var THEME_PALETTES = [['split', 'Split'], ['triadic', 'Triadic'], ['analogous', 'Analogous'], ['square', 'Square'], ['complement', 'Complement']];
 
 function themeSet(v, values) {
@@ -9,23 +9,6 @@ function themeSet(v, values) {
     applyAccent(res.palette);
     if (viewLive(v)) themeRender(v);
   });
-}
-function themeFollow(v) {
-  bridge('theme_follow_shared').then(function (res) {
-    if (!res || !res.ok) return;
-    v.settings.theme = res;
-    applyAccent(res.palette);
-    if (viewLive(v)) themeRender(v);
-  });
-}
-function themeSourceControl(v, t) {
-  var b = document.createElement('button');
-  b.className = 'text-button';
-  b.setAttribute('data-testid', 'theme-follow');
-  b.disabled = t.source !== 'own';
-  b.innerHTML = ic('refresh-cw', 'text-button-glyph') + 'Follow shared';
-  b.addEventListener('click', function () { themeFollow(v); });
-  return b;
 }
 function themeAccentControl(v, t) {
   var input = document.createElement('input');
@@ -39,8 +22,7 @@ function themeAccentControl(v, t) {
 }
 function themeRows(v, t) {
   var H = HvSettings, custom = t.mode === 'custom', rows = [];
-  rows.push(H.row('Source', t.source === 'own' ? 'Neuevisor keeps its own theme.' : 'Following the theme chosen in Hypervisor.', themeSourceControl(v, t)));
-  rows.push(H.row('Color scheme', 'A gradient map, or one custom accent.', H.segmented(THEME_MAPS, custom ? 'custom' : t.gradientMap,
+  rows.push(H.row('Color scheme', 'A gradient map, or one custom accent. Every hyper app follows it.', H.segmented(THEME_MAPS, custom ? 'custom' : t.gradientMap,
     function (k) { themeSet(v, k === 'custom' ? { mode: 'custom' } : { mode: 'preset', gradientMap: k }); }, 'theme-map-')));
   if (custom) {
     rows.push(H.row('Accent', 'The base color the palette is built from.', themeAccentControl(v, t)));

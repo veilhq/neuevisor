@@ -1,7 +1,9 @@
 """Settings view checks for the UI smoke run: the MCP service is a stub, so nothing here can reach a real one."""
 import json
+import os
 import time
 from contextlib import ExitStack
+from pathlib import Path
 from unittest import mock
 
 import config
@@ -15,7 +17,7 @@ SIX = ["Glyph Chase", "Grid", "Glyph Dither", "Rorschach", "GL Particles", "GL D
 
 
 def fake_status():
-    return {"ok": True, "running": MCP["running"], "pid": MCP["pid"], "port": config.MCP_PORT, "port_open": MCP["running"],
+    return {"ok": True, "running": MCP["running"], "pid": MCP["pid"], "port": config.INDEX_SERVICE_PORT, "port_open": MCP["running"],
             "owned": False, "available": True}
 
 
@@ -49,7 +51,7 @@ def click(page: Page, selector: str) -> None:
 
 
 def check_settings_open(page: Page) -> None:
-    record("settings: the MCP stub is not the real port", config.MCP_PORT != 8321)
+    record("settings: the service stub is not the real port", config.INDEX_SERVICE_PORT != 8738)
     page.key("k", ctrl=True)
     type_into_bar(page, ">")
     labels = page.js("CB.items.filter(function(i){return i.kind==='action';}).map(function(i){return i.title;})")
@@ -102,13 +104,13 @@ def check_mcp(page: Page) -> None:
 
 
 def check_theme(page: Page) -> None:
-    record("theme: it starts out following the shared theme", page.js("document.querySelector('[data-testid=theme-follow]').disabled") is True)
+    record("theme: it starts on the default Mono map", page.js("document.querySelector('[data-testid=theme-map-mono]').getAttribute('aria-pressed')") == "true")
     before = page.js("document.documentElement.style.getPropertyValue('--accent')")
     click(page, "[data-testid=theme-map-tundra]")
     page.js("window.__t = null; window.pywebview.api.theme_state().then(function(s){ window.__t = s; }); 0")
-    record("theme: picking a gradient map saves an override", page.wait("window.__t && window.__t.source === 'own' && window.__t.gradientMap === 'tundra'", 5))
+    record("theme: picking a gradient map saves the shared theme", page.wait("window.__t && window.__t.gradientMap === 'tundra'", 5)
+           and json.loads(Path(os.environ["HYPERKIT_THEME_FILE"]).read_text(encoding="utf-8"))["gradientMap"] == "tundra")
     record("theme: the palette applies at once", page.js("window.__t.palette.gradientMap") == "tundra" and page.js("document.documentElement.style.getPropertyValue('--warm')") == page.js("window.__t.palette.warm") and page.js("document.querySelector('[data-testid=theme-map-tundra]').getAttribute('aria-pressed')") == "true")
-    record("theme: Follow shared is on once there is an override", page.js("!document.querySelector('[data-testid=theme-follow]').disabled"))
     click(page, "[data-testid=theme-map-custom]")
     record("theme: Custom shows the accent and palette rows", page.wait("!!document.querySelector('[data-testid=theme-accent]') && !!document.querySelector('[data-testid=theme-palette-triadic]')", 5))
     page.js("var i=document.querySelector('[data-testid=theme-accent]'); i.value='#ff00aa'; i.dispatchEvent(new Event('change'))")
@@ -119,8 +121,8 @@ def check_theme(page: Page) -> None:
     record("theme: the light switch applies the light palette", page.wait("document.documentElement.classList.contains('a11y-bw-theme') && document.querySelector('[data-testid=theme-light]').getAttribute('aria-checked') === 'true'", 5))
     click(page, "[data-testid=theme-light]")
     record("theme: and back to dark", page.wait("!document.documentElement.classList.contains('a11y-bw-theme')", 5))
-    click(page, "[data-testid=theme-follow]")
-    record("theme: Follow shared removes the override", page.wait("document.querySelector('[data-testid=theme-follow]').disabled", 5)
+    click(page, "[data-testid=theme-map-mono]")
+    record("theme: back on Mono the accent is restored", page.wait("document.querySelector('[data-testid=theme-map-mono]').getAttribute('aria-pressed') === 'true'", 5)
            and page.js("document.documentElement.style.getPropertyValue('--accent')") == before)
 
 

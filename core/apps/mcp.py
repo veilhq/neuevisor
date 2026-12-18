@@ -1,9 +1,10 @@
-"""Control of the shared MCP HTTP service: status, start, stop and restart.
+"""Control of the index service and its visor MCP endpoint: status, start, stop and restart.
 
-The service outlives this app on purpose, so it is only ever started or stopped on an explicit request.
-A lock file beside the server script holds the running PID.
+The service outlives this app on purpose; this module starts or stops it only on an explicit request.
+The service writes a JSON lock file holding its PID, port and MCP URL.
 """
 
+import json
 import socket
 import subprocess
 import sys
@@ -32,7 +33,7 @@ def _terminate_pid(pid: int) -> bool:
 def port_open(timeout: float = 0.3) -> bool:
     """True when something accepts connections on the service port."""
     try:
-        with socket.create_connection((config.MCP_HOST, config.MCP_PORT), timeout=timeout):
+        with socket.create_connection((config.INDEX_SERVICE_HOST, config.INDEX_SERVICE_PORT), timeout=timeout):
             return True
     except OSError:
         return False
@@ -40,12 +41,12 @@ def port_open(timeout: float = 0.3) -> bool:
 
 def read_lock() -> int | None:
     """The PID in the lock file when it names a live process; a stale or unreadable lock is removed."""
-    lock = config.MCP_LOCK_FILE
+    lock = config.VISOR_LOCK_FILE
     if not lock.exists():
         return None
     try:
-        pid = int(lock.read_text(encoding="utf-8").strip().split("\n")[0])
-    except (ValueError, OSError, IndexError):
+        pid = int(json.loads(lock.read_text(encoding="utf-8"))["pid"])
+    except (ValueError, OSError, KeyError, TypeError):
         lock.unlink(missing_ok=True)
         return None
     if _pid_alive(pid):
@@ -57,9 +58,8 @@ def read_lock() -> int | None:
 def status() -> dict:
     """Current service state for the settings view."""
     pid = read_lock()
-    return {"ok": True, "running": pid is not None, "pid": pid, "port": config.MCP_PORT,
-            "port_open": port_open(), "owned": _proc is not None and pid == _proc.pid,
-            "available": config.MCP_SERVER_SCRIPT.exists()}
+    return {"ok": True, "running": pid is not None, "pid": pid, "port": config.INDEX_SERVICE_PORT,
+            "port_open": port_open(), "owned": _proc is not None and pid == _proc.pid, "available": True}
 
 
 def _wait_port_free() -> bool:
@@ -87,16 +87,14 @@ def _replace(existing: int) -> dict | None:
     """Terminate a running instance and wait for its port; an error dict when it will not free."""
     _terminate_pid(existing)
     if not _wait_port_free():
-        return {"ok": False, "error": f"port {config.MCP_PORT} still in use after terminate"}
-    config.MCP_LOCK_FILE.unlink(missing_ok=True)
+        return {"ok": False, "error": f"port {config.INDEX_SERVICE_PORT} still in use after terminate"}
+    config.VISOR_LOCK_FILE.unlink(missing_ok=True)
     return None
 
 
 def start(replace: bool = False) -> dict:
     """Launch the service; with replace, bounce a running one, otherwise attach to it."""
     global _proc
-    if not config.MCP_SERVER_SCRIPT.exists():
-        return {"ok": False, "error": "MCP server script not found"}
     existing = read_lock()
     if existing is not None:
         if not replace:
@@ -105,15 +103,14 @@ def start(replace: bool = False) -> dict:
         if failed:
             return failed
     if port_open():
-        return {"ok": False, "error": f"port {config.MCP_PORT} in use by an unknown process"}
+        return {"ok": False, "error": f"port {config.INDEX_SERVICE_PORT} in use by an unknown process"}
     flags = DETACHED if sys.platform == "win32" else 0
     try:
-        _proc = subprocess.Popen([sys.executable, str(config.MCP_SERVER_SCRIPT), "--http"],
-                                 cwd=str(config.MCP_SERVER_SCRIPT.parent), stdin=subprocess.DEVNULL,
+        _proc = subprocess.Popen([sys.executable, "-m", "core.service"], cwd=str(config.APP_DIR), stdin=subprocess.DEVNULL,
                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=flags)
     except OSError as exc:
         return {"ok": False, "error": f"could not launch: {exc}"[:200]}
-    logger.info("MCP service launched (PID %d)", _proc.pid)
+    logger.info("index service launched (PID %d)", _proc.pid)
     return _wait_ready(_proc)
 
 
@@ -130,13 +127,13 @@ def stop() -> dict:
                 proc.kill()
             except OSError:
                 pass
-        config.MCP_LOCK_FILE.unlink(missing_ok=True)
+        config.VISOR_LOCK_FILE.unlink(missing_ok=True)
         return {"ok": True, "pid": pid, "action": "stopped"}
     pid = read_lock()
     if pid is None:
         return {"ok": True, "action": "not running"}
     done = _terminate_pid(pid)
-    config.MCP_LOCK_FILE.unlink(missing_ok=True)
+    config.VISOR_LOCK_FILE.unlink(missing_ok=True)
     if not done:
         return {"ok": False, "error": f"could not terminate PID {pid}"}
     return {"ok": True, "pid": pid, "action": "stopped"}

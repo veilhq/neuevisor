@@ -57,7 +57,11 @@ def raw(server, method="GET", path="/health", headers=None, body=None):
         conn.putheader("Content-Length", str(len(data)))
     conn.endheaders(data)
     response = conn.getresponse()
-    payload = json.loads(response.read() or b"{}")
+    data = response.read()
+    try:
+        payload = json.loads(data or b"{}")
+    except ValueError:
+        payload = {"error": data.decode("utf-8", "replace")}
     conn.close()
     return response.status, payload
 
@@ -82,7 +86,8 @@ class Guard(unittest.TestCase):
             self.assertEqual((status, body["error"]), (403, "host not allowed"), host)
 
     def test_missing_host_rejected(self):
-        self.assertEqual(raw(self.server, headers={"Host": None})[0], 403)
+        # The HTTP parser refuses a request with no Host before the guard sees it.
+        self.assertIn(raw(self.server, headers={"Host": None})[0], (400, 403))
 
     def test_foreign_origin_rejected(self):
         for origin in ("http://evil.example", "http://127.0.0.1:9", "null", "https://127.0.0.1:%d" % self.server.port):

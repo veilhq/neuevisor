@@ -20,7 +20,7 @@ class Runtime(unittest.TestCase):
             self.assertTrue(runtime.ensure_index_service())
             self.assertEqual(popen.call_args.args[0][-2:], ["-m", "core.service"])
 
-    def test_watcher_pushes_a_palette_when_the_file_changes(self):
+    def test_watcher_pushes_a_palette_when_the_legacy_file_changes(self):
         prefs = bootstrap.TMP / "watch-prefs.json"
         prefs.write_text(json.dumps({"hypervisor-accent": "#d2ebfe"}), encoding="utf-8")
         pushed = []
@@ -30,7 +30,7 @@ class Runtime(unittest.TestCase):
                 pushed.append(script)
 
         with mock.patch.object(runtime, "POLL_SECONDS", 0.05):
-            runtime.start_theme_watcher(Window(), prefs)
+            runtime.start_theme_watcher(Window(), bootstrap.TMP / "watch-theme-missing.json", prefs)
             time.sleep(0.2)
             prefs.write_text(json.dumps({"hypervisor-accent": "#ff00aa"}), encoding="utf-8")
             deadline = time.time() + 3

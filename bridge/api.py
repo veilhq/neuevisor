@@ -171,9 +171,6 @@ class NeuevisorAPI:
     def theme_set(self, values) -> dict:
         return theme.update(values)
 
-    def theme_follow_shared(self) -> dict:
-        return theme.follow_shared()
-
     def mcp_status(self) -> dict:
         return mcp.status()
 

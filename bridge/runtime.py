@@ -4,7 +4,6 @@ import json
 import subprocess
 import sys
 import threading
-import time
 
 import config
 from core.service import client
@@ -27,36 +26,10 @@ def ensure_index_service() -> bool:
     return True
 
 
-def start_theme_watcher(window, prefs_file=None, own_file=None) -> threading.Thread:
-    """Poll the shared preferences and Neuevisor's own file every two seconds; push palette changes to the page."""
-    paths = (prefs_file or config.HYPERVISOR_PREFERENCES_FILE, own_file or config.PREFERENCES_FILE)
-
-    def stamp():
-        out = []
-        for path in paths:
-            try:
-                out.append(path.stat().st_mtime_ns)
-            except OSError:
-                out.append(0)
-        return tuple(out)
-
-    def watch():
-        last = stamp()
-        while True:
-            time.sleep(POLL_SECONDS)
-            now = stamp()
-            if now == last:
-                continue
-            last = now
-            try:
-                pal = json.dumps(palette.read_palette(paths[0], paths[1]))
-                window.evaluate_js("if(window.applyAccent)window.applyAccent(" + pal + ")")
-            except Exception:  # noqa: BLE001 - the window may be closing
-                return
-
-    thread = threading.Thread(target=watch, daemon=True)
-    thread.start()
-    return thread
+def start_theme_watcher(window, theme_file=None, legacy=None) -> threading.Thread:
+    """Poll the shared theme every two seconds and push palette changes to the page."""
+    return palette.theme_prefs.watch(lambda pal: window.evaluate_js(palette.theme_prefs.apply_js(pal)),
+                                     POLL_SECONDS, theme_file, legacy)
 
 
 def start_live_updates(window) -> None:

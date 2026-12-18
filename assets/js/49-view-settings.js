@@ -6,13 +6,12 @@ function settingsZone(icon, title, id) {
 }
 function mcpState(m) {
   if (!m) return { tone: 'muted', icon: 'clock', text: 'Checking' };
-  if (!m.available) return { tone: 'warn', icon: 'circle-alert', text: 'Server script not found' };
   if (m.running) return { tone: 'ok', icon: 'circle-check', text: 'Running - PID ' + m.pid };
   if (m.port_open) return { tone: 'warn', icon: 'circle-alert', text: 'Port in use by another process' };
   return { tone: 'muted', icon: 'circle-x', text: 'Stopped' };
 }
 function mcpOff(m, v, name) {
-  if (v.settings.busy || !m || !m.available) return true;
+  if (v.settings.busy || !m) return true;
   return name === 'start' ? m.running : name === 'stop' ? !m.running : false;
 }
 function mcpControl(v) {
@@ -28,7 +27,7 @@ function mcpRender(v) {
   var host = $('#set-mcp'), m = v.settings.mcp;
   if (!host) return;
   host.innerHTML = '';
-  host.appendChild(HvSettings.row('Hyperspace tools service', 'Shared with agent sessions on port ' + (m ? m.port : '') + '. It stays up after this app closes, and starts only when you press Start.', mcpControl(v)));
+  host.appendChild(HvSettings.row('Visor service', 'Search and the visor MCP for agent sessions, on port ' + (m ? m.port : '') + '. It stays up after this app closes.', mcpControl(v)));
 }
 function mcpRefresh(v) {
   return bridge('mcp_status').then(function (res) {

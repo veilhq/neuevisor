@@ -29,13 +29,15 @@ index service port are set in `config.py` and can be overridden with environment
 
 Settings opens from the command bar or with `,` and is always available. It has three sections.
 
-- MCP service: shows whether the shared MCP HTTP service is running (icon plus text, PID and port)
-  and offers Start, Stop and Restart. Nothing starts the service on its own; only those buttons do.
-  The server script, lock file and port come from `config.py` (override with `NEUEVISOR_MCP_SCRIPT`,
-  `NEUEVISOR_MCP_LOCK`, `NEUEVISOR_MCP_PORT`).
-- Theme: gradient map (Frost, Tundra, Nordic, Chase) or a custom accent with a palette mode, plus a
-  light mode switch. A choice is saved as a `theme` block in Neuevisor's own `preferences.json` and
-  wins over Hypervisor's shared preferences, which are only read. Follow shared removes the block.
+- Visor service: shows whether the index service and its visor MCP endpoint are running (icon plus
+  text, PID and port) and offers Start, Stop and Restart. The view itself never starts it. The port
+  comes from `NEUEVISOR_INDEX_PORT`; the service writes `state/visor-service.json` with its PID, port
+  and MCP URL.
+- Theme: gradient map (Mono, Frost, Tundra, Nordic, Chase) or a custom accent with a palette mode,
+  plus a light mode switch. This edits the ecosystem theme every hyper app paints with, saved in the
+  HyperKit theme file (`%LOCALAPPDATA%\HyperKit\theme.json`, or `HYPERKIT_THEME_FILE`). On first
+  start Neuevisor creates that file from its old `theme` block, else from Hypervisor's preferences,
+  which it only reads.
 - Screensaver: six modes (Glyph Chase, Grid, Glyph Dither, Rorschach, GL Particles, GL Dither) as preview
   cards, a stage for the selected mode with its own settings (Grid mouse interaction, the dither pattern,
   Glyph Chase color, base and mirror), an idle time, a clock face, the full-palette switch, and Start now.
@@ -110,8 +112,8 @@ shell through `evaluate_js`.
 
 `neuevisor.py` opens one window on the generated shell (`assets/shell.html` plus numbered
 `assets/css/*.css` and `assets/js/*.js`). It starts the index service on port 8738 when
-`/health` does not answer, watches the catalog, and follows the Hypervisor theme by
-reading its `preferences.json` (never writing it). The bridge in `bridge/` is thin and
+`/health` does not answer, watches the catalog, and follows the shared HyperKit theme
+file. The bridge in `bridge/` is thin and
 validates every path.
 
 - Browse overlay (`z`): filter chips for type, project, status, tag, recency, folder and

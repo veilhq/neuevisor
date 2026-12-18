@@ -4,7 +4,7 @@ var VIEWS = {
   roadmap: { title: 'Roadmap', desc: 'Lanes, phases, milestones and open gates from the roadmap docs.', mount: null },
   range: { title: 'Range', desc: 'Live range activity from the portal.', mount: null },
   logs: { title: 'Logs', desc: 'Recent lines from the workspace and Neuevisor log files.', mount: null },
-  settings: { title: 'Settings', desc: 'The MCP service, the theme and the screensaver.', mount: null }
+  settings: { title: 'Settings', desc: 'The visor service, the theme and the screensaver.', mount: null }
 };
 
 function viewLive(v) { return !!v && S.view === v && v.token === openToken; }

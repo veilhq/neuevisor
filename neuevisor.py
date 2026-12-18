@@ -9,6 +9,7 @@ import shell_build
 from bridge.api import NeuevisorAPI
 from bridge.runtime import ensure_index_service, start_live_updates, start_theme_watcher
 from core.docs import catalog
+from core.ui import palette
 
 TITLE = "Neuevisor"
 BACKGROUND = "#030305"
@@ -40,6 +41,7 @@ def main() -> int:
     import webview
     set_app_user_model_id()
     html, notice = load_shell()
+    palette.migrate()
     catalog.rebuild_index()
     catalog.start_watcher()
     ensure_index_service()

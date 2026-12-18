@@ -1,5 +1,6 @@
 """Bridge contract: the exact public surface, path checks, and result shapes."""
 import json
+import os
 import unittest
 from unittest import mock
 
@@ -15,7 +16,7 @@ SURFACE = {"copy_text", "create_doc", "delete_doc", "doc_options", "export_doc",
            "reindex_progress", "reindex_status", "save_doc", "search_keyword", "search_local", "search_semantic",
            "set_status", "set_tags", "set_ui_state", "start_reindex", "toggle_fullscreen", "toggle_task", "views_available", "roadmap_data",
            "roadmap_progress", "range_status", "range_connect", "range_disconnect", "range_refresh",
-           "logs_list", "logs_tail", "theme_state", "theme_set", "theme_follow_shared", "mcp_status", "mcp_start",
+           "logs_list", "logs_tail", "theme_state", "theme_set", "mcp_status", "mcp_start",
            "mcp_stop", "mcp_restart", "screensaver_get", "screensaver_set"}
 PATH_WRITES = ("read_for_edit", "delete_doc", "move_done", "doc_options")
 ESCAPES = ["../secret.md", "..\\secret.md", "work/../../secret.md", "/etc/passwd.md", "C:/Windows/x.md",
@@ -128,16 +129,17 @@ class Contract(unittest.TestCase):
         self.assertNotIn("bad.md", got)
         self.assertIn("d059.md", got)
 
-    def test_accent_reads_hypervisor_preferences_without_writing_them(self):
+    def test_accent_reads_the_legacy_preferences_without_writing_them(self):
         prefs = bootstrap.TMP / "prefs.json"
         prefs.write_text(json.dumps({"hypervisor-accent": "#d2ebfe", "hypervisor-light-mode": "1"}), encoding="utf-8")
         before = prefs.read_bytes()
-        with mock.patch.object(config, "HYPERVISOR_PREFERENCES_FILE", prefs):
+        theme_env = {"HYPERKIT_THEME_FILE": str(bootstrap.TMP / "no-theme.json"), "HYPERKIT_LEGACY_PREFERENCES": str(prefs)}
+        with mock.patch.dict(os.environ, theme_env):
             palette = self.api.get_accent()
         self.assertEqual(palette["accent"].lower(), "#d2ebfe")
         self.assertTrue(palette["lightMode"])
         self.assertEqual(prefs.read_bytes(), before)
-        with mock.patch.object(config, "HYPERVISOR_PREFERENCES_FILE", bootstrap.TMP / "missing.json"):
+        with mock.patch.dict(os.environ, {**theme_env, "HYPERKIT_LEGACY_PREFERENCES": str(bootstrap.TMP / "missing.json")}):
             self.assertFalse(self.api.get_accent()["lightMode"])
 
     def test_mermaid_source_is_the_vendored_file(self):
