@@ -1,7 +1,7 @@
 /* ===== Reader surface: composes the HyperKit recessed surface (.dir-surface) ===== */
 .doc-surface {
   position: relative; width: 100%; max-width: 100%; overflow-y: auto;
-  padding: var(--space-6) var(--surface-inset) var(--surface-inset);
+  padding: calc(var(--space-6) + var(--space-3)) var(--surface-inset) var(--surface-inset);
 }
 html[data-width="narrow"] .doc-surface { max-width: var(--reading-max-width); }
 #reader > .doc-surface { margin-top: calc(var(--space-6) * 2); }
@@ -34,6 +34,13 @@ html[data-width="narrow"] .doc-surface { max-width: var(--reading-max-width); }
 
 /* ===== Doc header: the shared HyperKit document header; the index readout sits in its extras row ===== */
 .doc-readout { gap: var(--space-4); }
+.doc-header-chips:empty, .doc-header-extras:empty { display: none; }
+/* Chipless (non-work-item) docs: one row, the readout left and the dates right. */
+@media (min-width: 641px) {
+  .doc-header-strip:has(> .doc-header-chips:empty) { padding: var(--space-2) 0; margin-bottom: var(--space-5); }
+  .doc-header-chips:empty ~ .doc-header-dates { grid-column: 2; grid-row: 1; }
+  .doc-header-chips:empty ~ .doc-header-extras { grid-column: 1; grid-row: 1; padding-top: 0; margin-top: 0; border-top: none; }
+}
 .readout-item { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--text-muted); }
 .readout-item.ok .ic { color: var(--success); }
 .readout-item.warn, .readout-item.warn .ic { color: var(--warning); }

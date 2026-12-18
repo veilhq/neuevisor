@@ -1,6 +1,8 @@
 """Command bar core: reference parser, jumps, hybrid search, directories, launcher, reindex job, export."""
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from tests.support import bootstrap
@@ -199,8 +201,8 @@ class Launcher(Base):
             apps = launcher.list_apps()
         self.assertEqual((apps[0]["id"], apps[0]["active"]), ("neuevisor", True))
         self.assertEqual([a["id"] for a in apps].count("neuevisor"), 1)
-        self.assertIn("hypervisor", [a["id"] for a in apps])
-        self.assertNotIn("launchdev", [a["id"] for a in apps])
+        self.assertNotIn("hypervisor", [a["id"] for a in apps])
+        self.assertEqual(apps[-1]["id"], "launchdev")
         self.assertTrue(all(a["inner"] and a["viewBox"] for a in apps))
         json.dumps(apps)
 
@@ -213,9 +215,22 @@ class Launcher(Base):
         with mock.patch.object(launcher, "_launch_backend", return_value=backend):
             self.assertEqual(launcher.launch("hypereye"), {"ok": True, "focused": True, "error": ""})
             backend.assert_called_once_with("hypereye")
-            for bad in ("nope", "neuevisor", "launchdev", None, 4, "../x"):
+            for bad in ("nope", "neuevisor", "hypervisor", None, 4, "../x"):
                 self.assertFalse(launcher.launch(bad)["ok"])
             self.assertEqual(backend.call_count, 1)
+
+    def test_launchdev_opens_the_script_in_a_console(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / "launch.cmd"
+            with mock.patch.object(config, "LAUNCH_DEV_SCRIPT", script), \
+                    mock.patch.object(launcher, "_open_console") as opener:
+                self.assertFalse(launcher.launch("launchdev")["ok"])
+                opener.assert_not_called()
+                script.write_text("@echo off\n", encoding="utf-8")
+                self.assertEqual(launcher.launch("launchdev"), {"ok": True, "focused": False, "error": ""})
+                opener.assert_called_once_with(script)
+                opener.side_effect = OSError("boom")
+                self.assertEqual(launcher.launch("launchdev")["error"], "boom")
 
     def test_backend_failure_is_reported(self):
         with mock.patch.object(launcher, "_launch_backend", return_value=mock.Mock(side_effect=OSError("boom"))):

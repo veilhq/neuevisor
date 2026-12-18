@@ -1,12 +1,14 @@
 """The launcher layer: hyper apps from the HyperKit registry with their marks, and launching one."""
 
 import re
+import subprocess
 import sys
 
 import config
 
 NEUEVISOR_ID = "neuevisor"
-SKIPPED_IDS = frozenset({"launchdev"})
+LAUNCH_DEV_ID = "launchdev"
+SKIPPED_IDS = frozenset({"hypervisor"})
 _marks: dict[str, tuple[str, str]] = {}
 
 
@@ -39,10 +41,11 @@ def _mark(app_id: str) -> tuple[str, str]:
 
 
 def list_apps() -> list[dict]:
-    """Neuevisor (active) first, then every registry app that has a mark."""
+    """Neuevisor (active) first, then every registry app that has a mark, then LaunchDev."""
     registry, _ = _kit()
     entries = [(NEUEVISOR_ID, "Neuevisor", True)]
     entries += [(e.id, e.label, False) for e in registry.apps() if e.id not in SKIPPED_IDS | {NEUEVISOR_ID}]
+    entries.append((LAUNCH_DEV_ID, "LaunchDev", False))
     out = []
     for app_id, label, active in entries:
         box, inner = _mark(app_id)
@@ -60,8 +63,27 @@ def _launch_backend():
     return run_state().launch
 
 
+def _open_console(script) -> None:
+    subprocess.Popen(["cmd", "/c", str(script)], cwd=str(script.parent),
+                     creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+
+
+def launch_dev() -> dict:
+    """Open the dev environment launcher script in a new console."""
+    script = config.LAUNCH_DEV_SCRIPT
+    if not script.is_file():
+        return {"ok": False, "focused": False, "error": f"{script.name} not found"}
+    try:
+        _open_console(script)
+    except OSError as exc:
+        return {"ok": False, "focused": False, "error": str(exc)[:200]}
+    return {"ok": True, "focused": False, "error": ""}
+
+
 def launch(app_id) -> dict:
-    """Start another app, or focus its window; only registry ids are accepted."""
+    """Start another app, or focus its window; only registry ids and LaunchDev are accepted."""
+    if app_id == LAUNCH_DEV_ID:
+        return launch_dev()
     registry, _ = _kit()
     if not isinstance(app_id, str) or app_id == NEUEVISOR_ID or app_id in SKIPPED_IDS:
         return {"ok": False, "error": "not launchable"}

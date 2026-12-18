@@ -88,7 +88,6 @@ FOLDER_DESCRIPTIONS = {
 # Launcher tile marks: SVG files of the sibling apps, read by the launcher (missing files are skipped).
 APP_MARKS = {
     "neuevisor": ASSETS_DIR / "brand" / "nv-mark.svg",
-    "hypervisor": WORKSPACE_ROOT / ".hypervisor" / "assets" / "hypervisor.svg",
     "hyperagent": WORKSPACE_ROOT / ".hyperagent" / "assets" / "hyperagent.svg",
     "hypernote": WORKSPACE_ROOT / ".hypernote" / "assets" / "hypernote.svg",
     "hypereye": WORKSPACE_ROOT / ".hypereye" / "assets" / "hypereye.svg",
@@ -96,7 +95,10 @@ APP_MARKS = {
     "hyperfield": WORKSPACE_ROOT / ".hyperfield" / "assets" / "hyperfield.svg",
     "hyperline": WORKSPACE_ROOT / ".hypervisor" / "assets" / "SVG" / "hyperline.svg",
     "hypercycle": WORKSPACE_ROOT / ".hypercycle" / "assets" / "icons" / "hypercycle.svg",
+    "launchdev": WORKSPACE_ROOT / ".hypervisor" / "assets" / "SVG" / "launchdev.svg",
 }
+# The dev environment launcher the LaunchDev tile opens in a new console.
+LAUNCH_DEV_SCRIPT = _env_path("NEUEVISOR_LAUNCH_DEV_SCRIPT", REPOS_ROOT / "launch.cmd")
 
 # Localhost index service. Bound to loopback only.
 INDEX_SERVICE_HOST = "127.0.0.1"

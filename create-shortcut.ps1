@@ -5,26 +5,38 @@ $ErrorActionPreference = 'Stop'
 $venv = "$env:LOCALAPPDATA\Neuevisor\venv"
 $pythonw = "$venv\Scripts\pythonw.exe"
 $venvPython = "$venv\Scripts\python.exe"
+$supported = @('3.14', '3.13', '3.12', '3.11')
+
+if (-not (Test-Path "$PSScriptRoot\..\.hyperkit\python")) {
+    Write-Host "Warning: HyperKit not found beside this folder (..\.hyperkit). Set NEUEVISOR_HYPERKIT_DIR or clone it there."
+}
 
 if (-not (Test-Path $pythonw)) {
     Write-Host "No Neuevisor venv at $venv - creating it from requirements.lock."
     $base = $null
     if (Get-Command py -ErrorAction SilentlyContinue) {
-        & py -3.11 -c "import sys" 2>$null
-        if ($LASTEXITCODE -eq 0) { $base = @('py', '-3.11') }
+        foreach ($v in $supported) {
+            & py "-$v" -c "import sys" 2>$null
+            if ($LASTEXITCODE -eq 0) { $base = @('py', "-$v"); break }
+        }
     }
     if (-not $base -and (Get-Command python -ErrorAction SilentlyContinue)) {
         $ver = & python -c "import sys; print('%d.%d' % sys.version_info[:2])"
-        if ($ver -eq '3.11') { $base = @('python') } else { Write-Host "python on PATH is $ver; Neuevisor pins 3.11." }
+        if ($supported -contains $ver) { $base = @('python') } else { Write-Host "python on PATH is $ver; Neuevisor supports $($supported -join ', ')." }
     }
-    if (-not $base) { throw "Python 3.11 not found. Install it (winget install Python.Python.3.11) and rerun." }
+    if (-not $base) { throw "No supported Python found ($($supported -join ', ')). Install one (winget install Python.Python.3.14) and rerun." }
 
     $exe = $base[0]; $baseArgs = @($base | Select-Object -Skip 1)
+    Write-Host "Using: $($base -join ' ')"
     & $exe @baseArgs -m venv $venv
     if ($LASTEXITCODE -ne 0) { throw "Creating the venv at $venv failed." }
     & $venvPython -m pip install --upgrade pip
     & $venvPython -m pip install -r "$PSScriptRoot\requirements.lock"
-    if ($LASTEXITCODE -ne 0) { throw "Installing requirements.lock failed; the venv is at $venv." }
+    if ($LASTEXITCODE -ne 0) {
+        # Remove the partial venv so the next run rebuilds it instead of skipping the install.
+        Remove-Item -Recurse -Force $venv
+        throw "Installing requirements.lock failed; removed the partial venv at $venv. Fix the error above and rerun."
+    }
 }
 
 $ws = New-Object -ComObject WScript.Shell

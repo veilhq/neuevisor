@@ -5,6 +5,32 @@ It keeps the document conventions (templates, statuses, required sections, tags)
 files rather than in code, validates documents against them, and searches them by keyword
 and by meaning through a local index.
 
+## Quick start
+
+1. Install Python 3.11, 3.12, 3.13 or 3.14 (for example `winget install Python.Python.3.14`).
+2. Put this folder and HyperKit side by side inside the documents folder Neuevisor should read:
+
+        <docs folder>\
+          .neuevisor\    this repo
+          .hyperkit\     HyperKit
+
+   The documents folder is this folder's parent; override it with `NEUEVISOR_WORKSPACE_ROOT`,
+   and HyperKit's location with `NEUEVISOR_HYPERKIT_DIR`.
+3. From this folder run:
+
+        powershell -ExecutionPolicy Bypass -File create-shortcut.ps1
+
+   The first run creates the venv at `%LOCALAPPDATA%\Neuevisor\venv` from `requirements.lock`
+   using the newest supported Python it finds, then writes `Neuevisor.lnk` here.
+4. Open `Neuevisor.lnk` (pin it to the taskbar if you like). The first start downloads the
+   search models once; keyword search works while they load.
+
+If the shortcut opens no window, run the app from a console to see the error:
+
+    %LOCALAPPDATA%\Neuevisor\venv\Scripts\python.exe neuevisor.py
+
+To rebuild the environment, delete `%LOCALAPPDATA%\Neuevisor\venv` and rerun step 3.
+
 ## Layout
 
 - `neuevisor.py` - entry point
@@ -92,7 +118,8 @@ in-process against the same search over the service.
 
 ## Environment
 
-Python 3.11. The pinned environment lives in the per-user data folder:
+Python 3.11 through 3.14; `requirements.lock` installs on each. The pinned environment lives in
+the per-user data folder:
 
     python -m venv %LOCALAPPDATA%\Neuevisor\venv
     %LOCALAPPDATA%\Neuevisor\venv\Scripts\python -m pip install -r requirements.lock
@@ -127,7 +154,9 @@ validates every path.
   open at the matched section.
 - Directory pages (`g`): drill down, `Backspace` goes up, the "more" line opens browse
   filtered by folder. Launcher (`a`) and the empty-reader tile row start other hyper apps
-  through the app registry. `?` shows every binding, generated from the registry.
+  through the app registry (Hypervisor is left out); the last tile, LaunchDev, opens the
+  workspace `launch.cmd` dev environment launcher in a new console. `?` shows every binding,
+  generated from the registry.
 - `f` / `F11` fullscreen, `r` reindex with a readout, `x` export the open document to a
   standalone HTML file (scripts and handlers stripped, no-script policy).
 - Editing: `e` opens the open document as source in an editor; `Ctrl+S` saves and stays, `Tab`
