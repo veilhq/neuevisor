@@ -3,14 +3,15 @@
 import webbrowser
 
 from bridge import runtime
-from core.apps import launcher
+from core.apps import launcher, mcp
 from core.crud.compose import create_from_title
 from core.docs import directory, import_doc, organize, scratch, write, writeback
 from core.docs.safe_path import PathRejected, resolve_doc
 from core.render import reader
 from core.search import hybrid
 from core.service import client, reindex_job
-from core.ui import clipboard, export, palette, state
+from core.ui import clipboard, export, palette, screensaver, state, theme
+from views import logs, range as range_view, roadmap, settings
 
 URL_SCHEMES = ("http://", "https://")
 
@@ -136,3 +137,57 @@ class NeuevisorAPI:
 
     def import_doc(self, name, text, folder=None) -> dict:
         return import_doc.import_markdown(name, text, folder)
+
+    def views_available(self) -> dict:
+        return settings.available()
+
+    def roadmap_data(self) -> dict:
+        return roadmap.build()
+
+    def roadmap_progress(self) -> dict:
+        return roadmap.refresh()
+
+    def range_status(self) -> dict:
+        return range_view.status()
+
+    def range_connect(self, token, env) -> dict:
+        return range_view.connect(token, env)
+
+    def range_disconnect(self) -> dict:
+        return range_view.clear()
+
+    def range_refresh(self) -> dict:
+        return range_view.refresh()
+
+    def logs_list(self) -> dict:
+        return logs.list_logs()
+
+    def logs_tail(self, source, name, offset=None) -> dict:
+        return logs.tail_log(source, name, offset)
+
+    def theme_state(self) -> dict:
+        return theme.state()
+
+    def theme_set(self, values) -> dict:
+        return theme.update(values)
+
+    def theme_follow_shared(self) -> dict:
+        return theme.follow_shared()
+
+    def mcp_status(self) -> dict:
+        return mcp.status()
+
+    def mcp_start(self) -> dict:
+        return mcp.start()
+
+    def mcp_stop(self) -> dict:
+        return mcp.stop()
+
+    def mcp_restart(self) -> dict:
+        return mcp.restart()
+
+    def screensaver_get(self) -> dict:
+        return screensaver.get()
+
+    def screensaver_set(self, values) -> dict:
+        return screensaver.save(values)

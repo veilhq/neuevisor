@@ -20,6 +20,8 @@ from smoke_bar import (EXPORT_FILE, MANY_FOLDER, REFERENCE_DOC, REFERENCE_PATH, 
                        check_help, check_jump, check_launcher, check_reference, check_search, check_window, fake_service)
 from smoke_actions import (check_create, check_drop, check_editor, check_organize, check_scratch,  # noqa: E402
                            check_setup, check_writeback)
+from smoke_views import check_logs, check_range, check_roadmap, check_views_hidden, check_views_open, view_stubs  # noqa: E402
+from smoke_settings import check_settings, settings_stubs  # noqa: E402
 from smoke_support import LINKER_PATH, SMOKE_PATH, Page, finished, record, results  # noqa: E402
 from bridge.api import NeuevisorAPI  # noqa: E402
 from core.docs import catalog  # noqa: E402
@@ -109,10 +111,14 @@ def check_browse(page: Page) -> None:
     record("browse: facet groups in the rail", page.js("document.querySelectorAll('#facet-rail .facet').length") >= 3)
     record("browse: facet options show counts", page.js("!!document.querySelector('#facet-rail .facet-opt .facet-count')"))
     before = page.js("S.vis.length")
+    page.wait("document.getElementById('reader').classList.contains('is-settled')", 5)
     page.js("Array.prototype.filter.call(document.querySelectorAll('[data-facet=type]'), function (b) { return +b.querySelector('.facet-count').textContent < S.vis.length; })[0].click()")
     time.sleep(0.2)
     after = page.js("S.vis.length")
     record("browse: a facet narrows the list", 0 < after < before, f"{before} -> {after}")
+    record("browse: the narrowed list cascades in", page.js(
+        "document.getElementById('browse-scroll').classList.contains('is-refiltered')"
+        " && getComputedStyle(document.querySelector('#browse-scroll .row')).animationName === 'fadeSlideIn'"))
     record("browse: the facet shows as selected with a check", page.js("!!document.querySelector('[data-facet=type].is-on svg')"))
     record("browse: the active filter shows as a removable chip", page.js("!!document.querySelector('#browse-active [data-unfilter=type]')"))
     page.js("document.getElementById('clear-btn').click()")
@@ -239,7 +245,8 @@ def run_checks(window) -> None:
     try:
         for step in (check_launch, check_browse, check_enter_open, check_document, check_view_keys, check_close,
                      check_command_bar, check_jump, check_search, check_reference, check_directory, check_launcher,
-                     check_help, check_window, *ACTION_STEPS):
+                     check_help, check_views_hidden, check_views_open, check_roadmap, check_range, check_logs,
+                     check_settings, check_window, *ACTION_STEPS):
             step(page)
     except Exception as exc:  # noqa: BLE001 - report any harness failure as a failed check
         record("harness", False, repr(exc))
@@ -274,6 +281,8 @@ def stubbed_world():
     ctx = ExitStack()
     for patch in stack:
         ctx.enter_context(patch)
+    view_stubs(ctx)
+    settings_stubs(ctx)
     return ctx
 
 

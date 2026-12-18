@@ -214,7 +214,13 @@ def drop(page: Page, name: str) -> None:
 
 
 def check_drop(page: Page) -> None:
+    page.js("(function(){var dt=new DataTransfer();dt.items.add(new File(['x'],'a.md'));"
+            "var ev=new Event('dragenter',{bubbles:true});ev.dataTransfer=dt;window.dispatchEvent(ev);})()")
+    record("drop: dragging a file covers the window with the drop zone", page.wait(
+        "(function(){var o=document.getElementById('drop-overlay'),z=o.querySelector('.drop-zone'),r=z.getBoundingClientRect();"
+        "return !o.hidden && r.width > innerWidth * 0.9 && r.height > innerHeight * 0.85 && getComputedStyle(o).backdropFilter.indexOf('blur') >= 0;})()", 5))
     drop(page, "dropped-note.md")
+    record("drop: dropping clears the drop zone", page.wait("document.getElementById('drop-overlay').hidden", 5))
     record("drop: a .md asks for a destination defaulting to .external", page.wait("dialogOpen() && document.getElementById('dlg-input') && document.getElementById('dlg-input').value === '.external'", 8))
     dialog_button(page, "Import")
     record("drop: the imported doc opens", page.wait("S.path === '.external/dropped-note.md'", 15) and (bootstrap.WORKSPACE / ".external/dropped-note.md").exists(), str(page.js("[S.path, window.__toasts]")))

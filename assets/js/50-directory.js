@@ -34,6 +34,7 @@ function renderDirectory() {
 function openDir(path) {
   if (editGuard(function () { openDir(path); })) return Promise.resolve();
   closeOverlays();
+  clearView();
   var token = ++openToken;
   return bridge('list_directory', path || '').then(function (data) {
     if (token !== openToken || !data) return;

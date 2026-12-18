@@ -25,6 +25,59 @@ index service port are set in `config.py` and can be overridden with environment
 `NEUEVISOR_WORKSPACE_ROOT`, `NEUEVISOR_DATA_DIR`, `NEUEVISOR_HYPERKIT_DIR`,
 `NEUEVISOR_TEMPLATES_DIR`, `NEUEVISOR_INDEX_PORT`.
 
+## Settings view
+
+Settings opens from the command bar or with `,` and is always available. It has three sections.
+
+- MCP service: shows whether the shared MCP HTTP service is running (icon plus text, PID and port)
+  and offers Start, Stop and Restart. Nothing starts the service on its own; only those buttons do.
+  The server script, lock file and port come from `config.py` (override with `NEUEVISOR_MCP_SCRIPT`,
+  `NEUEVISOR_MCP_LOCK`, `NEUEVISOR_MCP_PORT`).
+- Theme: gradient map (Frost, Tundra, Nordic, Chase) or a custom accent with a palette mode, plus a
+  light mode switch. A choice is saved as a `theme` block in Neuevisor's own `preferences.json` and
+  wins over Hypervisor's shared preferences, which are only read. Follow shared removes the block.
+- Screensaver: six modes (Glyph Chase, Grid, Glyph Dither, Rorschach, GL Particles, GL Dither) as preview
+  cards, a stage for the selected mode with its own settings (Grid mouse interaction, the dither pattern,
+  Glyph Chase color, base and mirror), an idle time, a clock face, the full-palette switch, and Start now.
+  `s` also starts it, and any key or click returns to the reader. Every choice is saved in a
+  `screensaver` block.
+
+## Views
+
+Roadmap, Range and Logs open in the reader pane from the command bar. Logs is always offered and
+binds `l` when that key is free. Roadmap and Range stay out of the command bar until their
+settings exist. Settings live in `preferences.json` in the data folder, under a `views` block
+(placeholder values shown):
+
+```json
+{
+  "views": {
+    "roadmap": {
+      "roadmap_doc": "docs/roadmap.md",
+      "story_plan_doc": "docs/story-plan.md",
+      "prd_sources": [{"path": "docs/product-a-prd.md", "prefix": "Product A"}],
+      "lane_keywords": {"product-a": "product a"},
+      "ado": {"org": "example-org", "project": "Example", "team": "Example Team"}
+    },
+    "range": {
+      "environments": {"dev": "https://dev.example.test", "qa": "https://qa.example.test"}
+    }
+  }
+}
+```
+
+Paths are relative to the document root. Settings are read at start and on the `r` refresh.
+Each `lane_keywords` value is a case-insensitive regex matched against the lowercased capability name.
+
+- Roadmap renders from the docs alone. Live lane and milestone progress comes from Azure DevOps
+  using the Azure CLI sign-in, or the `ADO_PAT` environment variable as a fallback. Without
+  either, the view says live progress is unavailable.
+- Range asks for an environment and a pasted portal access token. The token is held in memory
+  only, never logged or saved, so restarting the app requires signing in again. Counts and
+  charts refresh every 30 seconds while the view is open.
+- Logs lists the workspace logs folder and Neuevisor's own logs (rotation backups excluded),
+  tails the chosen file, filters by text, and copies a line on double-click.
+
 ## Index service
 
 `python -m core.service` starts a small HTTP service on 127.0.0.1 (port 8738 by default). It is the

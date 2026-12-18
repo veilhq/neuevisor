@@ -51,8 +51,13 @@ def list_apps() -> list[dict]:
     return out
 
 
+def run_state():
+    """HyperKit's run-state module: launch, pid_alive and terminate_pid."""
+    return _kit()[1]
+
+
 def _launch_backend():
-    return _kit()[1].launch
+    return run_state().launch
 
 
 def launch(app_id) -> dict:

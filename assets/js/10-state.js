@@ -5,7 +5,8 @@ var S = {
   docs: [], byPath: {}, path: null, doc: null, browse: false, outline: false, narrow: false, zoom: 2,
   filters: {}, cursor: -1, vis: [], seen: {}, loading: 0,
   sort: 'updated', browseQ: '', facetMore: {}, back: null, browseFrom: null, shown: 0,
-  dirPath: null, dirData: null, apps: [], reindexing: false, scrolled: '', edit: null
+  dirPath: null, dirData: null, apps: [], reindexing: false, scrolled: '', edit: null,
+  view: null, views: { roadmap: false, range: [], logs: true }
 };
 
 function parseWhen(s) { var t = s ? Date.parse(s) : NaN; return isNaN(t) ? 0 : t; }

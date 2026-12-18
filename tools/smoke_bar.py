@@ -75,7 +75,7 @@ def check_command_bar(page: Page) -> None:
     page.key("Escape")
     record("bar: Esc closes", page.js("!overlayShown(document.getElementById('cb-overlay'))"))
     page.key(">")
-    record("bar: > lists every action", page.js("overlayShown(document.getElementById('cb-overlay')) && document.getElementById('cb-mode').textContent === 'Actions' && document.querySelectorAll('.cb-item').length === ACTIONS.length"))
+    record("bar: > lists every action", page.js("overlayShown(document.getElementById('cb-overlay')) && document.getElementById('cb-mode').textContent === 'Actions' && document.querySelectorAll('.cb-item').length === visibleActions().length"))
     type_into_bar(page, ">outline")
     record("bar: actions mode filters by label", page.js("document.querySelectorAll('.cb-item').length") == 1)
     page.key("Escape")
@@ -193,7 +193,7 @@ def check_launcher(page: Page) -> None:
 def check_help(page: Page) -> None:
     page.key("?")
     record("help: ? opens the overlay", page.js("overlayShown(document.getElementById('help-overlay'))"))
-    record("help: every keyed action is listed", page.js("ACTIONS.filter(function(a){return a.keys.length;}).every(function(a){return document.getElementById('help-grid').textContent.indexOf(a.label) >= 0;})"))
+    record("help: every keyed action is listed", page.js("visibleActions().filter(function(a){return a.keys.length;}).every(function(a){return document.getElementById('help-grid').textContent.indexOf(a.label) >= 0;})"))
     record("help: rows are grouped", page.js("document.querySelectorAll('#help-grid .help-sect').length") >= 4)
     page.key("Escape")
     record("help: Esc closes", page.js("!overlayShown(document.getElementById('help-overlay'))"))

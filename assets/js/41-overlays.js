@@ -1,7 +1,8 @@
 /* Overlay bookkeeping shared by the command bar, help and launcher, plus match highlighting. */
-function overlayOpen() { return CB.open || helpOpen() || launcherOpen() || dialogOpen(); }
+function overlayOpen() { return CB.open || helpOpen() || launcherOpen() || dialogOpen() || roadDetailOpen(); }
 function closeOverlays() {
   closeMenu();
+  closeRoadDetail();
   if (dialogOpen()) closeDialog(true);
   if (CB.open) closeCb();
   closeHelp();

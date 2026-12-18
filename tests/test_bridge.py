@@ -13,7 +13,10 @@ SURFACE = {"copy_text", "create_doc", "delete_doc", "doc_options", "export_doc",
            "get_ui_state", "import_doc", "launch_app", "list_apps", "list_directory", "list_docs", "list_folders",
            "mermaid_source", "move_done", "open_doc", "open_external", "open_scratch", "read_for_edit",
            "reindex_progress", "reindex_status", "save_doc", "search_keyword", "search_local", "search_semantic",
-           "set_status", "set_tags", "set_ui_state", "start_reindex", "toggle_fullscreen", "toggle_task"}
+           "set_status", "set_tags", "set_ui_state", "start_reindex", "toggle_fullscreen", "toggle_task", "views_available", "roadmap_data",
+           "roadmap_progress", "range_status", "range_connect", "range_disconnect", "range_refresh",
+           "logs_list", "logs_tail", "theme_state", "theme_set", "theme_follow_shared", "mcp_status", "mcp_start",
+           "mcp_stop", "mcp_restart", "screensaver_get", "screensaver_set"}
 PATH_WRITES = ("read_for_edit", "delete_doc", "move_done", "doc_options")
 ESCAPES = ["../secret.md", "..\\secret.md", "work/../../secret.md", "/etc/passwd.md", "C:/Windows/x.md",
            "c:\\x.md", "work/to-do/x.txt", "", None, 7, "a\x00.md", "work/" + "a" * 500 + ".md"]

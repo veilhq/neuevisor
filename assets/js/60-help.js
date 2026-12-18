@@ -4,8 +4,8 @@ function helpRow(label, keys) { return '<div class="help-row"><span>' + esc(labe
 function rawKeys(list) { return '<span class="kbd-seq">' + list.map(function (k) { return '<span class="kbd">' + esc(k) + '</span>'; }).join('') + '</span>'; }
 function helpHtml() {
   var groups = {}, order = [], h = '';
-  ACTIONS.forEach(function (a) {
-    if (!a.keys.length) return;
+  visibleActions().forEach(function (a) {
+    if (!a.keys.length && a.group !== 'Views') return;
     if (!groups[a.group]) { groups[a.group] = []; order.push(a.group); }
     groups[a.group].push(a);
   });

@@ -57,6 +57,7 @@ function setReader(html) {
 }
 
 function renderReader() {
+  if (S.view) { renderView(); return; }
   if (S.browse) { renderBrowse(); return; }
   if (S.dirPath !== null && S.dirData) { renderDirectory(); return; }
   if (!S.doc) { setReader(emptyHtml()); dockCb(); return; }
@@ -132,6 +133,7 @@ function openDoc(path, anchor, section) {
   if (editGuard(function () { openDoc(path, anchor, section); })) return Promise.resolve();
   var token = ++openToken;
   closeOverlays();
+  clearView();
   return bridge('open_doc', path).then(function (doc) {
     if (token !== openToken) return;
     if (!doc || doc.error) {
@@ -161,6 +163,7 @@ function closeDoc() {
   if (S.doc && S.back === 'browse') { openBrowse(); return; }
   if (S.browse && S.browseFrom !== null) { var dir = S.browseFrom; S.browseFrom = null; openDir(dir); return; }
   openToken++;
+  clearView();
   S.doc = null; S.path = null; S.dirPath = null; S.dirData = null; S.browse = false; S.back = null; S.browseFrom = null;
   renderReader();
   document.title = 'Neuevisor';

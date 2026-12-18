@@ -1,6 +1,6 @@
 /* Command bar, key caps and the help overlay. */
 .kbd-seq { display: inline-flex; gap: var(--space-1); }
-.cb { width: min(42rem, 92vw); max-width: none; max-height: 76vh; display: flex; flex-direction: column; overflow: hidden; padding: var(--space-5); }
+.cb { width: min(42rem, 92vw); max-width: none; max-height: 76vh; display: flex; flex-direction: column; overflow: hidden; }
 .cb-input-row { display: flex; align-items: center; gap: var(--space-3); padding: 0 0 var(--space-4); border-bottom: var(--border-hair) solid var(--border); color: var(--text-dim); }
 .cb-input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font-family: var(--font-body); font-size: var(--fs-prose-body); color: var(--text-bright); caret-color: var(--focus); }
 .cb-input::placeholder { color: var(--text-dim); }

@@ -43,11 +43,15 @@
   <div class="modal-panel dlg" id="dlg-panel" role="dialog" aria-modal="true"></div>
 </div>
 
-<div class="modal-overlay visible overlay" id="drop-overlay" hidden>
-  <div class="modal-panel drop-panel" role="status">
-    <span id="drop-icon" class="drop-icon"></span>
-    <h2 class="modal-title">Drop a markdown file to import it</h2>
-    <p class="modal-hint">Only .md files are accepted. You pick the destination next.</p>
+<div class="modal-overlay visible overlay" id="road-overlay" hidden>
+  <div class="modal-sheet road-modal" id="road-panel" role="dialog" aria-modal="true" aria-labelledby="road-detail-title"></div>
+</div>
+
+<div class="modal-overlay visible overlay drop-overlay" id="drop-overlay" hidden>
+  <div class="drop-zone" role="status">
+    <p class="drop-word" aria-hidden="true">DROP</p>
+    <h2 class="drop-title"><span id="drop-icon" class="drop-icon"></span>Drop markdown files to import them</h2>
+    <p class="drop-hint">Only .md files are accepted. You pick the destination folder next, and existing files are never replaced.</p>
   </div>
 </div>
 

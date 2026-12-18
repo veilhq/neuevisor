@@ -11,24 +11,37 @@ if str(config.HYPERKIT_PYTHON_DIR) not in sys.path:
 
 from hyperkit_css import hyperkit_css  # noqa: E402
 
-HYPERKIT_JS_MODULES = ["utils.js", "cursor-trail.js", "toast.js", "tooltip.js", "cursor-box.js"]
-HYPERKIT_CSS_MODULES = ("components", "cards", "content", "viz")
+HYPERKIT_JS_MODULES = ["utils.js", "cursor-trail.js", "toast.js", "tooltip.js", "cursor-box.js", "viz.js",
+                       "switch.js", "settings.js", "accent.js",
+                       "screensaver-engine-head.js", "screensaver-glyph-chase.js"]
+TAIL_BEFORE = "80"  # the engine tail loads before the first app file numbered 80 or higher
+HYPERKIT_TAIL_MODULES = ["screensaver-engine-tail.js"]
+HYPERKIT_CSS_MODULES = ("components", "cards", "content", "viz", "screensaver")
 MAX_SHELL_BYTES = 1_900_000  # NavigateToString rejects pages over 2 MB.
 CSP_PARTS = ["default-src 'none'", "script-src {hashes} blob:", "style-src 'unsafe-inline'", "img-src data: blob:",
              "font-src data:", "object-src 'none'", "base-uri 'none'", "form-action 'none'"]
 
 
+def _kit_block(name: str) -> tuple[str, str]:
+    path = config.HYPERKIT_DIR / "js" / name
+    if not path.exists():
+        raise FileNotFoundError(f"HyperKit module missing: {path}")
+    return (f"hyperkit/{name}", path.read_text(encoding="utf-8"))
+
+
 def _blocks() -> list[tuple[str, str]]:
-    """(label, source) for every script block in load order: HyperKit modules, then the app's."""
-    out = []
-    for name in HYPERKIT_JS_MODULES:
-        path = config.HYPERKIT_DIR / "js" / name
-        if not path.exists():
-            raise FileNotFoundError(f"HyperKit module missing: {path}")
-        out.append((f"hyperkit/{name}", path.read_text(encoding="utf-8")))
+    """(label, source) for every script block in load order: HyperKit modules, then the app's.
+
+    The screensaver tail loads once the app's mode files (numbered below TAIL_BEFORE) are in.
+    """
+    out = [_kit_block(n) for n in HYPERKIT_JS_MODULES]
+    tail = [_kit_block(n) for n in HYPERKIT_TAIL_MODULES]
     for path in sorted((config.ASSETS_DIR / "js").glob("*.js")):
+        if tail and path.name >= TAIL_BEFORE:
+            out += tail
+            tail = []
         out.append((path.name, path.read_text(encoding="utf-8")))
-    return out
+    return out + tail
 
 
 def _csp(blocks: list[tuple[str, str]]) -> str:

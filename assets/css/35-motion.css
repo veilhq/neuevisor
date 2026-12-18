@@ -27,6 +27,9 @@
 .reader:not(.is-settled) .facet-rail,
 .reader:not(.is-settled) .outline { animation: fadeSlideIn var(--motion-slow) var(--ease) var(--motion-enter) both; }
 .reader:not(.is-settled) .browse-view .row { animation: fadeSlideIn var(--motion-slow) var(--ease) calc(var(--motion-enter) + var(--i, 12) * var(--motion-stagger)) both; }
+/* A filter change that alters the list re-runs a quicker cascade with no entrance wait. */
+.reader.is-settled .browse-list.is-refiltered .row,
+.reader.is-settled .browse-list.is-refiltered .list-empty { animation: fadeSlideIn var(--motion-slow) var(--ease) calc(var(--i, 12) * var(--motion-stagger)) both; }
 
 .reader.is-settled .dir-surface,
 .reader.is-settled .dir-head,
@@ -41,6 +44,7 @@
   .reader .facet-rail,
   .reader .outline,
   .reader .row,
+  .reader .list-empty,
   .reader .dir-surface,
   .reader .dir-head,
   .reader .dir-item,

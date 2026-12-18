@@ -27,26 +27,30 @@ def ensure_index_service() -> bool:
     return True
 
 
-def start_theme_watcher(window, prefs_file=None) -> threading.Thread:
-    """Poll the shared preferences file every two seconds and push palette changes to the page."""
-    path = prefs_file or config.HYPERVISOR_PREFERENCES_FILE
+def start_theme_watcher(window, prefs_file=None, own_file=None) -> threading.Thread:
+    """Poll the shared preferences and Neuevisor's own file every two seconds; push palette changes to the page."""
+    paths = (prefs_file or config.HYPERVISOR_PREFERENCES_FILE, own_file or config.PREFERENCES_FILE)
 
-    def mtime():
-        try:
-            return path.stat().st_mtime
-        except OSError:
-            return 0
+    def stamp():
+        out = []
+        for path in paths:
+            try:
+                out.append(path.stat().st_mtime_ns)
+            except OSError:
+                out.append(0)
+        return tuple(out)
 
     def watch():
-        last = mtime()
+        last = stamp()
         while True:
             time.sleep(POLL_SECONDS)
-            now = mtime()
+            now = stamp()
             if now == last:
                 continue
             last = now
             try:
-                window.evaluate_js("if(window.applyAccent)window.applyAccent(" + json.dumps(palette.read_palette(path)) + ")")
+                pal = json.dumps(palette.read_palette(paths[0], paths[1]))
+                window.evaluate_js("if(window.applyAccent)window.applyAccent(" + pal + ")")
             except Exception:  # noqa: BLE001 - the window may be closing
                 return
 

@@ -5,10 +5,37 @@
 .editor-state.is-dirty { color: var(--warning); }
 .editor-area { width: 100%; min-height: 60vh; resize: vertical; font-family: var(--font-body); font-size: var(--fs-prose-body); line-height: var(--lh-prose); tab-size: 2; }
 
-.dlg { width: min(32rem, 92vw); }
-.dlg-input { width: 100%; }
 .dlg-choices { display: flex; flex-direction: column; max-height: 50vh; overflow-y: auto; }
-.drop-panel { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; color: var(--interactive); }
+
+/* Drop import: a full-window blur with a near-full rounded zone; a dot grid ripples out from the instructions. */
+.modal-overlay.drop-overlay { z-index: var(--z-splash); background: var(--scrim-soft); -webkit-backdrop-filter: blur(var(--space-2)); backdrop-filter: blur(var(--space-2)); }
+.drop-zone {
+  position: absolute; inset: var(--space-6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3);
+  overflow: hidden; isolation: isolate; text-align: center; color: var(--interactive); border-radius: var(--radius-dir-surface);
+  box-shadow: inset 0 0 var(--space-6) var(--space-2) var(--interactive-wash), inset 0 0 0 var(--border-rail) var(--interactive);
+  animation: dropZoneIn var(--motion-slow) var(--ease) both, dropZoneGlow var(--period-pulse) ease-in-out var(--motion-slow) infinite;
+}
+.drop-word { margin: 0; font-family: var(--font-display); font-size: min(calc(var(--fs-display-num) * 4), 28vw); font-weight: var(--fw-extrabold); letter-spacing: var(--track-display); line-height: var(--lh-tight); }
+.drop-title { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--text-bright); font-family: var(--font-body); font-size: var(--fs-prose-xl); font-weight: var(--fw-semibold); }
+.drop-icon { display: inline-flex; color: var(--interactive); }
+.drop-hint { margin: 0; max-width: var(--reading-max-width); color: var(--text-muted); font-family: var(--font-body); font-size: var(--fs-prose-sm); line-height: var(--lh-prose); }
+@property --drop-wave { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.drop-zone::before {
+  --drop-wavelength: 60vmin; --drop-ring: 12vmin; --drop-edge: 15vmin; --drop-floor: color-mix(in srgb, currentColor 5%, transparent);
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle, currentColor var(--calib-dot-size), transparent calc(var(--calib-dot-size) + 0.5px));
+  background-size: var(--calib-dot-gap) var(--calib-dot-gap); background-position: center;
+  -webkit-mask-image: repeating-radial-gradient(circle at center, var(--drop-floor) calc(var(--drop-wave) - var(--drop-wavelength)), var(--drop-floor) calc(var(--drop-wave) - var(--drop-ring) - var(--drop-edge) * 2), currentColor calc(var(--drop-wave) - var(--drop-ring) - var(--drop-edge)), currentColor calc(var(--drop-wave) - var(--drop-edge)), var(--drop-floor) var(--drop-wave));
+  mask-image: repeating-radial-gradient(circle at center, var(--drop-floor) calc(var(--drop-wave) - var(--drop-wavelength)), var(--drop-floor) calc(var(--drop-wave) - var(--drop-ring) - var(--drop-edge) * 2), currentColor calc(var(--drop-wave) - var(--drop-ring) - var(--drop-edge)), currentColor calc(var(--drop-wave) - var(--drop-edge)), var(--drop-floor) var(--drop-wave));
+  animation: dropWave calc(var(--period-pulse) * 2) var(--ease) infinite;
+}
+@keyframes dropWave { from { --drop-wave: 0px; } to { --drop-wave: var(--drop-wavelength); } }
+@keyframes dropZoneIn { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes dropZoneGlow {
+  0%, 100% { box-shadow: inset 0 0 var(--space-6) var(--space-2) var(--interactive-wash), inset 0 0 0 var(--border-rail) var(--interactive); }
+  50% { box-shadow: inset 0 0 var(--space-6) var(--space-2) transparent, inset 0 0 0 var(--border-rail) var(--interactive); }
+}
+@media (prefers-reduced-motion: reduce) { .drop-zone, .drop-zone::before { animation: none; } }
 
 .menu-item-danger, .menu-item-danger .menu-item-icon { color: var(--error); }
 .menu-item-danger:hover, .menu-item-danger:hover .menu-item-icon { color: var(--error); background: var(--danger-hover-bg); }

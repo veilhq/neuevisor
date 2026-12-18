@@ -48,9 +48,11 @@ function renderBrowse() {
 /* Redraws everything but the input, so typing keeps focus. */
 function updateBrowse() {
   if (!S.browse || !$('#browse-scroll')) return;
-  var docs = filtered();
+  var docs = filtered(), prev = S.vis.join('\n');
   S.vis = docs.map(function (d) { return d.path; });
   S.shown = 0;
+  var list = $('#browse-scroll');
+  list.classList.toggle('is-refiltered', $('#reader').classList.contains('is-settled') && S.vis.join('\n') !== prev);
   if (S.cursor >= S.vis.length) S.cursor = S.vis.length - 1;
   $('#browse-stats').innerHTML = browseHeadStats(docs.length);
   $('#facet-rail').innerHTML = FILTERS.map(facetHtml).join('');
@@ -68,6 +70,7 @@ function appendRows() {
   for (var i = S.shown; i < end; i++) { var d = S.byPath[S.vis[i]]; html += rowHtml(d, age(d)); }
   sentinel.insertAdjacentHTML('beforebegin', html);
   if (!S.shown) cascade($('#browse-scroll').querySelectorAll('.row'));
+  else Array.prototype.slice.call($('#browse-scroll').querySelectorAll('.row'), S.shown).forEach(function (n) { n.style.setProperty('--i', 0); });
   S.shown = end;
   sentinel.hidden = S.shown >= S.vis.length;
   return true;
@@ -98,6 +101,7 @@ function browseInputKey(e) {
 function openBrowse(filters) {
   if (editGuard(function () { openBrowse(filters); })) return;
   closeOverlays();
+  clearView();
   openToken++;
   var from = S.back === 'browse' ? S.path : null;
   if (!from) S.browseFrom = S.dirPath;

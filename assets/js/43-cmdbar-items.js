@@ -1,5 +1,5 @@
 /* Command bar items: what each mode lists, and how one item renders. */
-var CB_ACTIONS_HOME = ['browse', 'directory', 'apps', 'help', 'reindex', 'new-work', 'new-idea', 'new-research', 'scratch'];
+var CB_ACTIONS_HOME = ['browse', 'directory', 'apps', 'roadmap', 'range', 'logs', 'settings', 'screensaver', 'help', 'reindex', 'new-work', 'new-idea', 'new-research', 'scratch'];
 var CB_DOC_LIMIT = 8;
 var JUMP_ID = /^wi[-\s]?(\d+)$/i;
 
@@ -102,11 +102,11 @@ function cbBuild() {
   if (raw.charAt(0) === '>') {
     var aq = raw.slice(1).trim().toLowerCase();
     label = 'Actions';
-    ACTIONS.filter(function (a) { return !aq || a.label.toLowerCase().indexOf(aq) >= 0; }).forEach(function (a) { var it = actionItem(a); it.group = a.group; items.push(it); });
+    visibleActions().filter(function (a) { return !aq || a.label.toLowerCase().indexOf(aq) >= 0; }).forEach(function (a) { var it = actionItem(a); it.group = a.group; items.push(it); });
   } else if (!q) {
     put('Recent activity', recentDocs().map(function (d) { return docItem(d, '', '', { right: rel(S.seen[d.path] ? minutesAgo(S.seen[d.path]) : d.m) }); }));
     if (CB.mode === 'command') {
-      put('Actions', CB_ACTIONS_HOME.map(actById).filter(Boolean).map(actionItem));
+      put('Actions', CB_ACTIONS_HOME.map(actById).filter(function (a) { return a && isVisible(a); }).map(actionItem));
       put('Open work by status', openWorkByStatus());
     }
   } else {
@@ -117,7 +117,7 @@ function cbBuild() {
     if (idm && local && !jumps.length) items.push({ kind: 'none', group: 'Jump', msg: 'No document with ID WI-' + parseInt(idm[1], 10) });
     if (!idm) put('Folders', cbDirItems(q));
     if (CB.mode === 'command') {
-      put('Actions', ACTIONS.filter(function (a) { return a.label.toLowerCase().indexOf(q.toLowerCase()) >= 0; }).slice(0, 4).map(actionItem));
+      put('Actions', visibleActions().filter(function (a) { return a.label.toLowerCase().indexOf(q.toLowerCase()) >= 0; }).slice(0, 4).map(actionItem));
     }
     var docs = cbDocItems(q, ts, taken);
     put('Documents', docs);

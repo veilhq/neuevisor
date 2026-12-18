@@ -4,6 +4,7 @@ var MOTION = { key: null, timer: 0 }, SETTLE_MS = 1600, GHOST_MS = 400, CASCADE_
 
 function reducedMotion() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
 function readerKey() {
+  if (S.view) return 'view:' + S.view.id;
   if (S.browse) return 'browse';
   if (S.dirPath !== null && S.dirData) return 'dir:' + S.dirPath;
   return S.doc ? 'doc:' + S.path : 'home';

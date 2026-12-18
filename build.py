@@ -17,6 +17,7 @@ import shell_build  # noqa: E402
 MAX_MODULE_LINES = 400
 SOFT_FUNCTION_LINES = 50
 FORBIDDEN_IN_CORE = {"bridge", "views", "webview", "neuevisor"}
+FORBIDDEN_IN_VIEWS = {"bridge", "webview", "neuevisor"}
 SKIP_DIRS = {".git", "__pycache__", "venv", ".venv"}
 VENDOR_PREFIX = "assets/vendor/"
 BINARY_EXT = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".woff", ".woff2", ".ttf", ".db", ".pyc", ".lnk"}
@@ -80,13 +81,15 @@ def imported_roots(tree: ast.AST):
 
 
 def check_import_direction() -> None:
+    """Core imports no bridge, views, webview or app module; views may import core but not bridge or webview."""
+    layers = (("core/", FORBIDDEN_IN_CORE, "core"), ("views/", FORBIDDEN_IN_VIEWS, "views"))
     for path in files({".py"}):
-        if not rel(path).startswith("core/"):
-            continue
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-        for line, root in imported_roots(tree):
-            if root in FORBIDDEN_IN_CORE:
-                fail(f"{rel(path)}:{line} core imports {root}")
+        for prefix, forbidden, label in layers:
+            if not rel(path).startswith(prefix):
+                continue
+            for line, root in imported_roots(ast.parse(path.read_text(encoding="utf-8"))):
+                if root in forbidden:
+                    fail(f"{rel(path)}:{line} {label} imports {root}")
 
 
 def check_index_owner() -> None:

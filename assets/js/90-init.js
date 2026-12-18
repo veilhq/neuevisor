@@ -16,6 +16,8 @@ function boot() {
   applyZoom(); applyWidth(); renderReader();
   loadApps().then(function () { if (!S.doc && S.dirPath === null) renderReader(); });
   bridge('get_accent').then(applyAccent);
+  ssRestore();
+  bridge('views_available').then(function (v) { if (v) S.views = v; });
   bridge('get_ui_state').then(function (st) {
     restoreState(st);
     return loadCatalog().then(function () {

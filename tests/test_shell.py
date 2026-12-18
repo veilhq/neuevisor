@@ -10,7 +10,7 @@ import hashlib
 import config
 import shell_build
 
-HOTKEYS = ["z", "m", "w", "+", "-", "0", "Ctrl+F4"]
+HOTKEYS = ["z", "m", "w", "+", "-", "0", "Ctrl+F4", "s"]
 
 
 class Shell(unittest.TestCase):
@@ -47,6 +47,7 @@ class Shell(unittest.TestCase):
         bound = {k.strip().strip("'") for group in keys for k in group.split(",")}
         self.assertTrue(set(HOTKEYS) <= bound, bound)
         self.assertIn("Escape", source)
+        self.assertIn("act('settings', 'Open settings', 'sliders', [',']", source)
 
     def test_load_shell_builds_in_memory_and_falls_back_with_a_notice(self):
         import neuevisor
@@ -58,10 +59,19 @@ class Shell(unittest.TestCase):
         self.assertIn("boom", notice)
         self.assertTrue(html.lstrip().startswith("<!"))
 
-    def test_later_work_is_still_absent(self):
+    def test_only_the_six_kept_screensaver_modes_register(self):
         js = "\n".join(p.read_text(encoding="utf-8") for p in (config.ASSETS_DIR / "js").glob("*.js"))
-        for word in ("screensaver",):
-            self.assertNotIn(word, js)
+        found = set(re.findall(r"ssModes(?:\.|\[['\"])([\w-]+)", js)) | set(re.findall(r"ssModes\[['\"]([\w-]+)", self.html))
+        found -= {"particles"}
+        self.assertEqual({"grid", "glyph-dither", "rorschach", "gl-particles", "gl-dither", "glyph-chase"}, found - {"hasOwnProperty"})
+
+    def test_the_screensaver_tail_loads_after_the_mode_files(self):
+        labels = re.findall(r"<!-- ([^>]+?) -->\n<script>", self.html)
+        tail = labels.index("hyperkit/screensaver-engine-tail.js")
+        for name in ("70-ss-hypergl.js", "75-ss-gl-particles.js", "76-screensaver.js"):
+            self.assertLess(labels.index(name), tail)
+        self.assertLess(tail, labels.index("90-init.js"))
+        self.assertLess(labels.index("hyperkit/screensaver-engine-head.js"), labels.index("71-ss-grid.js"))
 
     def test_command_bar_layers_are_in_the_shell(self):
         html = (config.ASSETS_DIR / "shell.html").read_text(encoding="utf-8")

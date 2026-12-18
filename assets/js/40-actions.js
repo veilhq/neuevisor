@@ -2,8 +2,11 @@
 var ACTIONS = [];
 function act(id, label, icon, keys, run, opts) {
   opts = opts || {};
-  ACTIONS.push({ id: id, label: label, icon: icon, keys: keys, run: run, match: opts.match || {}, group: opts.group || 'General' });
+  ACTIONS.push({ id: id, label: label, icon: icon, keys: keys, run: run, match: opts.match || {}, group: opts.group || 'General', visible: opts.visible });
 }
+/* Actions a view hides until its settings exist stay out of the command bar, the help and the hotkeys. */
+function isVisible(a) { return !a.visible || a.visible(); }
+function visibleActions() { return ACTIONS.filter(isVisible); }
 function actById(id) { return ACTIONS.filter(function (a) { return a.id === id; })[0]; }
 function keyParts(k) {
   if (k === '+') return ['+'];
@@ -30,9 +33,14 @@ act('home', 'Close and go home', 'x', ['Esc', 'Ctrl+F4'], function () { if (!atH
 act('export', 'Export the document as HTML', 'download', ['x'], function () { exportDoc(); }, { group: 'Window' });
 act('fullscreen', 'Toggle fullscreen', 'maximize', ['f', 'F11'], function () { bridge('toggle_fullscreen'); }, { group: 'Window' });
 act('reindex', 'Refresh: reload docs, reindex, rebuild the page', 'refresh-cw', ['r'], function () { fullRefresh(); }, { group: 'Window' });
+act('roadmap', 'Open the roadmap', 'route', [], function () { openView('roadmap'); }, { group: 'Views', visible: function () { return S.views.roadmap; } });
+act('range', 'Open the range dashboard', 'network', [], function () { openView('range'); }, { group: 'Views', visible: function () { return S.views.range.length > 0; } });
+act('logs', 'Open the logs', 'align-left', ['l'], function () { if (S.view && S.view.id === 'logs') closeDoc(); else openView('logs'); }, { group: 'Views' });
+act('settings', 'Open settings', 'sliders', [','], function () { if (S.view && S.view.id === 'settings') closeDoc(); else openView('settings'); }, { group: 'Views' });
+act('screensaver', 'Start the screensaver', 'monitor', ['s'], function () { ssStartNow(); }, { group: 'Window' });
 
 function matchAction(e, wantCtrl) {
-  return ACTIONS.filter(function (a) {
+  return visibleActions().filter(function (a) {
     return a.keys.some(function (k) {
       var ctrl = k.indexOf('Ctrl+') === 0, key = ctrl ? k.slice(5) : k;
       if (ctrl !== wantCtrl) return false;
@@ -45,6 +53,7 @@ function matchAction(e, wantCtrl) {
 function onKeydown(e) {
   if (e.key === 'Escape') {
     if (dialogOpen()) closeDialog(true);
+    else if (roadDetailOpen()) closeRoadDetail();
     else if (!$('#menu').hidden) closeMenu();
     else if (CB.open) closeCb();
     else if (helpOpen()) closeHelp();
@@ -53,7 +62,10 @@ function onKeydown(e) {
     else if (!atHome()) closeDoc();
     return;
   }
-  if (dialogOpen()) return;
+  if (dialogOpen() || roadDetailOpen()) {
+    if (e.key === 's' && !e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault();
+    return;
+  }
   var ctrl = e.ctrlKey || e.metaKey;
   if (ctrl) {
     var hit = matchAction(e, true);
@@ -61,7 +73,7 @@ function onKeydown(e) {
     return;
   }
   var tag = (e.target.tagName || '').toLowerCase();
-  if (tag === 'input' || tag === 'textarea' || e.altKey) return;
+  if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.altKey) return;
   if (e.key === 'Backspace' && S.dirPath !== null && !overlayOpen()) { e.preventDefault(); dirUp(); return; }
   if (S.browse && browseKey(e)) return;
   var action = matchAction(e, false);

@@ -5,6 +5,7 @@ function topbarCrumb(path, label, aria) {
   return '<button class="topbar-crumb" data-dir-path="' + esc(path) + '"' + (aria ? ' aria-label="' + aria + '" data-tooltip="' + aria + '"' : '') + '>' + label + '</button>';
 }
 function topbarCrumbs() {
+  if (S.view) return '<span class="topbar-here">' + esc(VIEWS[S.view.id].title) + '</span>';
   var path = S.doc ? S.path : S.dirPath, sep = '<span class="topbar-sep">' + ic('chevron-right', 'ic-sm') + '</span>';
   if (S.browse) return '<span class="topbar-here">Browse</span>';
   if (path === null || path === undefined) return '';

@@ -41,12 +41,20 @@ BRAND_ICON_FILE = ASSETS_DIR / "brand" / "nv-icon.svg"
 HYPERVISOR_PREFERENCES_FILE = _env_path("NEUEVISOR_HYPERVISOR_PREFERENCES",
                                         WORKSPACE_ROOT / ".hypervisor" / "preferences.json")
 
+# Hypervisor's shared MCP HTTP service: the script it runs, its lock file and its loopback port.
+MCP_SERVER_SCRIPT = _env_path("NEUEVISOR_MCP_SCRIPT", WORKSPACE_ROOT / ".hypervisor" / "mcp-server.py")
+MCP_LOCK_FILE = _env_path("NEUEVISOR_MCP_LOCK", MCP_SERVER_SCRIPT.parent / ".mcp_service_running")
+MCP_HOST = "127.0.0.1"
+MCP_PORT = int(os.environ.get("NEUEVISOR_MCP_PORT", "8321"))
+
 # Per-user data folder: the installed app folder stays read-only.
 DATA_DIR = _env_path("NEUEVISOR_DATA_DIR", _default_data_dir())
 VENV_DIR = DATA_DIR / "venv"
 INDEX_DIR = DATA_DIR / "index"
 STATE_DIR = DATA_DIR / "state"
 LOG_DIR = DATA_DIR / "logs"
+# The ecosystem's shared app log folder, read by the Logs view.
+WORKSPACE_LOG_DIR = _env_path("NEUEVISOR_WORKSPACE_LOG_DIR", WORKSPACE_ROOT / ".logs")
 REGISTRY_DIR = DATA_DIR / "registry"
 PREFERENCES_FILE = DATA_DIR / "preferences.json"
 UI_STATE_FILE = STATE_DIR / "ui-state.json"
