@@ -16,7 +16,7 @@ SURFACE = {"copy_section", "copy_text", "create_doc", "delete_doc", "doc_options
            "reindex_progress", "reindex_status", "save_doc", "search_keyword", "search_local", "search_semantic",
            "set_status", "set_tags", "set_ui_state", "start_reindex", "toggle_fullscreen", "toggle_task", "views_available", "roadmap_data",
            "roadmap_progress", "range_status", "range_connect", "range_disconnect", "range_refresh",
-           "logs_list", "logs_tail", "theme_state", "theme_set", "mcp_status", "mcp_start",
+           "logs_list", "logs_tail", "theme_state", "theme_set", "theme_new_map", "theme_save_map", "theme_delete_map","mcp_status", "mcp_start",
            "mcp_stop", "mcp_restart", "screensaver_get", "screensaver_set"}
 PATH_WRITES = ("read_for_edit", "delete_doc", "move_done", "doc_options")
 ESCAPES = ["../secret.md", "..\\secret.md", "work/../../secret.md", "/etc/passwd.md", "C:/Windows/x.md",

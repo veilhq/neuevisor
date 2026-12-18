@@ -1,8 +1,12 @@
 """Parse template files into structured convention data."""
 
+import functools
+import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from config import DEFAULT_TEMPLATES_FILE
 
 _H1_RE = re.compile(r"^#\s+(.+?)\s*$")
 _H2_RE = re.compile(r"^##\s+(.+?)\s*$")
@@ -89,10 +93,21 @@ def parse_template(name: str, text: str) -> TemplateSpec:
     return spec
 
 
+@functools.lru_cache(maxsize=1)
+def default_templates() -> dict[str, str]:
+    """Built-in template text by file name, used when the workspace has no file of that name."""
+    return json.loads(DEFAULT_TEMPLATES_FILE.read_text(encoding="ascii"))
+
+
 def load_template(directory: Path, filename: str) -> TemplateSpec:
+    """Parse directory/filename, or the built-in template of that name when the file does not exist."""
     path = Path(directory) / filename
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
+    except FileNotFoundError as exc:
+        if filename not in default_templates():
+            raise TemplateError(f"template not readable: {path}") from exc
+        text = default_templates()[filename]
     except OSError as exc:
         raise TemplateError(f"template not readable: {path}") from exc
     return parse_template(filename, text)

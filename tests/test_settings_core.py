@@ -87,6 +87,26 @@ class Theme(unittest.TestCase):
         self.assertIn("mono", state["gradientMaps"])
         self.assertEqual((state["mode"], state["gradientMap"]), ("preset", "mono"))
 
+    def test_a_new_map_snapshots_the_theme_and_can_be_edited_and_deleted(self):
+        theme.update({"mode": "preset", "gradientMap": "chase"}, THEME, LEGACY)
+        out = theme.new_map("Night", THEME, LEGACY)
+        self.assertTrue(out["ok"])
+        made = out["userMaps"][0]
+        self.assertEqual((out["gradientMap"], made["key"], made["name"]), ("user-night", "user-night", "Night"))
+        self.assertEqual(made["ramp"], out["palette"]["ramp"])
+        edited = {**made, "accent": "#ABCDEF"}
+        out = theme.save_map(made["key"], edited, THEME, LEGACY)
+        self.assertEqual((out["ok"], out["palette"]["accent"]), (True, "#abcdef"))
+        out = theme.delete_map(made["key"], THEME, LEGACY)
+        self.assertEqual((out["ok"], out["gradientMap"], out["userMaps"]), (True, "mono", []))
+
+    def test_bad_map_input_is_rejected(self):
+        for out in (theme.new_map("  ", THEME, LEGACY), theme.new_map(None, THEME, LEGACY),
+                    theme.save_map("user-x", {"accent": "#000000"}, THEME, LEGACY), theme.save_map(5, {}, THEME, LEGACY),
+                    theme.delete_map("user-x", THEME, LEGACY)):
+            self.assertFalse(out["ok"])
+        self.assertFalse(THEME.exists())
+
     def test_the_legacy_preferences_file_is_never_written(self):
         theme.update({"mode": "custom", "accent": "#ff00aa"}, THEME, LEGACY)
         palette.migrate(OWN, THEME, LEGACY)

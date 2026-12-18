@@ -28,6 +28,8 @@ REPOS_ROOT = WORKSPACE_ROOT.parent
 HYPERKIT_DIR = _env_path("NEUEVISOR_HYPERKIT_DIR", (APP_DIR / ".." / ".hyperkit").resolve())
 HYPERKIT_PYTHON_DIR = HYPERKIT_DIR / "python"
 TEMPLATES_DIR = _env_path("NEUEVISOR_TEMPLATES_DIR", WORKSPACE_ROOT / "templates")
+# Built-in templates, used for any convention template the templates folder does not have.
+DEFAULT_TEMPLATES_FILE = APP_DIR / "core" / "conventions" / "default_templates.json"
 
 # Shell assets and the generated shell page.
 ASSETS_DIR = APP_DIR / "assets"

@@ -3,7 +3,7 @@ import shutil
 import unittest
 from pathlib import Path
 
-from tests.support import bootstrap
+from tests.support import bootstrap, fixture_tree
 from tests.support.allowance import CREATE_ONLY_SECTIONS, DRIFT_SECTIONS
 from tests.support.legacy_tables import (EXPECTED_DRIFT, LEGACY_HORIZONS, LEGACY_REQUIRED,
                                          LEGACY_STATUSES, LEGACY_TRANSITIONS)
@@ -12,7 +12,7 @@ import config
 from core.conventions import rules
 from core.conventions.drift import diff_required, diff_values
 from core.conventions.fill import PLACEHOLDER, ensure_required_sections
-from core.conventions.loader import TemplateError, load_template
+from core.conventions.loader import TemplateError, default_templates, load_template
 from core.conventions.registry import load_projects, next_work_id, normalize_work_id, seed_from_legacy
 
 WI = "WI" + "-"
@@ -36,6 +36,29 @@ class LoaderTests(unittest.TestCase):
     def test_missing_template_raises(self):
         with self.assertRaises(TemplateError):
             load_template(config.TEMPLATES_DIR, "no-such-template.md")
+
+    def test_missing_folder_falls_back_to_built_in_templates(self):
+        empty = bootstrap.TMP / "no-templates"
+        try:
+            specs = rules.reload(empty)
+            self.assertEqual(len(specs), len(default_templates()))
+            self.assertEqual(rules.WORK_ITEM_KINDS, ["story", "spike", "bug"])
+            self.assertIn("Planned", rules.VALID_TRANSITIONS)
+            self.assertIn("Backlog", rules.VALID_HORIZONS)
+        finally:
+            rules.reload()
+
+    def test_workspace_file_overrides_built_in(self):
+        partial = bootstrap.TMP / "partial-templates"
+        partial.mkdir()
+        (partial / "idea-template.md").write_text("# Own idea\n\n## Only Section\n\nWrite this.\n", encoding="ascii")
+        self.assertEqual(load_template(partial, "idea-template.md").required_sections(), ["only section"])
+        self.assertIn("overview", load_template(partial, "work-item-template.md").required_sections())
+
+    def test_built_in_templates_match_the_fixture_templates(self):
+        fixture = fixture_tree.load_templates()
+        for name, text in default_templates().items():
+            self.assertEqual(text, fixture[name].replace("\r\n", "\n"), name)
 
     def test_optional_marker_in_intro_makes_section_optional(self):
         tmp = bootstrap.TMP / "opt"
@@ -125,7 +148,6 @@ class RegistryTests(unittest.TestCase):
         config.TAGS_FILE.unlink()
         self.assertEqual(seed_from_legacy(legacy), ["tags.json"])
         self.assertEqual(config.TAGS_FILE.read_text(encoding="ascii"), '{"x": 1}')
-        from tests.support import fixture_tree
         config.TAGS_FILE.unlink()
         fixture_tree.seed_registry(config.REGISTRY_DIR)
 

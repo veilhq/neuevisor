@@ -177,6 +177,15 @@ class NeuevisorAPI:
     def theme_set(self, values) -> dict:
         return theme.update(values)
 
+    def theme_new_map(self, name) -> dict:
+        return theme.new_map(name)
+
+    def theme_save_map(self, key, entry) -> dict:
+        return theme.save_map(key, entry)
+
+    def theme_delete_map(self, key) -> dict:
+        return theme.delete_map(key)
+
     def mcp_status(self) -> dict:
         return mcp.status()
 

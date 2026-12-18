@@ -59,7 +59,7 @@ def _transitions(statuses: list[str]) -> dict[str, set[str]]:
 
 
 def reload(directory=None) -> dict[str, TemplateSpec]:
-    """Read the templates and refresh every table. Raises TemplateError when one is missing."""
+    """Read the templates and refresh every table; a missing file falls back to the built-in template."""
     base = directory or config.TEMPLATES_DIR
     names = list(KIND_TEMPLATES.values()) + list(DOC_TEMPLATES.values()) + list(UNENFORCED_TEMPLATES)
     specs = {n: load_template(base, n) for n in names}

@@ -23,7 +23,8 @@ and by meaning through a local index.
    The first run creates the venv at `%LOCALAPPDATA%\Neuevisor\venv` from `requirements.lock`
    using the newest supported Python it finds, then writes `Neuevisor.lnk` here.
 4. Open `Neuevisor.lnk` (pin it to the taskbar if you like). The first start downloads the
-   search models once; keyword search works while they load.
+   search models once; keyword search works while they load. The documents folder needs no
+   setup: an empty folder opens, and the built-in document templates apply until you add your own.
 
 If the shortcut opens no window, run the app from a console to see the error:
 
@@ -51,6 +52,10 @@ index service port are set in `config.py` and can be overridden with environment
 `NEUEVISOR_WORKSPACE_ROOT`, `NEUEVISOR_DATA_DIR`, `NEUEVISOR_HYPERKIT_DIR`,
 `NEUEVISOR_TEMPLATES_DIR`, `NEUEVISOR_INDEX_PORT`.
 
+Document conventions come from the templates folder (`templates/` under the document root). It is
+optional: any convention template it lacks falls back to the built-in copy in
+`core/conventions/default_templates.json`, and a file of the same name in the folder overrides it.
+
 ## Settings view
 
 Settings opens from the command bar or with `,` and is always available. It has three sections.
@@ -60,7 +65,9 @@ Settings opens from the command bar or with `,` and is always available. It has 
   comes from `NEUEVISOR_INDEX_PORT`; the service writes `state/visor-service.json` with its PID, port
   and MCP URL.
 - Theme: gradient map (Mono, Frost, Tundra, Nordic, Chase) or a custom accent with a palette mode,
-  plus a light mode switch. This edits the ecosystem theme every hyper app paints with, saved in the
+  plus a light mode switch. Save as map keeps the colors in force as a named map of your own; while
+  one is in force you can edit its swatches, state colors and an optional five-stop ramp, rename it,
+  or delete it (apps on a deleted map move to Mono). This edits the ecosystem theme every hyper app paints with, saved in the
   HyperKit theme file (`%LOCALAPPDATA%\HyperKit\theme.json`, or `HYPERKIT_THEME_FILE`). On first
   start Neuevisor creates that file from its old `theme` block, else from Hypervisor's preferences,
   which it only reads.

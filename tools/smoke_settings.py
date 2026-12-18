@@ -124,6 +124,28 @@ def check_theme(page: Page) -> None:
     click(page, "[data-testid=theme-map-mono]")
     record("theme: back on Mono the accent is restored", page.wait("document.querySelector('[data-testid=theme-map-mono]').getAttribute('aria-pressed') === 'true'", 5)
            and page.js("document.documentElement.style.getPropertyValue('--accent')") == before)
+    check_user_maps(page)
+
+
+def check_user_maps(page: Page) -> None:
+    click(page, "[data-testid=theme-map-new]")
+    page.js("document.getElementById('dlg-input').value = 'Night'")
+    click(page, "#dlg-panel .action-button-primary")
+    record("maps: Save as map adds the map and switches to it", page.wait("!!document.querySelector('[data-testid=theme-user-user-night][aria-pressed=true]') && !!document.querySelector('[data-testid=theme-swatch-accent]')", 5))
+    record("maps: the tiles sit under their label, fit the row and mark the one in force",
+           page.js("var l=document.querySelector('.theme-maps'); l.parentNode.classList.contains('settings-row-stack') && l.scrollWidth <= l.clientWidth && l.querySelector('.theme-map-swatches').children.length === 4 && document.querySelectorAll('.theme-map-mark').length === 1 && !!document.querySelector('[aria-pressed=true] > .theme-map-mark')"))
+    record("maps: the built-in picker shows no thumb while a user map is on",
+           page.js("getComputedStyle(document.querySelector('[data-testid=theme-map-mono]').parentNode, '::before').visibility") == "hidden")
+    page.js("var i=document.querySelector('[data-testid=theme-swatch-accent]'); i.value='#abcdef'; i.dispatchEvent(new Event('change'))")
+    record("maps: editing a swatch applies and saves", page.wait("document.documentElement.style.getPropertyValue('--accent') === '#abcdef'", 5)
+           and json.loads(Path(os.environ["HYPERKIT_THEME_FILE"]).read_text(encoding="utf-8"))["userGradientMaps"]["user-night"]["accent"] == "#abcdef")
+    page.js("var i=document.querySelector('[data-testid=theme-state-error]'); i.value='#ff00ff'; i.dispatchEvent(new Event('change'))")
+    record("maps: a state color applies", page.wait("document.documentElement.style.getPropertyValue('--error') === '#ff00ff'", 5))
+    click(page, "[data-testid=theme-ramp]")
+    record("maps: the ramp switch adds five stops", page.wait("document.querySelectorAll('[data-testid^=theme-ramp-]').length === 5 && !!document.documentElement.style.getPropertyValue('--ramp-0')", 5))
+    click(page, "[data-testid=theme-map-delete]")
+    click(page, "#dlg-panel .action-button-danger")
+    record("maps: deleting the map in force moves to Mono", page.wait("document.querySelector('[data-testid=theme-map-mono]').getAttribute('aria-pressed') === 'true' && !document.querySelector('[data-testid^=theme-user-]')", 5))
 
 
 def pick(page: Page, selector: str, value: str) -> None:
