@@ -58,24 +58,27 @@ optional: any convention template it lacks falls back to the built-in copy in
 
 ## Settings view
 
-Settings opens from the command bar or with `,` and is always available. It has three sections.
+Settings opens from the command bar or with `,` and is always available. It has four tabs on a
+folder-tab rail (arrow keys move between them); reopening the view returns to the last tab.
 
-- Visor service: shows whether the index service and its visor MCP endpoint are running (icon plus
-  text, PID and port) and offers Start, Stop and Restart. The view itself never starts it. The port
-  comes from `NEUEVISOR_INDEX_PORT`; the service writes `state/visor-service.json` with its PID, port
-  and MCP URL.
 - Theme: gradient map (Mono, Frost, Tundra, Nordic, Chase) or a custom accent with a palette mode,
-  plus a light mode switch. Save as map keeps the colors in force as a named map of your own; while
-  one is in force you can edit its swatches, state colors and an optional five-stop ramp, rename it,
-  or delete it (apps on a deleted map move to Mono). This edits the ecosystem theme every hyper app paints with, saved in the
+  plus a light mode switch. This edits the ecosystem theme every hyper app paints with, saved in the
   HyperKit theme file (`%LOCALAPPDATA%\HyperKit\theme.json`, or `HYPERKIT_THEME_FILE`). On first
   start Neuevisor creates that file from its old `theme` block, else from Hypervisor's preferences,
   which it only reads.
+- Maps: Save as map keeps the colors in force as a named map of your own. Saved maps show as color
+  tiles (swatches, ramp, name and accent hex); picking one puts it in force, and while it is you can
+  edit its swatches, state colors and an optional five-stop ramp, rename it, or delete it (apps on a
+  deleted map move to Mono).
 - Screensaver: six modes (Glyph Chase, Grid, Glyph Dither, Rorschach, GL Particles, GL Dither) as preview
   cards, a stage for the selected mode with its own settings (Grid mouse interaction, the dither pattern,
   Glyph Chase color, base and mirror), an idle time, a clock face, the full-palette switch, and Start now.
   `s` also starts it, and any key or click returns to the reader. Every choice is saved in a
   `screensaver` block.
+- Service: shows whether the index service and its visor MCP endpoint are running (icon plus
+  text, PID and port) and offers Start, Stop and Restart. The view itself never starts it. The port
+  comes from `NEUEVISOR_INDEX_PORT`; the service writes `state/visor-service.json` with its PID, port
+  and MCP URL.
 
 ## Views
 

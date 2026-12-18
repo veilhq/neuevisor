@@ -50,6 +50,27 @@ def click(page: Page, selector: str) -> None:
     time.sleep(0.4)
 
 
+def tab(page: Page, name: str) -> None:
+    click(page, "[data-testid=settings-tab-%s]" % name)
+
+
+def check_tabs(page: Page) -> None:
+    shown = "Array.prototype.filter.call(document.querySelectorAll('.view-settings .settings-tab-panel'), function(p){return !p.hidden;}).map(function(p){return p.id;})"
+    record("settings: four tabs on the folder rail, one panel showing",
+           page.js("document.querySelectorAll('#settings-tabs[role=tablist] .nav-tab-folder[role=tab]').length") == 4 and len(page.js(shown)) == 1)
+    tab(page, "maps")
+    record("settings: a tab click shows its panel and marks the tab", page.js(shown) == ["settings-tab-maps"]
+           and page.js("document.querySelector('[data-testid=settings-tab-maps]').getAttribute('aria-selected')") == "true")
+    page.js("document.querySelector('[data-testid=settings-tab-maps]').focus()")
+    page.js("document.querySelector('[data-testid=settings-tab-maps]').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))")
+    record("settings: arrow keys move between tabs", page.wait("document.querySelector('[data-testid=settings-tab-saver]').getAttribute('aria-selected') === 'true'", 5), str(page.js(shown)))
+    page.key(",")
+    page.wait("!S.view", 5)
+    page.key(",")
+    page.wait("!!S.view && S.view.id === 'settings'", 5)
+    record("settings: reopening keeps the last tab", page.js(shown) == ["settings-tab-saver"])
+
+
 def check_settings_open(page: Page) -> None:
     record("settings: the service stub is not the real port", config.INDEX_SERVICE_PORT != 8738)
     page.key("k", ctrl=True)
@@ -62,7 +83,7 @@ def check_settings_open(page: Page) -> None:
     bar_key(page, "Enter")
     record("settings: the command bar opens it in the reader", page.wait("!!S.view && S.view.id === 'settings' && !!document.querySelector('#reader .view-settings .dir-surface')", 5))
     record("settings: the topbar names it", page.js("document.querySelector('#topbar .topbar-here').textContent") == "Settings")
-    record("settings: MCP, Theme and Screensaver sections", page.js("document.querySelectorAll('.view-settings .dir-zone').length") == 3)
+    check_tabs(page)
     record("settings: no service was started by launching or opening the view", MCP["calls"] == [], str(MCP["calls"]))
     page.key("Escape")
     record("settings: Esc leaves it like a doc", page.wait("!S.view && !!document.querySelector('.reader-empty')", 5))
@@ -82,6 +103,7 @@ def state(page: Page) -> str:
 
 def check_mcp(page: Page) -> None:
     open_settings(page)
+    tab(page, "service")
     record("mcp: stopped shows an icon and muted text", page.wait("document.querySelector('.mcp-state.mcp-muted svg.ic') && document.querySelector('.mcp-state').textContent === 'Stopped'", 5), state(page))
     record("mcp: Stop is off while stopped", page.js("document.querySelector('[data-mcp=stop]').disabled && !document.querySelector('[data-mcp=start]').disabled"))
     record("mcp: opening the view only read the status", MCP["calls"] == [])
@@ -104,6 +126,7 @@ def check_mcp(page: Page) -> None:
 
 
 def check_theme(page: Page) -> None:
+    tab(page, "theme")
     record("theme: it starts on the default Mono map", page.js("document.querySelector('[data-testid=theme-map-mono]').getAttribute('aria-pressed')") == "true")
     before = page.js("document.documentElement.style.getPropertyValue('--accent')")
     click(page, "[data-testid=theme-map-tundra]")
@@ -128,12 +151,17 @@ def check_theme(page: Page) -> None:
 
 
 def check_user_maps(page: Page) -> None:
+    tab(page, "maps")
+    record("maps: with no saved maps the tab says so and the editor asks for a pick",
+           page.js("!!document.querySelector('#set-maps .view-note') && !!document.querySelector('#set-map-edit .view-note')"))
     click(page, "[data-testid=theme-map-new]")
     page.js("document.getElementById('dlg-input').value = 'Night'")
     click(page, "#dlg-panel .action-button-primary")
     record("maps: Save as map adds the map and switches to it", page.wait("!!document.querySelector('[data-testid=theme-user-user-night][aria-pressed=true]') && !!document.querySelector('[data-testid=theme-swatch-accent]')", 5))
-    record("maps: the tiles sit under their label, fit the row and mark the one in force",
-           page.js("var l=document.querySelector('.theme-maps'); l.parentNode.classList.contains('settings-row-stack') && l.scrollWidth <= l.clientWidth && l.querySelector('.theme-map-swatches').children.length === 4 && document.querySelectorAll('.theme-map-mark').length === 1 && !!document.querySelector('[aria-pressed=true] > .theme-map-mark')"))
+    record("maps: the tiles fit the tab and mark the one in force",
+           page.js("var l=document.querySelector('.theme-maps'); l.clientWidth > 0 && l.scrollWidth <= l.clientWidth && l.querySelector('.theme-map-swatches').children.length === 4 && document.querySelectorAll('.theme-map-mark').length === 1 && !!document.querySelector('[aria-pressed=true] > .theme-map-mark')"))
+    record("maps: the Theme tab names the map in force",
+           "Night" in page.js("document.querySelector('#set-theme .settings-row').textContent"))
     record("maps: the built-in picker shows no thumb while a user map is on",
            page.js("getComputedStyle(document.querySelector('[data-testid=theme-map-mono]').parentNode, '::before').visibility") == "hidden")
     page.js("var i=document.querySelector('[data-testid=theme-swatch-accent]'); i.value='#abcdef'; i.dispatchEvent(new Event('change'))")
@@ -185,6 +213,7 @@ def check_saver_looks(page: Page) -> None:
 
 
 def check_saver(page: Page) -> None:
+    tab(page, "saver")
     names = page.js("Array.prototype.map.call(document.querySelectorAll('.ss-mode-name'), function(n){return n.textContent;})")
     record("saver: exactly the six modes are listed", names == SIX, str(names))
     record("saver: the engine registry holds only those six", sorted(page.js("Object.keys(window.ssModes)")) == sorted(["glyph-chase", "grid", "glyph-dither", "rorschach", "gl-particles", "gl-dither"]))

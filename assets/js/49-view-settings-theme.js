@@ -1,4 +1,4 @@
-/* Settings view, Theme section: the ecosystem theme every hyper app paints with - a built-in or user gradient map, or a custom accent, and light mode. */
+/* Settings view, Theme and Maps tabs: the ecosystem theme every hyper app paints with - a built-in or user gradient map, or a custom accent, and light mode. */
 var THEME_MAPS = [['mono', 'Mono'], ['frost2', 'Frost'], ['tundra', 'Tundra'], ['nordic', 'Nordic'], ['chase', 'Chase'], ['custom', 'Custom']];
 var THEME_PALETTES = [['split', 'Split'], ['triadic', 'Triadic'], ['analogous', 'Analogous'], ['square', 'Square'], ['complement', 'Complement']];
 var THEME_SWATCHES = [['accent', 'Accent'], ['warm', 'Warm'], ['cool', 'Cool'], ['comp', 'Complement']];
@@ -132,15 +132,12 @@ function themeMapRows(v, m, t) {
   }
   return rows;
 }
+// Theme tab: the built-in maps or a custom accent, and light mode.
 function themeRows(v, t) {
-  var H = HvSettings, custom = t.mode === 'custom', mine = themeActiveMap(t), maps = t.userMaps || [], rows = [];
-  rows.push(H.row('Color scheme', 'A gradient map, or one custom accent. Every hyper app follows it.', H.segmented(THEME_MAPS, custom ? 'custom' : t.gradientMap,
+  var H = HvSettings, custom = t.mode === 'custom', mine = themeActiveMap(t), rows = [];
+  var desc = mine ? 'Your map ' + mine.name + ' is in force; pick it under Maps.' : 'A gradient map, or one custom accent. Every hyper app follows it.';
+  rows.push(H.row('Color scheme', desc, H.segmented(THEME_MAPS, custom ? 'custom' : t.gradientMap,
     function (k) { themeSet(v, k === 'custom' ? { mode: 'custom' } : { mode: 'preset', gradientMap: k }); }, 'theme-map-')));
-  if (maps.length) {
-    var list = H.row('Your maps', 'Maps you saved.', themeMapList(v, maps, mine ? mine.key : ''));
-    list.classList.add('settings-row-stack');
-    rows.push(list);
-  }
   if (custom) {
     rows.push(H.row('Accent', 'The base color the palette is built from.', themeColor(t.accent, 'Accent color', 'theme-accent', function (hex) {
       themeSet(v, { mode: 'custom', accent: hex });
@@ -148,16 +145,33 @@ function themeRows(v, t) {
     rows.push(H.row('Palette', 'How the supporting colors follow the accent.', H.segmented(THEME_PALETTES, t.paletteMode,
       function (k) { themeSet(v, { paletteMode: k }); }, 'theme-palette-')));
   }
-  if (mine) rows = rows.concat(themeMapRows(v, mine, t));
-  rows.push(H.row('Save as a map', 'Keep the colors in force as a map you can edit.', themeButton('Save as map', 'plus', 'theme-map-new', function () { themeNewMap(v); })));
   rows.push(H.row('Light mode', 'Dark text on a light page.', H.switchControl(t.lightMode, function (on) { themeSet(v, { lightMode: on }); }, 'theme-light')));
   return rows;
 }
-function themeRender(v) {
-  var host = $('#set-theme'), t = v.settings.theme;
-  if (!host || !t) return;
+// Maps tab: save the colors in force, then the saved maps as tiles.
+function themeMapsRows(v, t) {
+  var mine = themeActiveMap(t), maps = t.userMaps || [], rows = [];
+  rows.push(HvSettings.row('Save as a map', 'Keep the colors in force as a map you can edit.', themeButton('Save as map', 'plus', 'theme-map-new', function () { themeNewMap(v); })));
+  var box = document.createElement('div');
+  box.className = 'theme-maps-box';
+  if (maps.length) box.appendChild(themeMapList(v, maps, mine ? mine.key : ''));
+  else box.innerHTML = viewNote('layers', 'No saved maps yet.');
+  rows.push(box);
+  return rows;
+}
+function themeFill(id, rows) {
+  var host = $('#' + id);
+  if (!host) return;
   host.innerHTML = '';
-  themeRows(v, t).forEach(function (r) { host.appendChild(r); });
+  rows.forEach(function (r) { host.appendChild(r); });
+}
+function themeRender(v) {
+  var t = v.settings.theme, mine = t && themeActiveMap(t), edit = $('#set-map-edit');
+  if (!t) return;
+  themeFill('set-theme', themeRows(v, t));
+  themeFill('set-maps', themeMapsRows(v, t));
+  themeFill('set-map-edit', mine ? themeMapRows(v, mine, t) : []);
+  if (edit && !mine) edit.innerHTML = viewNote('pencil', 'Pick one of your maps to edit it. Built-in maps stay fixed; save one as a map to change its colors.');
 }
 function themeLoad(v) {
   bridge('theme_state').then(function (res) {

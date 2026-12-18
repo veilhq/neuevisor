@@ -12,7 +12,7 @@ if str(config.HYPERKIT_PYTHON_DIR) not in sys.path:
 from hyperkit_css import hyperkit_css  # noqa: E402
 
 HYPERKIT_JS_MODULES = ["utils.js", "cursor-trail.js", "toast.js", "tooltip.js", "cursor-box.js", "viz.js",
-                       "switch.js", "settings.js", "accent.js",
+                       "switch.js", "settings.js", "tabs.js", "accent.js",
                        "screensaver-engine-head.js", "screensaver-glyph-chase.js"]
 TAIL_BEFORE = "80"  # the engine tail loads before the first app file numbered 80 or higher
 HYPERKIT_TAIL_MODULES = ["screensaver-engine-tail.js"]

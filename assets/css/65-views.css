@@ -145,6 +145,10 @@ a.road-item:hover .road-item-title { color: var(--interactive); }
 .mcp-warn { color: var(--warning); }
 .mcp-muted { color: var(--text-dim); }
 .settings-color { width: calc(var(--space-6) * 2); height: var(--space-6); padding: 0; background: none; border: var(--border-hair) solid var(--border-strong); border-radius: var(--radius); cursor: var(--cursor-pointer, pointer); }
+/* Settings tabs: the HyperKit rail on the reader surface; the active tab opens into it. */
+.view-settings .settings-tabs { --tab-panel: var(--bg-raised); justify-content: flex-start; padding: 0; background: var(--bg-raised); }
+.view-settings .settings-tab-panel { padding: var(--space-5) 0 0; }
+.theme-maps-box { padding-top: var(--space-3); }
 /* Theme: the user's gradient maps as color tiles - swatches are the fill, the ramp a band under them. */
 .theme-maps { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-6) * 5), 1fr)); gap: var(--space-3); }
 .theme-map { position: relative; display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; background: var(--bg-card); border: var(--border-hair) solid var(--border); border-radius: var(--radius); cursor: var(--cursor-pointer, pointer); transition: border-color var(--motion-base) var(--ease); }
