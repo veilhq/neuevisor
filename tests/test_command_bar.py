@@ -198,6 +198,7 @@ class Launcher(Base):
         with mock.patch.dict(config.APP_MARKS, marks), mock.patch.dict(launcher._marks, clear=True):
             apps = launcher.list_apps()
         self.assertEqual((apps[0]["id"], apps[0]["active"]), ("neuevisor", True))
+        self.assertEqual([a["id"] for a in apps].count("neuevisor"), 1)
         self.assertIn("hypervisor", [a["id"] for a in apps])
         self.assertNotIn("launchdev", [a["id"] for a in apps])
         self.assertTrue(all(a["inner"] and a["viewBox"] for a in apps))

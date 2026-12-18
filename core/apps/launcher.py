@@ -42,7 +42,7 @@ def list_apps() -> list[dict]:
     """Neuevisor (active) first, then every registry app that has a mark."""
     registry, _ = _kit()
     entries = [(NEUEVISOR_ID, "Neuevisor", True)]
-    entries += [(e.id, e.label, False) for e in registry.apps() if e.id not in SKIPPED_IDS]
+    entries += [(e.id, e.label, False) for e in registry.apps() if e.id not in SKIPPED_IDS | {NEUEVISOR_ID}]
     out = []
     for app_id, label, active in entries:
         box, inner = _mark(app_id)
