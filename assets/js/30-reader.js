@@ -72,6 +72,7 @@ function renderReader() {
 
 /* Turn each H2 section into a collapsible with its section icon: only the first starts open. */
 function foldSections(root) {
+  var counts = {};
   $$('.doc-body > section[data-h]', root).forEach(function (s, i) {
     var h2 = s.querySelector(':scope > h2'), body = document.createElement('div');
     if (!h2) return;
@@ -80,8 +81,18 @@ function foldSections(root) {
     body.className = 'section-body doc-section-content';
     while (h2.nextSibling) body.appendChild(h2.nextSibling);
     s.appendChild(body);
-    h2.innerHTML = '<button class="section-toggle" aria-expanded="false">' + ic(sectionIcon(h2.textContent), 'section-icon') + '<span>' + h2.innerHTML + '</span></button>';
+    var title = h2.textContent, seen = (counts[title] = (counts[title] || 0) + 1) - 1;
+    h2.innerHTML = '<button class="section-toggle" aria-expanded="false">' + ic(sectionIcon(title), 'section-icon') + '<span>' + h2.innerHTML + '</span></button>' +
+      '<button class="icon-btn section-copy" data-copy-section="' + seen + '" data-tooltip="Copy section" aria-label="Copy section ' + esc(title) + '">' + ic('copy', 'ic-sm') + '</button>';
     setSection(s, i === 0);
+  });
+}
+/* Copy one section's markdown, as written on disk, to the clipboard. */
+function copySection(btn) {
+  var title = btn.closest('h2').querySelector('.section-toggle').textContent;
+  bridge('copy_section', S.path, title, +btn.getAttribute('data-copy-section')).then(function (r) {
+    if (r && r.ok) notify('Copied ' + title, 'success');
+    else notify(r && r.chars === 0 ? 'Section is empty' : 'Copy failed', 'error');
   });
 }
 function setSection(s, open) {

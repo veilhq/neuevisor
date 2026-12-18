@@ -126,6 +126,8 @@ def check_writeback(page: Page) -> None:
     open_doc(page, LINKER)
     put(ACT, DOC)
     open_doc(page, ACT)
+    record("writeback: task boxes render as icons", page.js("!document.querySelector('.doc-body .task-box') && document.querySelectorAll('.doc-body li.task > svg.ic').length === 2"),
+           str(page.js("(document.querySelector('.doc-body li.task')||{outerHTML:'none'}).outerHTML.slice(0,200)")))
     page.js("document.querySelectorAll('.doc-body li.task')[0].click()")
     record("writeback: a checkbox click updates the file", page.wait("S.doc && document.querySelectorAll('.doc-body li.task-done').length === 1", 8) and "- [x] First task" in disk(ACT))
     open_doc(page, LINKER)

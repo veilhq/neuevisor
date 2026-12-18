@@ -187,6 +187,15 @@ def check_document(page: Page) -> None:
     record("doc: a section header opens its section", page.js("document.querySelectorAll('.doc-body > section')[1].classList.contains('is-open') && getComputedStyle(document.querySelectorAll('.doc-body .section-body')[1]).display !== 'none'"))
     page.js("document.querySelectorAll('.doc-body .section-toggle')[1].click()")
     record("doc: clicking again folds it", page.js("document.querySelectorAll('.doc-body .section-toggle')[1].getAttribute('aria-expanded')") == "false")
+    before = len(STUBS["copied"])
+    page.js("document.querySelectorAll('.doc-body .section-copy')[1].click()")
+    end = time.time() + 5
+    while len(STUBS["copied"]) <= before and time.time() < end:
+        time.sleep(0.05)
+    copied = len(STUBS["copied"]) > before
+    record("doc: section copy sends the section markdown", copied and "## " not in STUBS["copied"][-1].split("\n")[0], repr(STUBS["copied"][before:]))
+    record("doc: section copy leaves the section folded", page.js("document.querySelectorAll('.doc-body .section-toggle')[1].getAttribute('aria-expanded')") == "false")
+    del STUBS["copied"][before:]
     record("doc: no csp violations so far", page.js("window.__csp.length") == 0, str(page.js("window.__csp")))
 
 
@@ -231,6 +240,8 @@ def check_close(page: Page) -> None:
     page.wait("S.dirPath === ''", 10)
     page.js("document.getElementById('home-btn').click()")
     record("home: the home mark leaves a directory page", page.wait("S.dirPath === null && !!document.querySelector('.reader-empty')", 5))
+    record("home: the page uses the accent cursor, not the native one", page.js("getComputedStyle(document.body).cursor.startsWith('url(')"),
+           str(page.js("getComputedStyle(document.body).cursor.slice(0,40)")))
     page.key("z")
     page.key("Escape")
     record("close: Esc from browse lands on the empty reader", page.wait("!S.browse && !!document.querySelector('.reader-empty')", 5))

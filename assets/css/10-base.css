@@ -7,9 +7,11 @@ body {
   font-family: var(--font); font-size: var(--fs-mono); line-height: var(--lh-body);
   letter-spacing: var(--track-body);
 }
+/* Outranks the `body { cursor: default }` PyWebView injects after load. */
+html body { cursor: var(--cursor-default, auto); }
 [hidden] { display: none !important; }
 /* Strip native button and input chrome so components start from the page's ink and type. */
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: var(--cursor-pointer, pointer); }
 input { font: inherit; color: inherit; }
 /* ===== Icons ===== */
 .ic { width: var(--icon-md); height: var(--icon-md); fill: currentColor; flex: none; }

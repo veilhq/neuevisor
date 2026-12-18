@@ -152,6 +152,8 @@ a damaged file) start-up reads the documents before opening the window, as befor
 - Browse overlay (`z`): filter chips for type, project, status, tag, recency, folder and
   scope; Recent and Latest are capped at 12 with a "more" line; arrows and Enter drive it.
 - Reader: title, chip strip, drift and freshness readout, body, Backlinks and Related.
+  Each H2 section folds from its heading; hovering a heading shows a copy button that copies
+  that section's markdown as saved on disk, without the heading line.
 - Keys: `z` browse, `m` outline, `w` width, `+` `-` `0` zoom, `Esc` close the top overlay, or with none open go home to the empty reader (also `Ctrl+F4` and the brand mark top left)
   the document. All bindings live in one registry in `assets/js/40-actions.js`.
 - Command bar (`Ctrl+K`, `/` search, `>` actions): jump by work ID or filename, hybrid
@@ -181,8 +183,8 @@ a damaged file) start-up reads the documents before opening the window, as befor
   and opens the result; other file types are refused. Existing files are never replaced.
 - Writes stay inside the document root, only to `.md` files, and every path goes through the
   same resolver as reads.
-- Clipboard goes through the bridge (`copy_text`), not the page, because the page has an
-  opaque origin.
+- Clipboard goes through the bridge (`copy_text`, `copy_section`), not the page, because the
+  page has an opaque origin.
 - Mermaid is vendored in `assets/vendor/` and loaded on demand with `securityLevel: 'strict'`.
 - A meta Content-Security-Policy allows only the hashed inline scripts and a blob script
   for Mermaid; there are no network resources at runtime.

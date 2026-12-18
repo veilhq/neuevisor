@@ -109,6 +109,8 @@ function onClick(e) {
   if (ab) { actById(ab.getAttribute('data-act')).run(); return; }
   var op = t.closest('[data-open]');
   if (op) { e.preventDefault(); openDoc(op.getAttribute('data-open')); return; }
+  var cp = t.closest('[data-copy-section]');
+  if (cp) { copySection(cp); return; }
   var fold = t.closest('.section-toggle');
   if (fold) { var s = fold.closest('section'); setSection(s, !s.classList.contains('is-open')); return; }
   var sec = t.closest('[data-sec]');

@@ -5,7 +5,7 @@ import webbrowser
 from bridge import runtime
 from core.apps import launcher, mcp
 from core.crud.compose import create_from_title
-from core.docs import directory, import_doc, organize, scratch, write, writeback
+from core.docs import directory, import_doc, organize, scratch, sections, write, writeback
 from core.docs.safe_path import PathRejected, resolve_doc
 from core.render import reader
 from core.search import hybrid
@@ -96,6 +96,12 @@ class NeuevisorAPI:
 
     def copy_text(self, text) -> bool:
         return clipboard.copy_text(text)
+
+    def copy_section(self, path, title, occurrence=0) -> dict:
+        found = _checked(sections.section_markdown, path, title, occurrence)
+        if "error" in found:
+            return found
+        return {"ok": clipboard.copy_text(found["text"]), "chars": len(found["text"])}
 
     def export_doc(self, title, css, root_style, body) -> dict:
         return export.save(title, css, root_style, body, runtime.pick_save_path)

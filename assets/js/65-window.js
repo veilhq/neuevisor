@@ -46,7 +46,7 @@ function exportDoc() {
   var main = $('.doc-main');
   if (!S.doc || !main) { notify('Open a document to export it', 'info'); return; }
   var clone = main.cloneNode(true);
-  $$('.doc-foot, .doc-readout', clone).forEach(function (n) { n.remove(); });
+  $$('.doc-foot, .doc-readout, .section-copy', clone).forEach(function (n) { n.remove(); });
   var css = $$('style').map(function (s) { return s.textContent; }).join('\n');
   var title = (S.byPath[S.path] || { title: S.path }).title;
   bridge('export_doc', title, css, document.documentElement.getAttribute('style') || '', clone.innerHTML).then(function (res) {

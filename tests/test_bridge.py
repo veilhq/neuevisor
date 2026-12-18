@@ -10,7 +10,7 @@ import config
 from bridge.api import NeuevisorAPI
 from core.docs import catalog
 
-SURFACE = {"copy_text", "create_doc", "delete_doc", "doc_options", "export_doc", "full_refresh", "get_accent",
+SURFACE = {"copy_section", "copy_text", "create_doc", "delete_doc", "doc_options", "export_doc", "full_refresh", "get_accent",
            "get_ui_state", "import_doc", "launch_app", "list_apps", "list_directory", "list_docs", "list_folders",
            "mermaid_source", "move_done", "open_doc", "open_external", "open_scratch", "read_for_edit",
            "reindex_progress", "reindex_status", "save_doc", "search_keyword", "search_local", "search_semantic",
@@ -74,6 +74,7 @@ class Contract(unittest.TestCase):
             self.assertIn("error", self.api.toggle_task(bad, 0, True, "h"), repr(bad))
             self.assertIn("error", self.api.set_status(bad, "Planned", "h"), repr(bad))
             self.assertIn("error", self.api.set_tags(bad, ["portal"]), repr(bad))
+            self.assertIn("error", self.api.copy_section(bad, "Overview"), repr(bad))
         self.assertEqual(outside.read_text(encoding="utf-8"), "# secret\n")
 
     def test_open_doc_carries_the_save_hash(self):
