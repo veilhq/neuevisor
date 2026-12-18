@@ -104,6 +104,13 @@ def all_entries() -> list[dict]:
         return list(_index)
 
 
+def install_entries(entries: list[dict]) -> None:
+    """Replace the catalog with saved entries until the next rebuild reads disk."""
+    global _index
+    with _index_lock:
+        _index = _PathIndex(entries)
+
+
 # ---------------------------------------------------------------------------
 # Index entry building
 # ---------------------------------------------------------------------------
@@ -146,32 +153,16 @@ def _extract_work_id(md_text: str) -> str | None:
     return None
 
 
+_TYPE_BY_FOLDER = {
+    "work": "work-item", "ideas": "idea", "research": "research", "context": "context",
+    "patterns": "pattern", "analysis": "analysis", "notes": "note", "goals": "goal",
+    "reference": "reference", "templates": "template", ".external": "external",
+}
+
+
 def _infer_doc_type(rel_path: str) -> str:
     """Infer document type from its relative path."""
-    parts = rel_path.replace("\\", "/").split("/")
-    if parts[0] == "work":
-        return "work-item"
-    elif parts[0] == "ideas":
-        return "idea"
-    elif parts[0] == "research":
-        return "research"
-    elif parts[0] == "context":
-        return "context"
-    elif parts[0] == "patterns":
-        return "pattern"
-    elif parts[0] == "analysis":
-        return "analysis"
-    elif parts[0] == "notes":
-        return "note"
-    elif parts[0] == "goals":
-        return "goal"
-    elif parts[0] == "reference":
-        return "reference"
-    elif parts[0] == "templates":
-        return "template"
-    elif parts[0] == ".external":
-        return "external"
-    return "document"
+    return _TYPE_BY_FOLDER.get(rel_path.replace("\\", "/").split("/")[0], "document")
 
 
 def _read_doc(rel_path: Path) -> str | None:

@@ -8,7 +8,7 @@ import config
 import shell_build
 from bridge.api import NeuevisorAPI
 from bridge.runtime import ensure_index_service, start_live_updates, start_theme_watcher
-from core.docs import catalog
+from core.docs import catalog, snapshot
 from core.ui import palette
 
 TITLE = "Neuevisor"
@@ -42,7 +42,11 @@ def main() -> int:
     set_app_user_model_id()
     html, notice = load_shell()
     palette.migrate()
-    catalog.rebuild_index()
+    # A saved catalog opens the window at once; the full read from disk follows in the background.
+    from_snapshot = snapshot.load()
+    if not from_snapshot:
+        catalog.rebuild_index()
+        snapshot.save()
     catalog.start_watcher()
     ensure_index_service()
     window = webview.create_window(TITLE, html=html, js_api=NeuevisorAPI(), width=1280, height=860,
@@ -60,9 +64,12 @@ def main() -> int:
             window.evaluate_js("window.HvToast&&window.HvToast.show({variant:'error',message:%s,duration:'sticky'})" % json.dumps(notice))
         start_theme_watcher(window)
         start_live_updates(window)
+        if from_snapshot:
+            snapshot.refresh_in_background()
 
     icon = str(config.ICON_FILE) if config.ICON_FILE.exists() else None
     webview.start(on_start, icon=icon, debug=False)
+    snapshot.save()
     return 0
 
 

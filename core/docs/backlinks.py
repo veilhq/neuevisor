@@ -135,6 +135,12 @@ def _index_single_file(rel_path: str) -> set[str]:
     return _extract_links(md_text, rel_path)
 
 
+def link_graph() -> dict[str, set[str]]:
+    """A copy of the outlinks per source, the input set_link_graph takes."""
+    with _backlinks_lock:
+        return {source: set(targets) for source, targets in _outlinks.items()}
+
+
 def set_link_graph(outlinks: dict[str, set[str]]):
     """Install a full link graph built from precomputed outlinks per source."""
     global _backlinks, _outlinks

@@ -49,6 +49,8 @@ WORKSPACE_LOG_DIR = _env_path("NEUEVISOR_WORKSPACE_LOG_DIR", WORKSPACE_ROOT / ".
 REGISTRY_DIR = DATA_DIR / "registry"
 PREFERENCES_FILE = DATA_DIR / "preferences.json"
 UI_STATE_FILE = STATE_DIR / "ui-state.json"
+# The catalog as of the last rebuild, so the window opens before the docs are read again.
+CATALOG_SNAPSHOT_FILE = STATE_DIR / "catalog-snapshot.json"
 
 INDEX_DB_FILE = INDEX_DIR / "rag.db"
 TAGS_FILE = REGISTRY_DIR / "tags.json"

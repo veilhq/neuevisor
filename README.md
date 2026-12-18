@@ -143,6 +143,12 @@ shell through `evaluate_js`.
 file. The bridge in `bridge/` is thin and
 validates every path.
 
+Start-up reads the catalog from `state/catalog-snapshot.json` (one file, written after each full
+rebuild and on exit) so the window opens without reading every document first. The full read
+from disk then runs in the background, and any document that changed since the snapshot reaches
+the page as a normal live update. With no usable snapshot (first run, another workspace root, or
+a damaged file) start-up reads the documents before opening the window, as before.
+
 - Browse overlay (`z`): filter chips for type, project, status, tag, recency, folder and
   scope; Recent and Latest are capped at 12 with a "more" line; arrows and Enter drive it.
 - Reader: title, chip strip, drift and freshness readout, body, Backlinks and Related.
